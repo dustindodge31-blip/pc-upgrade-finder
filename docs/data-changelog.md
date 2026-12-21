@@ -2,7 +2,19 @@
 
 Changes to `public/data/catalog/`. Each release of catalog data needs approval (see `docs/catalog-source-report.md`).
 
-## 0.1.0 (2026-12-21): initial researched catalog, awaiting approval
+## 0.1.1 (2026-12-21): Stage 3 review follow-ups
+
+0.1.0 was approved as the initial development dataset; this version applies the review decisions. Not yet approved for public release.
+
+- **BIOS support lists.**
+  - Confirmed that ASUS's "all" values are in the "Validated since BIOS" column.
+  - Support entries now record the raw value of each list row (`listedAs`) and, when the minimum is unknown, why (`minBiosIssue`: `unclear-value` or `conflicting-rows`).
+  - The Ryzen 7 9800X3D rows on the TUF GAMING B650-PLUS WIFI ("all" / "2613") and ROG STRIX B650E-I GAMING WIFI ("all" / "2611") are marked as conflicting. The BIOS check never gives a conclusive result for them and explains why.
+- **Graphics card dimensions.** Thickness and height are recorded only where the maker labels that axis. Removed: thickness and height for the three Sapphire, three ASUS and one PowerColor card; height for the three NVIDIA Founders Editions ("Width"). Slot width and length are kept.
+- **Adapters.** `includedAdapters[].makerWording` stores each adapter exactly as the card maker lists it, and results quote it.
+- No entries added or removed; no domains added.
+
+## 0.1.0 (2026-12-21): initial researched catalog (approved for development)
 
 - First real entries, all verified against manufacturer documentation on 2026-12-21.
   - 8 AMD processors: Ryzen 5 5600X, Ryzen 7 5800X3D, Ryzen 9 5900X, Ryzen 5 7600, Ryzen 7 7800X3D, Ryzen 5 8600G, Ryzen 7 9700X, Ryzen 7 9800X3D.

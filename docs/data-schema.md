@@ -14,7 +14,7 @@ Schema version 1. **Generated from `public/assets/js/finder/schema.js` by `node 
 
 Envelope: `id`, `kind`, `manufacturer`, `model`, `partNumbers`, `revision`, `series`, `specs`, `appearance` (optional), `sources`, `verification`, and `cpuSupport` (motherboards only).
 
-Motherboard `cpuSupport`: `{ src, listCheckedOn, entries: [{ cpuId, minBios, notes }] }`. `minBios` is a version in the board's BIOS format, `"initial"` (supported from the first BIOS), or `null` (not stated). `cpuSupport` is `null` when the list couldn't be read.
+Motherboard `cpuSupport`: `{ src, listCheckedOn, entries: [{ cpuId, minBios, notes, listedAs?, minBiosIssue? }] }`. `minBios` is a version in the board's BIOS format, `"initial"` (supported from the first BIOS), or `null` (unknown). `listedAs` holds the raw value of each row the maker's list shows for the CPU. `minBiosIssue` explains an unknown minimum: `"unclear-value"` (the list shows a value it doesn't define, such as "all") or `"conflicting-rows"` (rows give different versions; no conclusive BIOS result is given). `cpuSupport` is `null` when the list couldn't be read.
 
 ## cpu
 
@@ -67,7 +67,7 @@ Motherboard `cpuSupport`: `{ src, listCheckedOn, entries: [{ cpuId, minBios, not
 | `thicknessMm` | Thickness (mm) | number 10–120 |  |
 | `slotWidth` | Slot width | number 1–5 |  |
 | `powerConnectors` | Power connectors | list of ({ type: "6-pin PCIe" \| "8-pin PCIe" \| "12V-2x6", count: integer 1–4 }) |  |
-| `includedAdapters` | Included power adapters | list of ({ from: "8-pin PCIe", fromCount: integer 1–4, to: "12V-2x6" }) |  |
+| `includedAdapters` | Included power adapters | list of ({ from: "8-pin PCIe", fromCount: integer 1–4, to: "12V-2x6", makerWording?: text }) |  |
 | `required12v2x6RatingW` | Required 12V-2x6 cable rating (W) | 150 \| 300 \| 450 \| 600 |  |
 | `boardPowerW` | Board power (W) | integer 10–1000 |  |
 | `psuGuidance` | Manufacturer PSU guidance | { watts: integer 200–2000, kind: "recommended" \| "minimum-required", wording: text, appliesTo: "this-model" } |  |

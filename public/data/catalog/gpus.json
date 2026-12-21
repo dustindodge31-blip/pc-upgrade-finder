@@ -29,14 +29,8 @@
           "v": 320,
           "src": "s1"
         },
-        "heightMm": {
-          "v": 120.25,
-          "src": "s1"
-        },
-        "thicknessMm": {
-          "v": 61.6,
-          "src": "s1"
-        },
+        "heightMm": null,
+        "thicknessMm": null,
         "slotWidth": {
           "v": 3,
           "src": "s1"
@@ -98,6 +92,8 @@
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
         "status": "partial",
         "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
           "specs.required12v2x6RatingW",
           "specs.pcieCableGuidance",
           "specs.chipVendorPsuReference",
@@ -105,7 +101,7 @@
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "Dimensions as published: \"320(L)X 120.25(W)X 61.6 (H)mm\". Sapphire's \"H\" value (61.6 mm) is recorded as thickness: it matches the stated 3-slot width, and the \"W\" value as height. Accessories bundled: L-Shape Support Bracket (no power adapter). Board power is \"Typical Board Power\". Fan count not stated."
+        "notes": "Dimensions as published: \"320(L)X 120.25(W)X 61.6 (H)mm\". Form factor: \"3 slot, ATX\". Sapphire does not define its \"W\" and \"H\" axes (a 2026-12-21 re-check found no definition or diagram text on the page), so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. Accessories bundled: L-Shape Support Bracket (no power adapter). Board power is \"Typical Board Power\". Fan count not stated."
       }
     },
     {
@@ -135,14 +131,8 @@
           "v": 320,
           "src": "s1"
         },
-        "heightMm": {
-          "v": 120.25,
-          "src": "s1"
-        },
-        "thicknessMm": {
-          "v": 61.6,
-          "src": "s1"
-        },
+        "heightMm": null,
+        "thicknessMm": null,
         "slotWidth": {
           "v": 3,
           "src": "s1"
@@ -211,6 +201,8 @@
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
         "status": "partial",
         "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
           "specs.required12v2x6RatingW",
           "specs.pcieCableGuidance",
           "specs.chipVendorPsuReference",
@@ -219,7 +211,7 @@
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "Dimensions as published: \"320(L)X 120.25(W)X 61.6 (H)mm\" (H recorded as thickness, matching 3 slots). Accessories bundled: L-Shape Support Bracket, 3pin 5V ARGB Cable (no power adapter). RGB: ARGB LED SAPPHIRE logo. The page text does not state the colour, so finish is unknown."
+        "notes": "Dimensions as published: \"320(L)X 120.25(W)X 61.6 (H)mm\" Form factor: \"3 slot, ATX\". Sapphire does not define its \"W\" and \"H\" axes (a 2026-12-21 re-check found no definition or diagram text on the page), so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. Accessories bundled: L-Shape Support Bracket, 3pin 5V ARGB Cable (no power adapter). RGB: ARGB LED SAPPHIRE logo. The page text does not state the colour, so finish is unknown."
       }
     },
     {
@@ -249,14 +241,8 @@
           "v": 240,
           "src": "s1"
         },
-        "heightMm": {
-          "v": 111.25,
-          "src": "s1"
-        },
-        "thicknessMm": {
-          "v": 46.08,
-          "src": "s1"
-        },
+        "heightMm": null,
+        "thicknessMm": null,
         "slotWidth": {
           "v": 2.3,
           "src": "s1"
@@ -315,6 +301,8 @@
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
         "status": "partial",
         "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
           "specs.includedAdapters",
           "specs.required12v2x6RatingW",
           "specs.pcieCableGuidance",
@@ -323,7 +311,7 @@
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "Dimensions as published: \"240(L) X 111.25(W) X 46.08(H)mm\" (H recorded as thickness, matching 2.3 slots). The page lists no bundled accessories, so box contents are unknown."
+        "notes": "Dimensions as published: \"240(L) X 111.25(W) X 46.08(H)mm\" Form factor: \"2.3 slot, ATX\". Sapphire does not define its \"W\" and \"H\" axes (a 2026-12-21 re-check found no definition or diagram text on the page), so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. The page lists no bundled accessories, so box contents are unknown."
       }
     },
     {
@@ -353,14 +341,8 @@
           "v": 340,
           "src": "s1"
         },
-        "heightMm": {
-          "v": 132,
-          "src": "s1"
-        },
-        "thicknessMm": {
-          "v": 69,
-          "src": "s1"
-        },
+        "heightMm": null,
+        "thicknessMm": null,
         "slotWidth": {
           "v": 3,
           "src": "s1"
@@ -428,6 +410,8 @@
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
         "status": "partial",
         "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
           "specs.required12v2x6RatingW",
           "specs.boardPowerW",
           "specs.pcieCableGuidance",
@@ -437,7 +421,7 @@
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "Board dimensions: \"340mm*132mm*69mm\" (352mm*149mm*69mm with bracket); the without-bracket figure is recorded. Extension power connector: \"Three 8-pin PCI Express Power connectors\". Accessories: graphics card keycap and graphics card holder (no power adapter). Board power is not stated. Finish is taken from the product name (\"Spectral White\")."
+        "notes": "Board dimensions: \"340mm*132mm*69mm\" (352mm*149mm*69mm with bracket), with no axis labels. The first value is recorded as length (the without-bracket figure, following the usual length x height x thickness order); the other two axes are not labeled, so height and thickness are recorded as unknown. Slot: \"3\". Extension power connector: \"Three 8-pin PCI Express Power connectors\". Accessories: graphics card keycap and graphics card holder (no power adapter). Board power is not stated. Finish is taken from the product name (\"Spectral White\")."
       }
     },
     {
@@ -465,10 +449,7 @@
           "v": 304,
           "src": "s1"
         },
-        "heightMm": {
-          "v": 137,
-          "src": "s1"
-        },
+        "heightMm": null,
         "thicknessMm": null,
         "slotWidth": {
           "v": 2,
@@ -488,7 +469,8 @@
             {
               "from": "8-pin PCIe",
               "fromCount": 4,
-              "to": "12V-2x6"
+              "to": "12V-2x6",
+              "makerWording": "4x PCIe 8-pin cables (adapter in box)"
             }
           ],
           "src": "s1"
@@ -531,6 +513,7 @@
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
         "status": "partial",
         "unknownFields": [
+          "specs.heightMm",
           "specs.thicknessMm",
           "specs.pcieCableGuidance",
           "specs.chipVendorPsuReference",
@@ -540,7 +523,7 @@
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "Power connectors as published: \"4x PCIe 8-pin cables (adapter in box) OR 1x 600 W PCIe Gen 5 cable\". The same page's preparation section says \"3x PCIe 8-pin cables ... Graphics card supports 3x or 4x PCIe 8-pin cables\"; the spec table's four inputs are recorded. NVIDIA's \"Required System Power\" is footnoted as based on a Ryzen 9 9950X system and configuration-dependent, so it is recorded as a recommendation, not a minimum. Board power is NVIDIA's \"Total Graphics Power\". Thickness in mm and PCIe lane count are not stated."
+        "notes": "Power connectors as published: \"4x PCIe 8-pin cables (adapter in box) OR 1x 600 W PCIe Gen 5 cable\". The same page's preparation section says \"3x PCIe 8-pin cables ... Graphics card supports 3x or 4x PCIe 8-pin cables\"; the spec table's four inputs are recorded. NVIDIA's \"Required System Power\" is footnoted as based on a Ryzen 9 9950X system and configuration-dependent, so it is recorded as a recommendation, not a minimum. Board power is NVIDIA's \"Total Graphics Power\". PCIe lane count is not stated. NVIDIA labels the second dimension \"Width\"; it is not recorded as height. Thickness in mm is not stated."
       }
     },
     {
@@ -568,10 +551,7 @@
           "v": 304,
           "src": "s1"
         },
-        "heightMm": {
-          "v": 137,
-          "src": "s1"
-        },
+        "heightMm": null,
         "thicknessMm": null,
         "slotWidth": {
           "v": 2,
@@ -591,7 +571,8 @@
             {
               "from": "8-pin PCIe",
               "fromCount": 3,
-              "to": "12V-2x6"
+              "to": "12V-2x6",
+              "makerWording": "3x PCIe 8-pin cables (adapter in box)"
             }
           ],
           "src": "s1"
@@ -634,6 +615,7 @@
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
         "status": "partial",
         "unknownFields": [
+          "specs.heightMm",
           "specs.thicknessMm",
           "specs.pcieCableGuidance",
           "specs.chipVendorPsuReference",
@@ -643,7 +625,7 @@
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "Power connectors as published: \"3x PCIe 8-pin cables (adapter in box) OR 1x 450 W or greater PCIe Gen 5 cable\". The page's preparation section refers to an \"RTX 5090 Power Connector Adapter\", apparently copied from the RTX 5090 page; the spec table is recorded. Required System Power is recorded as a recommendation (see the footnote)."
+        "notes": "Power connectors as published: \"3x PCIe 8-pin cables (adapter in box) OR 1x 450 W or greater PCIe Gen 5 cable\". The page's preparation section refers to an \"RTX 5090 Power Connector Adapter\", apparently copied from the RTX 5090 page; the spec table is recorded. Required System Power is recorded as a recommendation (see the footnote). NVIDIA labels the second dimension \"Width\"; it is not recorded as height. Thickness in mm is not stated."
       }
     },
     {
@@ -671,10 +653,7 @@
           "v": 242,
           "src": "s1"
         },
-        "heightMm": {
-          "v": 112,
-          "src": "s1"
-        },
+        "heightMm": null,
         "thicknessMm": null,
         "slotWidth": {
           "v": 2,
@@ -694,7 +673,8 @@
             {
               "from": "8-pin PCIe",
               "fromCount": 2,
-              "to": "12V-2x6"
+              "to": "12V-2x6",
+              "makerWording": "2x PCIe 8-pin cables (adapter in box)"
             }
           ],
           "src": "s1"
@@ -737,6 +717,7 @@
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
         "status": "partial",
         "unknownFields": [
+          "specs.heightMm",
           "specs.thicknessMm",
           "specs.pcieCableGuidance",
           "specs.chipVendorPsuReference",
@@ -746,7 +727,7 @@
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "From the RTX 5070 column of the RTX 5070 Family table (the RTX 5070 Ti column has no Founders Edition). Power connectors as published: \"2x PCIe 8-pin cables (adapter in box) OR 300 W or greater PCIe Gen 5 cable\". NVIDIA describes the card's connection as a \"PCIe Gen 5 cable\"; it is recorded as the 12V-2x6 connector family."
+        "notes": "From the RTX 5070 column of the RTX 5070 Family table (the RTX 5070 Ti column has no Founders Edition). Power connectors as published: \"2x PCIe 8-pin cables (adapter in box) OR 300 W or greater PCIe Gen 5 cable\". NVIDIA describes the card's connection as a \"PCIe Gen 5 cable\"; it is recorded as the 12V-2x6 connector family. NVIDIA gives the dimensions for this Founders Edition column. NVIDIA labels the second dimension \"Width\"; it is not recorded as height. Thickness in mm is not stated."
       }
     },
     {
@@ -776,14 +757,8 @@
           "v": 329,
           "src": "s1"
         },
-        "heightMm": {
-          "v": 140,
-          "src": "s1"
-        },
-        "thicknessMm": {
-          "v": 62.5,
-          "src": "s1"
-        },
+        "heightMm": null,
+        "thicknessMm": null,
         "slotWidth": {
           "v": 3.125,
           "src": "s1"
@@ -802,7 +777,8 @@
             {
               "from": "8-pin PCIe",
               "fromCount": 3,
-              "to": "12V-2x6"
+              "to": "12V-2x6",
+              "makerWording": "1 x Adpater Cable (1 to 3)"
             }
           ],
           "src": "s1"
@@ -860,6 +836,8 @@
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
         "status": "partial",
         "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
           "specs.required12v2x6RatingW",
           "specs.boardPowerW",
           "specs.pcieCableGuidance",
@@ -870,7 +848,7 @@
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "Power connectors: \"1 x 16-pin\" (recorded as 12V-2x6). Accessories include \"1 x Adpater Cable (1 to 3)\" [sic]; with a single 16-pin input this is recorded as a three-PCIe-8-pin to 16-pin adapter, though ASUS does not name the connector types. Board power and PCIe lane count are not stated. AURA SYNC: ARGB."
+        "notes": "Power connectors: \"1 x 16-pin\" (recorded as 12V-2x6). Accessories include \"1 x Adpater Cable (1 to 3)\" [sic]; with a single 16-pin input this is recorded as a three-PCIe-8-pin to 16-pin adapter, though ASUS does not name the connector types. Board power and PCIe lane count are not stated. AURA SYNC: ARGB. ASUS lists \"Dimensions\" as three unlabeled values; the first (largest) is recorded as length, following the usual length x height x thickness order. The other two axes are not labeled, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks."
       }
     },
     {
@@ -900,14 +878,8 @@
           "v": 304,
           "src": "s1"
         },
-        "heightMm": {
-          "v": 126,
-          "src": "s1"
-        },
-        "thicknessMm": {
-          "v": 50,
-          "src": "s1"
-        },
+        "heightMm": null,
+        "thicknessMm": null,
         "slotWidth": {
           "v": 2.5,
           "src": "s1"
@@ -926,7 +898,8 @@
             {
               "from": "8-pin PCIe",
               "fromCount": 2,
-              "to": "12V-2x6"
+              "to": "12V-2x6",
+              "makerWording": "1 x Adapter Cable (1 to 2)"
             }
           ],
           "src": "s1"
@@ -977,6 +950,8 @@
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
         "status": "partial",
         "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
           "specs.required12v2x6RatingW",
           "specs.boardPowerW",
           "specs.pcieCableGuidance",
@@ -986,7 +961,7 @@
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "Power connectors: \"1 x 16-pin\" (recorded as 12V-2x6). Accessories include \"1 x Adapter Cable (1 to 2)\", recorded as a two-PCIe-8-pin to 16-pin adapter (ASUS does not name the connector types). Board power and PCIe lane count are not stated."
+        "notes": "Power connectors: \"1 x 16-pin\" (recorded as 12V-2x6). Accessories include \"1 x Adapter Cable (1 to 2)\", recorded as a two-PCIe-8-pin to 16-pin adapter (ASUS does not name the connector types). Board power and PCIe lane count are not stated. ASUS lists \"Dimensions\" as three unlabeled values; the first (largest) is recorded as length, following the usual length x height x thickness order. The other two axes are not labeled, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks."
       }
     },
     {
@@ -1016,14 +991,8 @@
           "v": 228,
           "src": "s1"
         },
-        "heightMm": {
-          "v": 123,
-          "src": "s1"
-        },
-        "thicknessMm": {
-          "v": 50,
-          "src": "s1"
-        },
+        "heightMm": null,
+        "thicknessMm": null,
         "slotWidth": {
           "v": 2.5,
           "src": "s1"
@@ -1082,6 +1051,8 @@
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
         "status": "partial",
         "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
           "specs.required12v2x6RatingW",
           "specs.boardPowerW",
           "specs.pcieCableGuidance",
@@ -1093,7 +1064,7 @@
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "Accessories: Speedsetup Manual, Thank You Card (no power adapter). Board power and PCIe lane count are not stated. Finish is taken from the product name (\"White Edition\")."
+        "notes": "Accessories: Speedsetup Manual, Thank You Card (no power adapter). Board power and PCIe lane count are not stated. Finish is taken from the product name (\"White Edition\"). ASUS lists \"Dimensions\" as three unlabeled values; the first (largest) is recorded as length, following the usual length x height x thickness order. The other two axes are not labeled, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks."
       }
     }
   ]

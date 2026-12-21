@@ -90,6 +90,46 @@ test("ASUS 'all' entries leave the BIOS minimum unknown instead of assuming supp
   expect(run({ cpu: P("amd-ryzen-7-9800x3d"), motherboard: P("asus-prime-a620m-a"), installedBios: "1807" }).by["bios-requirement"], "incompatible", { reason: "update-required" });
 });
 
+test("ASUS BIOS column: 'all' and contradictory duplicate rows never give a conclusive BIOS result", () => {
+  const entry = (board, cpu) => catalog.get(board).cpuSupport.entries.find((e) => e.cpuId === cpu);
+  // "all" was confirmed in the "Validated since BIOS" column (not only the PCB column).
+  assert.deepEqual(entry("asus-tuf-gaming-b850-plus-wifi", "amd-ryzen-5-7600").listedAs, ["all"]);
+  assert.equal(entry("asus-tuf-gaming-b850-plus-wifi", "amd-ryzen-5-7600").minBiosIssue, "unclear-value");
+  // Duplicate 9800X3D rows: two boards disagree with themselves, two agree.
+  assert.deepEqual(entry("asus-tuf-gaming-b650-plus-wifi", "amd-ryzen-7-9800x3d").listedAs, ["all", "2613"]);
+  assert.deepEqual(entry("asus-rog-strix-b650e-i-gaming-wifi", "amd-ryzen-7-9800x3d").listedAs, ["all", "2611"]);
+  for (const b of ["asus-tuf-gaming-b650-plus-wifi", "asus-rog-strix-b650e-i-gaming-wifi"]) {
+    assert.equal(entry(b, "amd-ryzen-7-9800x3d").minBiosIssue, "conflicting-rows");
+    // Even a BIOS newer than every listed version gets no conclusive result while the rows disagree.
+    for (const bios of [undefined, "0821", "3001"]) {
+      const c = run({ cpu: P("amd-ryzen-7-9800x3d"), motherboard: P(b), installedBios: bios }).by["bios-requirement"];
+      expect(c, "needs-verification", { reason: "ambiguous", message: /different minimum BIOS versions \("all" and "26\d\d"\).*doesn't give a BIOS result/ });
+      assert.match(c.action, /Flashback/i);
+    }
+  }
+  assert.equal(entry("asus-prime-a620m-a", "amd-ryzen-7-9800x3d").minBios, "2613", "both rows give 2613");
+  assert.deepEqual(entry("asus-prime-x870-p-wifi", "amd-ryzen-7-9800x3d").listedAs, ["all", "all"]);
+  expect(run({ cpu: P("amd-ryzen-5-7600"), motherboard: P("asus-prime-x870-p-wifi"), installedBios: "1001" }).by["bios-requirement"],
+    "needs-verification", { reason: "ambiguous", message: /shows "all" as the first BIOS.*minimum BIOS version is unknown/ });
+});
+
+test("GPU dimensions: only axes the maker labels are recorded; slot width drives the thickness check", () => {
+  for (const id of ["sapphire-pulse-rx-9070-xt", "sapphire-pure-rx-9070-xt-oc", "sapphire-pulse-rx-9060-xt-oc-16gb",
+    "powercolor-red-devil-spectral-white-rx-9070-xt", "asus-tuf-gaming-geforce-rtx-5070-ti-oc", "asus-prime-geforce-rtx-5070", "asus-dual-geforce-rtx-5060-white"]) {
+    const s = catalog.get(id).specs;
+    assert.equal(s.thicknessMm, null, `${id}: thickness axis not labeled by the maker`);
+    assert.equal(s.heightMm, null, `${id}: height axis not labeled by the maker`);
+    assert.ok(s.slotWidth && s.lengthMm, `${id}: slot width and length recorded`);
+  }
+  for (const id of ["nvidia-geforce-rtx-5090-founders-edition", "nvidia-geforce-rtx-5080-founders-edition", "nvidia-geforce-rtx-5070-founders-edition"])
+    assert.equal(catalog.get(id).specs.heightMm, null, `${id}: NVIDIA's "Width" is not recorded as height`);
+  const gpu = P("sapphire-pulse-rx-9070-xt");
+  expect(run({ gpu, case: U("case", { maxGpuSlots: 3 }) }).by["gpu-thickness"], "compatible", { label: "Compatible · based on your entries" });
+  expect(run({ gpu, case: U("case", { maxGpuSlots: 2 }) }).by["gpu-thickness"], "incompatible");
+  // A case limit in millimetres can't be compared with a slot count.
+  expect(run({ gpu, case: U("case", { maxGpuThicknessMm: 70 }) }).by["gpu-thickness"], "needs-verification", { reason: "ambiguous" });
+});
+
 // ── AM4 → AM5 upgrade paths ────────────────────────────────────────────────
 test("AM4 to AM5: socket and memory generation conflicts are explained", () => {
   const r = run({ cpu: P("amd-ryzen-7-9800x3d"), motherboard: P("asus-tuf-gaming-b550-plus"), memory: P("gskill-f4-3600c16d-32gvkc") });
@@ -150,7 +190,11 @@ test("D3: 12V-2x6 cards, cable ratings and the card maker's adapter", () => {
   expect(C("nvidia-geforce-rtx-5090-founders-edition", "seasonic-focus-gx-850"), "needs-verification", { reason: "ambiguous" });
   // SF750: only 2 PCIe connectors for a 3-input adapter, and its native cable's rating is undocumented → unconfirmed.
   expect(C("asus-tuf-gaming-geforce-rtx-5070-ti-oc", "corsair-sf750-2024"), "needs-verification", { reason: "ambiguous", message: /rating isn't documented/ });
-  expect(C("asus-tuf-gaming-geforce-rtx-5070-ti-oc", "seasonic-focus-gx-850"), "compatible", { message: /included adapter/ });
+  // The card maker's adapter is quoted as the maker lists it, and fed from separate cables (3 cables on the GX-850).
+  const tuf = C("asus-tuf-gaming-geforce-rtx-5070-ti-oc", "seasonic-focus-gx-850");
+  expect(tuf, "compatible", { message: /included adapter \(listed as "1 x Adpater Cable \(1 to 3\)", 3× 8-pin PCIe to 12V-2x6\)/ });
+  assert.ok(tuf.notes.some((n) => /Uses 3 separate PCIe cables/.test(n)), "daisy-chained cables are not assumed");
+  expect(C("asus-prime-geforce-rtx-5070", "seasonic-focus-gx-650"), "compatible", { message: /"1 x Adapter Cable \(1 to 2\)"/ });
   expect(C("nvidia-geforce-rtx-5080-founders-edition", "seasonic-focus-gx-650"), "needs-verification", { reason: "ambiguous" });
   // Modular cables from other models are never counted.
   assert.ok(C("sapphire-pulse-rx-9060-xt-oc-16gb", "corsair-rm850x-2024").notes.some((n) => /aren't interchangeable/.test(n)));

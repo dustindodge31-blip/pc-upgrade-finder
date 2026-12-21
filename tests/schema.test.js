@@ -224,6 +224,16 @@ test("conflicting data across entries and BIOS formats in support lists", () => 
   const badBios = realistic(f("board-am4-gb"), { manufacturer: "MSI", host: "www.msi.com" });
   badBios.cpuSupport.entries[1].minBios = "7C91vAA";
   expectError(badBios, /minBios "7C91vAA" does not parse as a gigabyte version/);
+
+  // Rows that disagree must be recorded as unknown with the reason; a reason needs an unknown minimum.
+  const rows = (entry) => { const b = realistic(f("board-am4-gb"), { manufacturer: "MSI", host: "www.msi.com" }); Object.assign(b.cpuSupport.entries[0], entry); return b; };
+  expectError(rows({ minBios: "F60", listedAs: ["F60", "F62"] }), /listedAs has different values, so minBios must be null/);
+  expectError(rows({ minBios: null, listedAs: ["F60", "F60"], minBiosIssue: "conflicting-rows" }), /conflicting-rows needs listedAs with at least two different values/);
+  expectError(rows({ minBios: "F60", minBiosIssue: "unclear-value" }), /minBiosIssue is only valid when minBios is null/);
+  expectError(rows({ minBios: null, minBiosIssue: "guess" }), /minBiosIssue must be one of/);
+  expectError(rows({ listedAs: [] }), /listedAs must be a non-empty list/);
+  expectError(rows({ bogus: 1 }), /unknown key "bogus"/);
+  assert.deepEqual(errorsOf(rows({ minBios: null, listedAs: ["F60", "F62"], minBiosIssue: "conflicting-rows" })), []);
 });
 
 test("meta: domain lists must be plain manufacturer domains", () => {

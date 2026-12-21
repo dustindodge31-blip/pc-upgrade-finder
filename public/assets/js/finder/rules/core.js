@@ -69,9 +69,23 @@ export const biosRequirement = {
     const listEv = sourceEvidence("motherboard", mb, "Minimum BIOS for this CPU", entry.minBios === "initial" ? "supported from the first BIOS release" : entry.minBios ?? "unknown", mb.cpuSupport.source);
     if (entry.minBios === "initial")
       return result(STATUS.COMPATIBLE, REASON.VERIFIED, `${cpu.label} is supported from ${mb.label}'s first BIOS release, so no update is needed.`, { evidence: [listEv] });
-    if (entry.minBios == null)
+    if (entry.minBios == null) {
+      const shown = (entry.listedAs || []).map((x) => `"${x}"`).join(" and ");
+      const notes = entry.notes ? [entry.notes] : [];
+      const ev = [shown ? sourceEvidence("motherboard", mb, "Minimum BIOS for this CPU", `listed as ${shown}`, mb.cpuSupport.source) : listEv];
+      if (entry.minBiosIssue === "conflicting-rows")
+        return result(STATUS.VERIFY, REASON.AMBIGUOUS,
+          `${mb.label}'s support list shows ${cpu.label} more than once, with different minimum BIOS versions (${shown}). Because the rows disagree, this tool doesn't give a BIOS result for this combination.`, {
+            evidence: ev, notes,
+            action: `Ask the motherboard maker which BIOS version ${cpu.label} needs, or check the BIOS release notes on the support page for ${mb.label}. ${flashbackAdvice(mb)}` });
+      if (entry.minBiosIssue === "unclear-value")
+        return result(STATUS.VERIFY, REASON.AMBIGUOUS,
+          `${mb.label}'s support list shows ${shown || "a value"} as the first BIOS for ${cpu.label}. The maker doesn't explain what that means, so the minimum BIOS version is unknown.`, {
+            evidence: ev, notes,
+            action: `Check the BIOS release notes on the support page for ${mb.label} to see which version added ${cpu.label}. ${flashbackAdvice(mb)}` });
       return result(STATUS.VERIFY, REASON.DATA_MISSING, "The support list doesn't state a minimum BIOS version for this processor.", {
-        evidence: [listEv], action: "Check the manufacturer's support list for the required BIOS version." });
+        evidence: ev, notes, action: "Check the manufacturer's support list for the required BIOS version." });
+    }
 
     const scheme = val(mb, "biosVendorScheme");
     const fbEv = evidence("motherboard", mb, "biosFlashback");

@@ -1,8 +1,19 @@
 # Hardware catalog: source and validation report
 
-Stage 3 of Phase 2. Catalog version 0.1.0, researched and verified on 2026-12-21.
+Stage 3 of Phase 2, with the follow-ups from the Stage 3 review. Catalog version 0.1.1, researched and verified on 2026-12-21.
 
-**Status: awaiting approval.** The catalog must be approved before it is released. Nothing in this stage is pushed or deployed.
+**Status: approved as the initial development dataset (2026-12-21). Not yet approved for public release.** Before release, a review-ready report with exact model names, source URLs, unresolved issues and verification status is required. Nothing has been pushed or deployed.
+
+### Decisions from the Stage 3 review
+
+| # | Decision | How it is applied in 0.1.1 |
+|---|---|---|
+| 1 | NVIDIA "Required System Power" is manufacturer guidance based on a specified configuration | Recorded as `recommended`. Below it: Needs Verification, never an automatic Incompatible (item 8) |
+| 2 | Accept the ASUS "1 to 3" / "1 to 2" adapter interpretation if the exact adapter and its connections are documented; daisy-chained cables are not assumed safe or sufficient | Each adapter now carries the maker's exact wording (`includedAdapters[].makerWording`), which results quote. The adapter's 8-pin plugs must be fed by separate PCIe cables unless a maker explicitly allows a daisy-chained cable (item 10) |
+| 3 | Unknown minimum BIOS stays Needs Verification. Confirm the column of "all"; investigate duplicate rows; no conclusive result for unresolved conflicts | "all" confirmed in the "Validated since BIOS" column. Support entries record the raw values (`listedAs`) and why the minimum is unknown (`minBiosIssue`). Contradictory rows never give a conclusive BIOS result, whatever BIOS is installed (items 1, 2) |
+| 4 | Use Sapphire's "H" as thickness only if confirmed against the exact product's dimensions | Not confirmable from Sapphire's documentation, so thickness is unknown. The same rule is applied to every card whose maker doesn't label its axes (item 9) |
+| 5 | Five power supplies are acceptable for V1; do not invent a sixth | Unchanged: 5 |
+| 6 | An ASUS-only motherboard catalog is acceptable for development; the UI must say so | The finder states the catalog's coverage next to the motherboard choice and in its coverage panel |
 
 ## 1. Summary
 
@@ -75,6 +86,7 @@ The three boards with two connectors take their wording from the ASUS manuals. F
 
 - A native 12V-2x6 cable's `ratedW` may be left out when the maker doesn't document it. Such a cable never confirms compatibility: the result is Needs Verification.
 - The validator now warns when a model name repeats the manufacturer (labels read "manufacturer model").
+- 0.1.1: CPU support entries gain `listedAs` and `minBiosIssue`; contradictory rows give Needs Verification with an explanation. Included adapters gain `makerWording`.
 
 ## 4. Documentation that could not be accessed
 
@@ -93,20 +105,26 @@ Because of these gaps, **all eight motherboards are ASUS**. Only the ASUS BIOS v
 
 Each item records what was done and why.
 
-1. **ASUS "Validated since BIOS: all".** ASUS uses "all" even for processors released about two years after the board launched, such as Ryzen 9000 on the 2022 TUF GAMING B650-PLUS WIFI. That can't mean the board's first BIOS, so "all" is recorded as an unknown minimum. The BIOS check then returns Needs Verification, not Compatible. This affects 18 of the 34 support-list rows.
-2. **Ryzen 7 9800X3D listed twice by ASUS.** On the TUF GAMING B650-PLUS WIFI it appears as "all" and as "2613"; on the ROG STRIX B650E-I it appears as "all" and as "2611". The rows differ only in a core-count format ("8" vs "8.0"). The minimum is recorded as unknown on both boards. On the PRIME A620M-A and PRIME X870-P WIFI both rows agree, so the stated value is used.
+1. **ASUS "Validated since BIOS: all".** Re-checked on 2026-12-21 against the saved support pages: each list has the columns "CPU", "Validated since PCB", "Validated since BIOS" and "Note", and "all" appears in the **"Validated since BIOS"** column (the PCB column also shows "all"/"ALL" on every row). ASUS uses "all" even for processors released about two years after the board launched, such as Ryzen 9000 on the 2022 TUF GAMING B650-PLUS WIFI. That can't mean the board's first BIOS, so "all" is recorded as an unknown minimum (`minBiosIssue: "unclear-value"`). The BIOS check returns Needs Verification and explains that the maker doesn't define the value. This affects 18 of the 34 support-list entries. **Unresolved:** only ASUS can say what "all" means.
+2. **Ryzen 7 9800X3D listed twice by ASUS.** All eight lists were checked for duplicate rows of catalog processors; only the 9800X3D is duplicated, on four AM5 boards. The two rows differ only in the core-count text ("8" vs "8.0"), not in model, PCB or note.
+   - TUF GAMING B650-PLUS WIFI: "all" and "2613". ROG STRIX B650E-I GAMING WIFI: "all" and "2611". These rows **contradict** each other. They are recorded as `minBiosIssue: "conflicting-rows"` with both values in `listedAs`. The BIOS check returns Needs Verification for every installed version, even one above both values, and tells the visitor to confirm with ASUS. **Unresolved.**
+   - PRIME A620M-A: both rows "2613"; PRIME X870-P WIFI: both rows "all". These agree, so the single value is used (2613; "all" stays unknown as in item 1).
 3. **Maximum memory: manual vs current spec page.** PRIME A620M-A: 128 GB in the manual, 192 GB on the spec page. TUF GAMING B650-PLUS WIFI: 128 GB vs 256 GB. The current spec page is recorded and the conflict is noted. Higher capacities were probably added by later BIOS updates, but neither document says so.
 4. **PRIME B450M-A II manual is out of date.** The manual (E17196) lists only 1st–3rd Gen Ryzen. The current spec page and CPU support list add Ryzen 5000, which is the entry's main upgrade scenario. The support list is used for processor support, and the manual for board details.
 5. **ROG STRIX B650E-I chipset.** The ROG spec page says "AMD B650"; the product name says B650E. The page's wording is recorded.
 6. **NVIDIA RTX 5090 adapter.** The spec table says "4x PCIe 8-pin cables (adapter in box)". The same page's preparation section says "3x PCIe 8-pin cables ... supports 3x or 4x". Four is recorded, which is the stricter figure.
 7. **NVIDIA RTX 5080 page.** The preparation section refers to an "RTX 5090 Power Connector Adapter" and its clearance text matches the 5090 page; it appears to be copied. The 5080 spec table is used.
-8. **NVIDIA "Required System Power".** NVIDIA footnotes these figures: "Minimum is based on a PC configured with a Ryzen 9 9950X processor ... Power requirements can be different depending on system configuration." Because the figure depends on the configuration, it is recorded as a recommendation. Below it, the result is Needs Verification, not Incompatible. **This interpretation needs approval.**
-9. **Sapphire dimension labels.** Sapphire publishes "320(L) X 120.25(W) X 61.6 (H) mm". The "H" value is recorded as thickness and "W" as height, because 61.6 mm matches the stated 3-slot width (3 × 20.32 mm). The same applies to all three Sapphire cards.
-10. **ASUS GPU adapters.** The TUF RTX 5070 Ti lists "1 x Adpater Cable (1 to 3)" [sic] and the Prime RTX 5070 lists "1 x Adapter Cable (1 to 2)", without naming connector types. Each card's only power input is "1 x 16-pin", so they are recorded as three- and two-PCIe-8-pin to 16-pin adapters. **This interpretation needs approval.** The alternative is to record box contents as unknown, which makes these cards Incompatible with power supplies that have no native 12V-2x6 cable.
+8. **NVIDIA "Required System Power".** NVIDIA footnotes these figures: "Minimum is based on a PC configured with a Ryzen 9 9950X processor ... Power requirements can be different depending on system configuration." Because the figure depends on the configuration, it is recorded as a recommendation. Below it, the result is Needs Verification, not Incompatible. **Approved** (review decision 1).
+9. **Graphics card dimension labels (changed in 0.1.1).** Sapphire publishes "320(L) X 120.25(W) X 61.6 (H) mm" and doesn't define "W" or "H"; a re-check of all three Sapphire pages found no definition or diagram text. Matching "H" to the stated slot width is an inference, not a confirmation, so under review decision 4 **thickness and height are now unknown** for the Sapphire cards. The same rule is applied to every card: a dimension is recorded in a field only when the maker's own label means that field.
+   - ASUS ("329 x 140 x 62.5 mm") and PowerColor ("340mm*132mm*69mm") don't label their axes: height and thickness are unknown.
+   - NVIDIA labels its second dimension "Width": it is no longer recorded as height. NVIDIA doesn't state thickness in mm.
+   - Every card keeps its stated slot width ("3 slot", "2.5 Slot", "2-Slot"), which the thickness check uses. A case limit given only in millimetres therefore returns Needs Verification for these cards.
+10. **ASUS GPU adapters.** The TUF RTX 5070 Ti lists "1 x Adpater Cable (1 to 3)" [sic] and the Prime RTX 5070 lists "1 x Adapter Cable (1 to 2)", without naming connector types. Each card's only power input is "1 x 16-pin", so they are recorded as three- and two-PCIe-8-pin to 16-pin adapters. **This interpretation needs approval.** The alternative is to record box contents as unknown, which makes these cards Incompatible with power supplies that have no native 12V-2x6 cable. **Approved** (review decision 2), on the condition that the exact adapter is documented: each entry stores the maker's wording ("1 x Adpater Cable (1 to 3)", "1 x Adapter Cable (1 to 2)"; NVIDIA: "N x PCIe 8-pin cables (adapter in box)"), and every result that relies on an adapter quotes it. The adapter's plugs count as satisfied only on separate PCIe cables, unless a maker explicitly allows a daisy-chained cable.
 11. **Connector naming.** ASUS writes "16-pin", NVIDIA "PCIe Gen 5 cable", and Corsair's SF750 table "12VHPWR (12+4) pin" while its feature text says "12V-2x6". All are recorded as the 12V-2x6 connector family, and a native cable's rating is only used where it is stated.
 12. **Corsair RM1000x efficiency.** The spec table says Cybenetics Gold, but the marketing text mentions "Platinum/Titanium efficiency". The spec table is recorded; efficiency is informational only.
 13. **Corsair 12V-2x6 cable ratings.** The RM850x and SF750 pages don't state the rating of the included cable. The "600W 12V-2x6 cable" shown on the RM850x page is a separately sold accessory and isn't counted. Only the RM1000x states one ("rated for 600W").
 14. **Seasonic connector table.** The original FOCUS GX datasheet's PDF layout misaligns the table columns. It was read in raw text order, which pairs each model with its row: GX-650 "4 (2 cables)", GX-850 "6 (3 cables)".
+15. **Graphics card length from unlabeled dimensions (new in 0.1.1, needs approval).** ASUS and PowerColor list three unlabeled values. The first and largest is recorded as length, following the usual length × height × thickness order; PowerColor's "with bracket" figure (352 mm) is longer, consistent with the first value being length. This affects four cards (ASUS TUF RTX 5070 Ti, Prime RTX 5070, Dual RTX 5060, PowerColor Red Devil). The alternative is to record their length as unknown, which turns the case-length check into Needs Verification for them.
 
 ## 6. Rejected candidates
 
@@ -131,7 +149,7 @@ Each item records what was done and why.
   - The 7600's and 8600G's PCIe 4.0/5.0 and x8/x4 slot behaviour is described in the board notes only. The PCIe-link check is informational.
 - **Graphics cards.**
   - NVIDIA and ASUS don't state the PCIe lane count, so the PCIe-link check doesn't run for those cards.
-  - Board power is unstated for PowerColor and ASUS cards, and thickness in mm for NVIDIA cards.
+  - Board power is unstated for PowerColor and ASUS cards. Thickness in mm and height are unknown for every card (item 9); slot width is known for all ten.
   - No card in the catalog documents a requirement for separate PCIe cables (`pcieCableGuidance`). No power supply documents daisy-chain guidance (`pcieDaisyChain`). Those D3 paths are covered by synthetic tests only.
 - **Memory.** Module heights aren't on the G.SKILL specification pages, except the Flare X5 (33 mm, from the page's series description).
 - **Power supplies.**
@@ -146,7 +164,7 @@ Each item records what was done and why.
 | Check | Result |
 |---|---|
 | `node tools/validate-data.js` | 37 entries, 0 errors, 0 warnings |
-| `node --test "tests/**/*.test.js"` | all tests pass, including 13 real-catalog tests in `tests/catalog.test.js` |
+| `node --test "tests/**/*.test.js"` | all tests pass, including 16 real-catalog tests in `tests/catalog.test.js` |
 | `node tools/schema-doc.js --check` | up to date |
 | `node tools/source-report.js --check` | up to date |
 | `node tools/release-check.js` | passes |
@@ -162,6 +180,8 @@ The real-hardware scenarios in `tests/catalog.test.js` include:
 - D3 with the three-input PowerColor card on Seasonic's daisy-chained cables (compatible with 3 cables, Needs Verification with 2, Incompatible with 2 connectors).
 - 12V-2x6 cards against documented and undocumented cable ratings.
 - D1 with stated minimums (Sapphire, PowerColor), NVIDIA's configuration-dependent figures, and a partner card next to NVIDIA's reference figure.
+- The 9800X3D's contradictory ASUS rows: Needs Verification with no BIOS, an old BIOS, and a BIOS newer than both listed values.
+- Thickness by slot width on the Sapphire PULSE RX 9070 XT (3 slots fit 3, not 2; a millimetre-only case limit can't be compared).
 
 ## 9. Re-verification
 
@@ -176,13 +196,13 @@ The validator reports entries due within two months as warnings, and overdue ent
 
 <!-- GENERATED:START (tools/source-report.js) -->
 
-Generated from `public/data/catalog/` (catalog version 0.1.0). Validation as of 2026-12-21: **37 entries, 0 errors, 0 warnings.**
+Generated from `public/data/catalog/` (catalog version 0.1.1). Validation as of 2026-12-21: **37 entries, 0 errors, 0 warnings.**
 
 | Kind | Entries | Fully verified | Partial | Unknown values |
 |---|---|---|---|---|
 | Processors | 8 | 7 | 1 | 2 |
 | Motherboards | 8 | 0 | 8 | 27 |
-| Graphics cards | 10 | 0 | 10 | 59 |
+| Graphics cards | 10 | 0 | 10 | 76 |
 | Memory kits | 6 | 1 | 5 | 6 |
 | Power supplies | 5 | 0 | 5 | 15 |
 
@@ -371,7 +391,7 @@ Unknown: `maxMemoryPerSlotGB`, `biosBoardCode`, `stillReceivingBiosUpdates`.
 | `amd-ryzen-5-8600g` | 1807 |  |
 | `amd-ryzen-7-7800x3d` | 0404 |  |
 | `amd-ryzen-7-9700x` | 2613 |  |
-| `amd-ryzen-7-9800x3d` | 2613 | ASUS lists the 9800X3D twice; both rows give 2613. |
+| `amd-ryzen-7-9800x3d` | 2613 | ASUS lists this processor 2 times; every row gives 2613. |
 
 Notes: Maximum memory: the current spec page states 192 GB; the user guide (E21802) states 128 GB. The current spec page is recorded. Spec page: "ECC and Non-ECC, Un-buffered Memory". Manual: "Ensure to connect the 8-pin power plug." PCIe 4.0 x16 mode applies to Ryzen 9000/7000; x8/x4 with Ryzen 8000.
 
@@ -389,11 +409,11 @@ Unknown: `maxMemoryPerSlotGB`, `biosBoardCode`, `stillReceivingBiosUpdates`.
 
 | Processor | Minimum BIOS | Note |
 |---|---|---|
-| `amd-ryzen-5-7600` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
-| `amd-ryzen-5-8600g` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-5-7600` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-5-8600g` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
 | `amd-ryzen-7-7800x3d` | 1409 |  |
-| `amd-ryzen-7-9700x` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
-| `amd-ryzen-7-9800x3d` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. ASUS lists the 9800X3D twice, once with "all" and once with BIOS 2613; the minimum is recorded as unknown. |
+| `amd-ryzen-7-9700x` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-9800x3d` | unknown | ASUS lists this processor 2 times with different "Validated since BIOS" values ("all" and 2613). The rows can't be reconciled from the page, so the minimum version is recorded as unknown and no conclusive BIOS result is given. |
 
 Notes: Manual: "Ensure to connect the 8-pin power plug, or connect both the 8-pin and 4-pin power plugs." (the 4-pin connector is optional). Maximum memory: spec page 256 GB, user guide 128 GB; the current spec page is recorded. The primary slot is listed as "PCIe 4.0/3.0 x16" for Ryzen 9000/7000; with Ryzen 8000 it runs x8/x4.
 
@@ -410,11 +430,11 @@ Unknown: `maxMemoryPerSlotGB`, `biosBoardCode`, `stillReceivingBiosUpdates`.
 
 | Processor | Minimum BIOS | Note |
 |---|---|---|
-| `amd-ryzen-5-7600` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
-| `amd-ryzen-5-8600g` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-5-7600` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-5-8600g` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
 | `amd-ryzen-7-7800x3d` | 1409 |  |
-| `amd-ryzen-7-9700x` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
-| `amd-ryzen-7-9800x3d` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. ASUS lists the 9800X3D twice, once with "all" and once with BIOS 2611; the minimum is recorded as unknown. |
+| `amd-ryzen-7-9700x` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-9800x3d` | unknown | ASUS lists this processor 2 times with different "Validated since BIOS" values ("all" and 2611). The rows can't be reconciled from the page, so the minimum version is recorded as unknown and no conclusive BIOS result is given. |
 
 Notes: The ROG spec page lists the chipset as "AMD B650" (the product name says B650E). PCIe 5.0 x16 applies to Ryzen 9000/7000.
 
@@ -432,11 +452,11 @@ Unknown: `maxMemoryPerSlotGB`, `biosBoardCode`, `stillReceivingBiosUpdates`.
 
 | Processor | Minimum BIOS | Note |
 |---|---|---|
-| `amd-ryzen-5-7600` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
-| `amd-ryzen-5-8600g` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
-| `amd-ryzen-7-7800x3d` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
-| `amd-ryzen-7-9700x` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
-| `amd-ryzen-7-9800x3d` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-5-7600` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-5-8600g` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-7800x3d` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-9700x` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-9800x3d` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
 
 Notes: Manual: "CAUTION! Ensure to connect the 8-pin power plug, or connect both the 8-pin power plugs." (the second connector is optional).
 
@@ -454,11 +474,11 @@ Unknown: `maxMemoryPerSlotGB`, `biosBoardCode`, `stillReceivingBiosUpdates`.
 
 | Processor | Minimum BIOS | Note |
 |---|---|---|
-| `amd-ryzen-5-7600` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
-| `amd-ryzen-5-8600g` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
-| `amd-ryzen-7-7800x3d` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
-| `amd-ryzen-7-9700x` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
-| `amd-ryzen-7-9800x3d` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. ASUS lists the 9800X3D twice; both rows give "all". |
+| `amd-ryzen-5-7600` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-5-8600g` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-7800x3d` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-9700x` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-9800x3d` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. ASUS lists this processor 2 times; every row gives "all". |
 
 Notes: Manual: "CAUTION! Ensure to connect the 8-pin power plug, or connect both the 8-pin power plugs." (the second connector is optional).
 
@@ -471,11 +491,11 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [PULSE AMD Radeon RX 9070 XT specifications](https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-xt-16g-gddr6) | manufacturer-spec | Sapphire | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, thicknessMm, slotWidth, powerConnectors, includedAdapters, boardPowerW, psuGuidance, pcieInterface, coolerDesign |
+| [PULSE AMD Radeon RX 9070 XT specifications](https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-xt-16g-gddr6) | manufacturer-spec | Sapphire | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, slotWidth, powerConnectors, includedAdapters, boardPowerW, psuGuidance, pcieInterface, coolerDesign |
 
-Unknown: `required12v2x6RatingW`, `pcieCableGuidance`, `chipVendorPsuReference`, `fanCount`.
+Unknown: `heightMm`, `thicknessMm`, `required12v2x6RatingW`, `pcieCableGuidance`, `chipVendorPsuReference`, `fanCount`.
 
-Notes: Dimensions as published: "320(L)X 120.25(W)X 61.6 (H)mm". Sapphire's "H" value (61.6 mm) is recorded as thickness: it matches the stated 3-slot width, and the "W" value as height. Accessories bundled: L-Shape Support Bracket (no power adapter). Board power is "Typical Board Power". Fan count not stated.
+Notes: Dimensions as published: "320(L)X 120.25(W)X 61.6 (H)mm". Form factor: "3 slot, ATX". Sapphire does not define its "W" and "H" axes (a 2026-12-21 re-check found no definition or diagram text on the page), so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. Accessories bundled: L-Shape Support Bracket (no power adapter). Board power is "Typical Board Power". Fan count not stated.
 
 #### Sapphire PURE AMD Radeon RX 9070 XT OC 16GB (`sapphire-pure-rx-9070-xt-oc`)
 
@@ -484,11 +504,11 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [PURE AMD Radeon RX 9070 XT OC specifications](https://www.sapphiretech.com/en/consumer/pure-radeon-rx-9070-xt-16g-gddr6) | manufacturer-spec | Sapphire | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, thicknessMm, slotWidth, powerConnectors, includedAdapters, boardPowerW, psuGuidance, pcieInterface, coolerDesign, appearance.rgb |
+| [PURE AMD Radeon RX 9070 XT OC specifications](https://www.sapphiretech.com/en/consumer/pure-radeon-rx-9070-xt-16g-gddr6) | manufacturer-spec | Sapphire | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, slotWidth, powerConnectors, includedAdapters, boardPowerW, psuGuidance, pcieInterface, coolerDesign, appearance.rgb |
 
-Unknown: `required12v2x6RatingW`, `pcieCableGuidance`, `chipVendorPsuReference`, `fanCount`, `appearance.finish`.
+Unknown: `heightMm`, `thicknessMm`, `required12v2x6RatingW`, `pcieCableGuidance`, `chipVendorPsuReference`, `fanCount`, `appearance.finish`.
 
-Notes: Dimensions as published: "320(L)X 120.25(W)X 61.6 (H)mm" (H recorded as thickness, matching 3 slots). Accessories bundled: L-Shape Support Bracket, 3pin 5V ARGB Cable (no power adapter). RGB: ARGB LED SAPPHIRE logo. The page text does not state the colour, so finish is unknown.
+Notes: Dimensions as published: "320(L)X 120.25(W)X 61.6 (H)mm" Form factor: "3 slot, ATX". Sapphire does not define its "W" and "H" axes (a 2026-12-21 re-check found no definition or diagram text on the page), so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. Accessories bundled: L-Shape Support Bracket, 3pin 5V ARGB Cable (no power adapter). RGB: ARGB LED SAPPHIRE logo. The page text does not state the colour, so finish is unknown.
 
 #### Sapphire PULSE AMD Radeon RX 9060 XT OC 16GB (`sapphire-pulse-rx-9060-xt-oc-16gb`)
 
@@ -497,11 +517,11 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [PULSE AMD Radeon RX 9060 XT OC 16GB specifications](https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9060-xt-16g-gddr6) | manufacturer-spec | Sapphire | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, thicknessMm, slotWidth, powerConnectors, boardPowerW, psuGuidance, pcieInterface, coolerDesign |
+| [PULSE AMD Radeon RX 9060 XT OC 16GB specifications](https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9060-xt-16g-gddr6) | manufacturer-spec | Sapphire | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, slotWidth, powerConnectors, boardPowerW, psuGuidance, pcieInterface, coolerDesign |
 
-Unknown: `includedAdapters`, `required12v2x6RatingW`, `pcieCableGuidance`, `chipVendorPsuReference`, `fanCount`.
+Unknown: `heightMm`, `thicknessMm`, `includedAdapters`, `required12v2x6RatingW`, `pcieCableGuidance`, `chipVendorPsuReference`, `fanCount`.
 
-Notes: Dimensions as published: "240(L) X 111.25(W) X 46.08(H)mm" (H recorded as thickness, matching 2.3 slots). The page lists no bundled accessories, so box contents are unknown.
+Notes: Dimensions as published: "240(L) X 111.25(W) X 46.08(H)mm" Form factor: "2.3 slot, ATX". Sapphire does not define its "W" and "H" axes (a 2026-12-21 re-check found no definition or diagram text on the page), so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. The page lists no bundled accessories, so box contents are unknown.
 
 #### PowerColor Red Devil Spectral White AMD Radeon RX 9070 XT 16GB GDDR6 (`powercolor-red-devil-spectral-white-rx-9070-xt`)
 
@@ -510,11 +530,11 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [Red Devil Spectral White AMD Radeon RX 9070 XT 16GB GDDR6 specifications](https://www.powercolor.com/product-detail231.htm) | manufacturer-spec | PowerColor | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, thicknessMm, slotWidth, powerConnectors, includedAdapters, psuGuidance, pcieInterface, appearance.finish, appearance.rgb |
+| [Red Devil Spectral White AMD Radeon RX 9070 XT 16GB GDDR6 specifications](https://www.powercolor.com/product-detail231.htm) | manufacturer-spec | PowerColor | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, slotWidth, powerConnectors, includedAdapters, psuGuidance, pcieInterface, appearance.finish, appearance.rgb |
 
-Unknown: `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `chipVendorPsuReference`, `coolerDesign`, `fanCount`.
+Unknown: `heightMm`, `thicknessMm`, `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `chipVendorPsuReference`, `coolerDesign`, `fanCount`.
 
-Notes: Board dimensions: "340mm*132mm*69mm" (352mm*149mm*69mm with bracket); the without-bracket figure is recorded. Extension power connector: "Three 8-pin PCI Express Power connectors". Accessories: graphics card keycap and graphics card holder (no power adapter). Board power is not stated. Finish is taken from the product name ("Spectral White").
+Notes: Board dimensions: "340mm*132mm*69mm" (352mm*149mm*69mm with bracket), with no axis labels. The first value is recorded as length (the without-bracket figure, following the usual length x height x thickness order); the other two axes are not labeled, so height and thickness are recorded as unknown. Slot: "3". Extension power connector: "Three 8-pin PCI Express Power connectors". Accessories: graphics card keycap and graphics card holder (no power adapter). Board power is not stated. Finish is taken from the product name ("Spectral White").
 
 #### NVIDIA GeForce RTX 5090 Founders Edition (`nvidia-geforce-rtx-5090-founders-edition`)
 
@@ -522,11 +542,11 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [GeForce RTX 5090 specifications](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/) | manufacturer-spec | NVIDIA | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, slotWidth, powerConnectors, includedAdapters, required12v2x6RatingW, boardPowerW, psuGuidance |
+| [GeForce RTX 5090 specifications](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/) | manufacturer-spec | NVIDIA | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, slotWidth, powerConnectors, includedAdapters, required12v2x6RatingW, boardPowerW, psuGuidance |
 
-Unknown: `thicknessMm`, `pcieCableGuidance`, `chipVendorPsuReference`, `pcieInterface`, `coolerDesign`, `fanCount`.
+Unknown: `heightMm`, `thicknessMm`, `pcieCableGuidance`, `chipVendorPsuReference`, `pcieInterface`, `coolerDesign`, `fanCount`.
 
-Notes: Power connectors as published: "4x PCIe 8-pin cables (adapter in box) OR 1x 600 W PCIe Gen 5 cable". The same page's preparation section says "3x PCIe 8-pin cables ... Graphics card supports 3x or 4x PCIe 8-pin cables"; the spec table's four inputs are recorded. NVIDIA's "Required System Power" is footnoted as based on a Ryzen 9 9950X system and configuration-dependent, so it is recorded as a recommendation, not a minimum. Board power is NVIDIA's "Total Graphics Power". Thickness in mm and PCIe lane count are not stated.
+Notes: Power connectors as published: "4x PCIe 8-pin cables (adapter in box) OR 1x 600 W PCIe Gen 5 cable". The same page's preparation section says "3x PCIe 8-pin cables ... Graphics card supports 3x or 4x PCIe 8-pin cables"; the spec table's four inputs are recorded. NVIDIA's "Required System Power" is footnoted as based on a Ryzen 9 9950X system and configuration-dependent, so it is recorded as a recommendation, not a minimum. Board power is NVIDIA's "Total Graphics Power". PCIe lane count is not stated. NVIDIA labels the second dimension "Width"; it is not recorded as height. Thickness in mm is not stated.
 
 #### NVIDIA GeForce RTX 5080 Founders Edition (`nvidia-geforce-rtx-5080-founders-edition`)
 
@@ -534,11 +554,11 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [GeForce RTX 5080 specifications](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/) | manufacturer-spec | NVIDIA | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, slotWidth, powerConnectors, includedAdapters, required12v2x6RatingW, boardPowerW, psuGuidance |
+| [GeForce RTX 5080 specifications](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/) | manufacturer-spec | NVIDIA | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, slotWidth, powerConnectors, includedAdapters, required12v2x6RatingW, boardPowerW, psuGuidance |
 
-Unknown: `thicknessMm`, `pcieCableGuidance`, `chipVendorPsuReference`, `pcieInterface`, `coolerDesign`, `fanCount`.
+Unknown: `heightMm`, `thicknessMm`, `pcieCableGuidance`, `chipVendorPsuReference`, `pcieInterface`, `coolerDesign`, `fanCount`.
 
-Notes: Power connectors as published: "3x PCIe 8-pin cables (adapter in box) OR 1x 450 W or greater PCIe Gen 5 cable". The page's preparation section refers to an "RTX 5090 Power Connector Adapter", apparently copied from the RTX 5090 page; the spec table is recorded. Required System Power is recorded as a recommendation (see the footnote).
+Notes: Power connectors as published: "3x PCIe 8-pin cables (adapter in box) OR 1x 450 W or greater PCIe Gen 5 cable". The page's preparation section refers to an "RTX 5090 Power Connector Adapter", apparently copied from the RTX 5090 page; the spec table is recorded. Required System Power is recorded as a recommendation (see the footnote). NVIDIA labels the second dimension "Width"; it is not recorded as height. Thickness in mm is not stated.
 
 #### NVIDIA GeForce RTX 5070 Founders Edition (`nvidia-geforce-rtx-5070-founders-edition`)
 
@@ -546,11 +566,11 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [GeForce RTX 5070 Family specifications](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/) | manufacturer-spec | NVIDIA | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, slotWidth, powerConnectors, includedAdapters, required12v2x6RatingW, boardPowerW, psuGuidance |
+| [GeForce RTX 5070 Family specifications](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/) | manufacturer-spec | NVIDIA | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, slotWidth, powerConnectors, includedAdapters, required12v2x6RatingW, boardPowerW, psuGuidance |
 
-Unknown: `thicknessMm`, `pcieCableGuidance`, `chipVendorPsuReference`, `pcieInterface`, `coolerDesign`, `fanCount`.
+Unknown: `heightMm`, `thicknessMm`, `pcieCableGuidance`, `chipVendorPsuReference`, `pcieInterface`, `coolerDesign`, `fanCount`.
 
-Notes: From the RTX 5070 column of the RTX 5070 Family table (the RTX 5070 Ti column has no Founders Edition). Power connectors as published: "2x PCIe 8-pin cables (adapter in box) OR 300 W or greater PCIe Gen 5 cable". NVIDIA describes the card's connection as a "PCIe Gen 5 cable"; it is recorded as the 12V-2x6 connector family.
+Notes: From the RTX 5070 column of the RTX 5070 Family table (the RTX 5070 Ti column has no Founders Edition). Power connectors as published: "2x PCIe 8-pin cables (adapter in box) OR 300 W or greater PCIe Gen 5 cable". NVIDIA describes the card's connection as a "PCIe Gen 5 cable"; it is recorded as the 12V-2x6 connector family. NVIDIA gives the dimensions for this Founders Edition column. NVIDIA labels the second dimension "Width"; it is not recorded as height. Thickness in mm is not stated.
 
 #### ASUS TUF Gaming GeForce RTX 5070 Ti 16GB GDDR7 OC Edition (`asus-tuf-gaming-geforce-rtx-5070-ti-oc`)
 
@@ -559,12 +579,12 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [TUF-RTX5070TI-O16G-GAMING tech specs](https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5070ti-o16g-gaming/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, thicknessMm, slotWidth, powerConnectors, includedAdapters, psuGuidance, appearance.rgb |
+| [TUF-RTX5070TI-O16G-GAMING tech specs](https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5070ti-o16g-gaming/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, slotWidth, powerConnectors, includedAdapters, psuGuidance, appearance.rgb |
 | [GeForce RTX 5070 Family specifications (NVIDIA reference figures)](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/) | manufacturer-spec | NVIDIA | 2026-12-21 | chipVendorPsuReference |
 
-Unknown: `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `pcieInterface`, `coolerDesign`, `fanCount`, `appearance.finish`.
+Unknown: `heightMm`, `thicknessMm`, `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `pcieInterface`, `coolerDesign`, `fanCount`, `appearance.finish`.
 
-Notes: Power connectors: "1 x 16-pin" (recorded as 12V-2x6). Accessories include "1 x Adpater Cable (1 to 3)" [sic]; with a single 16-pin input this is recorded as a three-PCIe-8-pin to 16-pin adapter, though ASUS does not name the connector types. Board power and PCIe lane count are not stated. AURA SYNC: ARGB.
+Notes: Power connectors: "1 x 16-pin" (recorded as 12V-2x6). Accessories include "1 x Adpater Cable (1 to 3)" [sic]; with a single 16-pin input this is recorded as a three-PCIe-8-pin to 16-pin adapter, though ASUS does not name the connector types. Board power and PCIe lane count are not stated. AURA SYNC: ARGB. ASUS lists "Dimensions" as three unlabeled values; the first (largest) is recorded as length, following the usual length x height x thickness order. The other two axes are not labeled, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks.
 
 #### ASUS Prime GeForce RTX 5070 12GB GDDR7 (`asus-prime-geforce-rtx-5070`)
 
@@ -573,12 +593,12 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [PRIME-RTX5070-12G tech specs](https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rtx5070-12g/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, thicknessMm, slotWidth, powerConnectors, includedAdapters, psuGuidance |
+| [PRIME-RTX5070-12G tech specs](https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rtx5070-12g/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, slotWidth, powerConnectors, includedAdapters, psuGuidance |
 | [GeForce RTX 5070 Family specifications (NVIDIA reference figures)](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/) | manufacturer-spec | NVIDIA | 2026-12-21 | chipVendorPsuReference |
 
-Unknown: `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `pcieInterface`, `coolerDesign`, `fanCount`.
+Unknown: `heightMm`, `thicknessMm`, `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `pcieInterface`, `coolerDesign`, `fanCount`.
 
-Notes: Power connectors: "1 x 16-pin" (recorded as 12V-2x6). Accessories include "1 x Adapter Cable (1 to 2)", recorded as a two-PCIe-8-pin to 16-pin adapter (ASUS does not name the connector types). Board power and PCIe lane count are not stated.
+Notes: Power connectors: "1 x 16-pin" (recorded as 12V-2x6). Accessories include "1 x Adapter Cable (1 to 2)", recorded as a two-PCIe-8-pin to 16-pin adapter (ASUS does not name the connector types). Board power and PCIe lane count are not stated. ASUS lists "Dimensions" as three unlabeled values; the first (largest) is recorded as length, following the usual length x height x thickness order. The other two axes are not labeled, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks.
 
 #### ASUS Dual GeForce RTX 5060 White Edition 8GB GDDR7 (`asus-dual-geforce-rtx-5060-white`)
 
@@ -587,11 +607,11 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [DUAL-RTX5060-8G-WHITE tech specs](https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx5060-8g-white/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, thicknessMm, slotWidth, powerConnectors, includedAdapters, psuGuidance, appearance.finish |
+| [DUAL-RTX5060-8G-WHITE tech specs](https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx5060-8g-white/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, slotWidth, powerConnectors, includedAdapters, psuGuidance, appearance.finish |
 
-Unknown: `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `chipVendorPsuReference`, `pcieInterface`, `coolerDesign`, `fanCount`, `appearance.rgb`.
+Unknown: `heightMm`, `thicknessMm`, `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `chipVendorPsuReference`, `pcieInterface`, `coolerDesign`, `fanCount`, `appearance.rgb`.
 
-Notes: Accessories: Speedsetup Manual, Thank You Card (no power adapter). Board power and PCIe lane count are not stated. Finish is taken from the product name ("White Edition").
+Notes: Accessories: Speedsetup Manual, Thank You Card (no power adapter). Board power and PCIe lane count are not stated. Finish is taken from the product name ("White Edition"). ASUS lists "Dimensions" as three unlabeled values; the first (largest) is recorded as length, following the usual length x height x thickness order. The other two axes are not labeled, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks.
 
 ### Memory kits
 

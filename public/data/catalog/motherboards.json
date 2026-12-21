@@ -103,16 +103,25 @@
           {
             "cpuId": "amd-ryzen-5-5600x",
             "minBios": "2409",
+            "listedAs": [
+              "2409"
+            ],
             "notes": null
           },
           {
             "cpuId": "amd-ryzen-7-5800x3d",
             "minBios": "3211",
+            "listedAs": [
+              "3211"
+            ],
             "notes": null
           },
           {
             "cpuId": "amd-ryzen-9-5900x",
             "minBios": "2409",
+            "listedAs": [
+              "2409"
+            ],
             "notes": null
           }
         ]
@@ -233,16 +242,25 @@
           {
             "cpuId": "amd-ryzen-5-5600x",
             "minBios": "1004",
+            "listedAs": [
+              "1004"
+            ],
             "notes": null
           },
           {
             "cpuId": "amd-ryzen-7-5800x3d",
             "minBios": "2423",
+            "listedAs": [
+              "2423"
+            ],
             "notes": null
           },
           {
             "cpuId": "amd-ryzen-9-5900x",
             "minBios": "1004",
+            "listedAs": [
+              "1004"
+            ],
             "notes": null
           }
         ]
@@ -355,16 +373,25 @@
           {
             "cpuId": "amd-ryzen-5-5600x",
             "minBios": "1202",
+            "listedAs": [
+              "1202"
+            ],
             "notes": null
           },
           {
             "cpuId": "amd-ryzen-7-5800x3d",
             "minBios": "2603",
+            "listedAs": [
+              "2603"
+            ],
             "notes": null
           },
           {
             "cpuId": "amd-ryzen-9-5900x",
             "minBios": "1202",
+            "listedAs": [
+              "1202"
+            ],
             "notes": null
           }
         ]
@@ -488,27 +515,43 @@
           {
             "cpuId": "amd-ryzen-5-7600",
             "minBios": "0602",
+            "listedAs": [
+              "0602"
+            ],
             "notes": null
           },
           {
             "cpuId": "amd-ryzen-5-8600g",
             "minBios": "1807",
+            "listedAs": [
+              "1807"
+            ],
             "notes": null
           },
           {
             "cpuId": "amd-ryzen-7-7800x3d",
             "minBios": "0404",
+            "listedAs": [
+              "0404"
+            ],
             "notes": null
           },
           {
             "cpuId": "amd-ryzen-7-9700x",
             "minBios": "2613",
+            "listedAs": [
+              "2613"
+            ],
             "notes": null
           },
           {
             "cpuId": "amd-ryzen-7-9800x3d",
             "minBios": "2613",
-            "notes": "ASUS lists the 9800X3D twice; both rows give 2613."
+            "listedAs": [
+              "2613",
+              "2613"
+            ],
+            "notes": "ASUS lists this processor 2 times; every row gives 2613."
           }
         ]
       },
@@ -630,27 +673,47 @@
           {
             "cpuId": "amd-ryzen-5-7600",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
           },
           {
             "cpuId": "amd-ryzen-5-8600g",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
           },
           {
             "cpuId": "amd-ryzen-7-7800x3d",
             "minBios": "1409",
+            "listedAs": [
+              "1409"
+            ],
             "notes": null
           },
           {
             "cpuId": "amd-ryzen-7-9700x",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
           },
           {
             "cpuId": "amd-ryzen-7-9800x3d",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. ASUS lists the 9800X3D twice, once with \"all\" and once with BIOS 2613; the minimum is recorded as unknown."
+            "listedAs": [
+              "all",
+              "2613"
+            ],
+            "minBiosIssue": "conflicting-rows",
+            "notes": "ASUS lists this processor 2 times with different \"Validated since BIOS\" values (\"all\" and 2613). The rows can't be reconciled from the page, so the minimum version is recorded as unknown and no conclusive BIOS result is given."
           }
         ]
       },
@@ -764,27 +827,47 @@
           {
             "cpuId": "amd-ryzen-5-7600",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
           },
           {
             "cpuId": "amd-ryzen-5-8600g",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
           },
           {
             "cpuId": "amd-ryzen-7-7800x3d",
             "minBios": "1409",
+            "listedAs": [
+              "1409"
+            ],
             "notes": null
           },
           {
             "cpuId": "amd-ryzen-7-9700x",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
           },
           {
             "cpuId": "amd-ryzen-7-9800x3d",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. ASUS lists the 9800X3D twice, once with \"all\" and once with BIOS 2611; the minimum is recorded as unknown."
+            "listedAs": [
+              "all",
+              "2611"
+            ],
+            "minBiosIssue": "conflicting-rows",
+            "notes": "ASUS lists this processor 2 times with different \"Validated since BIOS\" values (\"all\" and 2611). The rows can't be reconciled from the page, so the minimum version is recorded as unknown and no conclusive BIOS result is given."
           }
         ]
       },
@@ -906,27 +989,47 @@
           {
             "cpuId": "amd-ryzen-5-7600",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
           },
           {
             "cpuId": "amd-ryzen-5-8600g",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
           },
           {
             "cpuId": "amd-ryzen-7-7800x3d",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
           },
           {
             "cpuId": "amd-ryzen-7-9700x",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
           },
           {
             "cpuId": "amd-ryzen-7-9800x3d",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
           }
         ]
       },
@@ -1048,27 +1151,48 @@
           {
             "cpuId": "amd-ryzen-5-7600",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
           },
           {
             "cpuId": "amd-ryzen-5-8600g",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
           },
           {
             "cpuId": "amd-ryzen-7-7800x3d",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
           },
           {
             "cpuId": "amd-ryzen-7-9700x",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
           },
           {
             "cpuId": "amd-ryzen-7-9800x3d",
             "minBios": null,
-            "notes": "ASUS lists \"Validated since BIOS: all\". ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. ASUS lists the 9800X3D twice; both rows give \"all\"."
+            "listedAs": [
+              "all",
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. ASUS lists this processor 2 times; every row gives \"all\"."
           }
         ]
       },

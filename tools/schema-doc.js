@@ -30,7 +30,7 @@ L("- Synthetic or test data (`synthetic: true`, test domains) is rejected.");
 L();
 L("Envelope: `id`, `kind`, `manufacturer`, `model`, `partNumbers`, `revision`, `series`, `specs`, `appearance` (optional), `sources`, `verification`, and `cpuSupport` (motherboards only).");
 L();
-L("Motherboard `cpuSupport`: `{ src, listCheckedOn, entries: [{ cpuId, minBios, notes }] }`. `minBios` is a version in the board's BIOS format, `\"initial\"` (supported from the first BIOS), or `null` (not stated). `cpuSupport` is `null` when the list couldn't be read.");
+L("Motherboard `cpuSupport`: `{ src, listCheckedOn, entries: [{ cpuId, minBios, notes, listedAs?, minBiosIssue? }] }`. `minBios` is a version in the board's BIOS format, `\"initial\"` (supported from the first BIOS), or `null` (unknown). `listedAs` holds the raw value of each row the maker's list shows for the CPU. `minBiosIssue` explains an unknown minimum: `\"unclear-value\"` (the list shows a value it doesn't define, such as \"all\") or `\"conflicting-rows\"` (rows give different versions; no conclusive BIOS result is given). `cpuSupport` is `null` when the list couldn't be read.");
 L();
 for (const kind of [...KINDS, ...USER_ONLY_KINDS]) {
   L(`## ${kind}${USER_ONLY_KINDS.includes(kind) ? " (visitor-entered only in Phase 2)" : ""}`);

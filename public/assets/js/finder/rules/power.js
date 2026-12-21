@@ -126,7 +126,7 @@ export const gpuPowerConnectors = {
         if (viaAdapter && (viaAdapter.kind === "ok" || viaAdapter.kind === "pigtail")) {
           pcieTotal = 0;
           push(viaAdapter.ev); push([evidence("gpu", gpu, "includedAdapters")]);
-          solutions.push(`the card maker's included adapter (${adapter.fromCount}× 8-pin PCIe to 12V-2x6), using ${adapter.fromCount * h12Needed} of the power supply's PCIe connectors`);
+          solutions.push(`the card maker's included adapter (${adapter.makerWording ? `listed as "${adapter.makerWording}", ` : ""}${adapter.fromCount}× 8-pin PCIe to 12V-2x6), using ${adapter.fromCount * h12Needed} of the power supply's PCIe connectors`);
           if (viaAdapter.note) notes.unshift(viaAdapter.note);
         } else if (official) {
           push([evidence("psu", psu, "officialCables")]);

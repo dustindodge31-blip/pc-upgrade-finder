@@ -11,6 +11,8 @@ export const KINDS = ["cpu", "motherboard", "gpu", "memory", "psu"];
 export const USER_ONLY_KINDS = ["case", "cooler"];
 export const SOURCE_TYPES = ["manufacturer-spec", "cpu-support-list", "manual-pdf", "datasheet"];
 export const REVERIFY_MONTHS = { standard: 12, biosSupport: 6 };
+export const MIN_BIOS_ISSUES = ["unclear-value", "conflicting-rows"];
+const CPU_SUPPORT_ENTRY_KEYS = ["cpuId", "minBios", "notes", "listedAs", "minBiosIssue"];
 
 // ---------------------------------------------------------------------------
 // Value types
@@ -105,7 +107,8 @@ export const SPEC_FIELDS = {
     thicknessMm: { type: T.num(10, 120), label: "Thickness (mm)" },
     slotWidth: { type: T.num(1, 5), label: "Slot width" },
     powerConnectors: { type: T.list(T.obj({ type: T.enum(GPU_CONNECTORS), count: T.int(1, 4) })), label: "Power connectors" },
-    includedAdapters: { type: T.list(T.obj({ from: T.enum(["8-pin PCIe"]), fromCount: T.int(1, 4), to: T.enum(["12V-2x6"]) })), label: "Included power adapters" },
+    // makerWording: the adapter exactly as the card maker lists it (e.g. ASUS "Adapter Cable (1 to 2)").
+    includedAdapters: { type: T.list(T.obj({ from: T.enum(["8-pin PCIe"]), fromCount: T.int(1, 4), to: T.enum(["12V-2x6"]), makerWording: T.str(200) }, { optional: ["makerWording"] })), label: "Included power adapters" },
     required12v2x6RatingW: { type: T.enum([150, 300, 450, 600]), label: "Required 12V-2x6 cable rating (W)" },
     boardPowerW: { type: T.int(10, 1000), label: "Board power (W)" },
     psuGuidance: {
@@ -317,6 +320,19 @@ export function validateEntry(entry, options = {}) {
           if (!(e.minBios === null || e.minBios === "initial" || (typeof e.minBios === "string" && e.minBios.trim())))
             err(`cpuSupport ${e.cpuId}: minBios must be a version, "initial" or null (unknown)`);
           if (e.notes !== null && typeof e.notes !== "string") err(`cpuSupport ${e.cpuId}: notes must be text or null`);
+          for (const k of Object.keys(e)) if (!CPU_SUPPORT_ENTRY_KEYS.includes(k)) err(`cpuSupport ${e.cpuId}: unknown key "${k}"`);
+          // listedAs: the raw "since BIOS" value of each row the maker's list shows for this CPU (optional).
+          if (e.listedAs !== undefined && !(Array.isArray(e.listedAs) && e.listedAs.length && e.listedAs.every((x) => typeof x === "string" && x.trim())))
+            err(`cpuSupport ${e.cpuId}: listedAs must be a non-empty list of the values shown on the support list`);
+          // minBiosIssue explains why minBios is unknown: the list's value isn't defined ("all"), or its rows disagree.
+          if (e.minBiosIssue !== undefined) {
+            if (!MIN_BIOS_ISSUES.includes(e.minBiosIssue)) err(`cpuSupport ${e.cpuId}: minBiosIssue must be one of ${MIN_BIOS_ISSUES.join(", ")}`);
+            if (e.minBios !== null) err(`cpuSupport ${e.cpuId}: minBiosIssue is only valid when minBios is null (unknown)`);
+            if (e.minBiosIssue === "conflicting-rows" && !(Array.isArray(e.listedAs) && new Set(e.listedAs).size > 1))
+              err(`cpuSupport ${e.cpuId}: conflicting-rows needs listedAs with at least two different values`);
+          }
+          if (Array.isArray(e.listedAs) && new Set(e.listedAs).size > 1 && e.minBiosIssue !== "conflicting-rows")
+            err(`cpuSupport ${e.cpuId}: listedAs has different values, so minBios must be null with minBiosIssue "conflicting-rows"`);
           if (typeof e.minBios === "string" && e.minBios !== "initial") {
             const scheme = specs.biosVendorScheme && specs.biosVendorScheme.v;
             const code = specs.biosBoardCode && specs.biosBoardCode.v;
