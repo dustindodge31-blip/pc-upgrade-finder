@@ -2,15 +2,16 @@
 // plans from recommend(). Beginner view first; technical details on request.
 import { el, sourceLink, append } from "./dom.js";
 import { STATUS_TEXT, formatDate } from "./format.js";
-import { SLOW_AREAS, PRIORITIES } from "../recommend.js";
+import { SLOW_AREAS, PRIORITIES, CLASSIFICATION_TEXT } from "../recommend.js";
 import { pill } from "./results.js";
 
 const TARGETS = [["cpu", "Processor"], ["gpu", "Graphics card"], ["memory", "Memory"], ["psu", "Power supply"]];
 const PRIORITY_TEXT = {
   performance: ["Performance", "Focus on the parts you chose, and show their published specifications side by side."],
-  balance: ["Balanced", "Fewest things to verify first, then your appearance preference."],
-  appearance: ["Appearance", "Parts that match your colour and lighting preference first."]
+  balance: ["Balanced", "Fewest things to verify first, then fewest extra parts, then your appearance preference."],
+  appearance: ["Appearance", "Among options that are equally verified, parts matching your colour and lighting come first."]
 };
+const DIRECTION_TEXT = { higher: "Higher published value", lower: "Lower published value", different: "Different capability" };
 const KIND_TEXT = { "drop-in": "Drop-in upgrade", platform: "New platform" };
 const ROLE_TITLE = { cpu: "Processor", motherboard: "Motherboard", memory: "Memory", gpu: "Graphics card", psu: "Power supply", cooler: "CPU cooler" };
 
@@ -150,8 +151,9 @@ function comparisonTable(cmp) {
   if (!cmp.rows.length) return el("p", { class: "hint", text: `${ROLE_TITLE[cmp.role]}: no published specifications differ from your current part, or they aren't known.` });
   return el("div", { class: "table-wrap" }, el("table", { class: "data-table" },
     el("caption", { text: `${ROLE_TITLE[cmp.role]}: published specifications` }),
-    el("thead", {}, el("tr", {}, ["Specification", "Now", cmp.to].map((h) => el("th", { scope: "col", text: h })))),
-    el("tbody", {}, cmp.rows.map((r) => el("tr", {}, el("th", { scope: "row", text: r.label }), el("td", { text: r.from }), el("td", { text: r.to }))))));
+    el("thead", {}, el("tr", {}, ["Specification", "Now", cmp.to, "Difference"].map((h) => el("th", { scope: "col", text: h })))),
+    el("tbody", {}, cmp.rows.map((r) => el("tr", { dataset: { direction: r.direction || "none" } }, el("th", { scope: "row", text: r.label }), el("td", { text: r.from }), el("td", { text: r.to }),
+      el("td", { text: DIRECTION_TEXT[r.direction] || (r.kind === "info" ? "For reference" : "Not comparable") }))))));
 }
 
 function technicalDetails(plan, catalog, open, onToggle) {
@@ -161,7 +163,7 @@ function technicalDetails(plan, catalog, open, onToggle) {
     el("summary", { text: "Technical details" }),
     el("div", { class: "disclosure-body" },
       plan.comparisons.map(comparisonTable),
-      el("p", { class: "hint", text: "Higher numbers don't guarantee better real-world performance; this tool doesn't rank performance." }),
+      el("p", { class: "hint", text: "These are published specifications, not measured performance. A higher value doesn't by itself mean the part is faster, and this tool doesn't rank performance." }),
       el("ul", { class: "group-summaries plan-groups", "aria-label": "Checks by area for this plan" }, plan.report.groups.map((g) =>
         el("li", { class: "group-summary", dataset: { group: g.id, status: g.status } },
           el("p", { class: "group-summary-title", text: g.title }), pill(g.status, g.provisional ? STATUS_TEXT[g.status].short : g.label),
@@ -183,11 +185,12 @@ function technicalDetails(plan, catalog, open, onToggle) {
 
 function planCard(plan, i, ctx) {
   const titleId = `${planDomId(plan)}-title`;
-  return el("li", { class: `plan card plan--${plan.label.status}`, id: planDomId(plan), dataset: { plan: plan.id, kind: plan.kind, status: plan.label.status }, "aria-labelledby": titleId },
+  return el("li", { class: `plan card plan--${plan.label.status}`, id: planDomId(plan), dataset: { plan: plan.id, kind: plan.kind, status: plan.label.status, open: String(plan.open.length), classification: plan.classification || "" }, "aria-labelledby": titleId },
     el("div", { class: "plan-head" },
       el("span", { class: "part-step", "aria-hidden": "true", text: String(i + 1) }),
       el("div", { class: "plan-head-text" },
-        el("p", { class: "plan-kind" }, el("span", { class: "tag", text: KIND_TEXT[plan.kind] }), plan.biosSteps ? el("span", { class: "tag tag-required", text: "BIOS update" }) : null),
+        el("p", { class: "plan-kind" }, el("span", { class: "tag", text: KIND_TEXT[plan.kind] }),
+          plan.classification ? el("span", { class: `tag tag-class tag-class--${plan.classification}`, text: CLASSIFICATION_TEXT[plan.classification] }) : null, plan.biosSteps ? el("span", { class: "tag tag-required", text: "BIOS update" }) : null),
         el("h3", { class: "plan-title", id: titleId }, el("span", { class: "visually-hidden", text: `Plan ${i + 1}: ` }), plan.title))),
     el("div", { class: "plan-status" }, pill(plan.label.status, plan.label.text)),
     changeList(plan),

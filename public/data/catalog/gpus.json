@@ -337,10 +337,7 @@
           "v": "GDDR6",
           "src": "s1"
         },
-        "lengthMm": {
-          "v": 340,
-          "src": "s1"
-        },
+        "lengthMm": null,
         "heightMm": null,
         "thicknessMm": null,
         "slotWidth": {
@@ -410,6 +407,7 @@
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
         "status": "partial",
         "unknownFields": [
+          "specs.lengthMm",
           "specs.heightMm",
           "specs.thicknessMm",
           "specs.required12v2x6RatingW",
@@ -421,7 +419,7 @@
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "Board dimensions: \"340mm*132mm*69mm\" (352mm*149mm*69mm with bracket), with no axis labels. The first value is recorded as length (the without-bracket figure, following the usual length x height x thickness order); the other two axes are not labeled, so height and thickness are recorded as unknown. Slot: \"3\". Extension power connector: \"Three 8-pin PCI Express Power connectors\". Accessories: graphics card keycap and graphics card holder (no power adapter). Board power is not stated. Finish is taken from the product name (\"Spectral White\")."
+        "notes": "Board dimensions: \"340mm*132mm*69mm\" (352mm*149mm*69mm with bracket), with no axis labels. Because PowerColor doesn't say which value is the length, length, height and thickness are all recorded as unknown (catalog 0.1.2), so the case-length check returns Needs Verification. The first value is probably the length, but that is not confirmed. Slot: \"3\". Extension power connector: \"Three 8-pin PCI Express Power connectors\". Accessories: graphics card keycap and graphics card holder (no power adapter). Board power is not stated. Finish is taken from the product name (\"Spectral White\")."
       }
     },
     {
@@ -753,10 +751,7 @@
           "v": "GDDR7",
           "src": "s1"
         },
-        "lengthMm": {
-          "v": 329,
-          "src": "s1"
-        },
+        "lengthMm": null,
         "heightMm": null,
         "thicknessMm": null,
         "slotWidth": {
@@ -836,6 +831,7 @@
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
         "status": "partial",
         "unknownFields": [
+          "specs.lengthMm",
           "specs.heightMm",
           "specs.thicknessMm",
           "specs.required12v2x6RatingW",
@@ -848,7 +844,7 @@
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "Power connectors: \"1 x 16-pin\" (recorded as 12V-2x6). Accessories include \"1 x Adpater Cable (1 to 3)\" [sic]; with a single 16-pin input this is recorded as a three-PCIe-8-pin to 16-pin adapter, though ASUS does not name the connector types. Board power and PCIe lane count are not stated. AURA SYNC: ARGB. ASUS lists \"Dimensions\" as three unlabeled values; the first (largest) is recorded as length, following the usual length x height x thickness order. The other two axes are not labeled, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks."
+        "notes": "Power connectors: \"1 x 16-pin\" (recorded as 12V-2x6). Accessories include \"1 x Adpater Cable (1 to 3)\" [sic]; with a single 16-pin input this is recorded as a three-PCIe-8-pin to 16-pin adapter, though ASUS does not name the connector types. Board power and PCIe lane count are not stated. AURA SYNC: ARGB. ASUS lists \"Dimensions\" as \"329 x 140 x 62.5 mm\" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown (catalog 0.1.2), so the case-length check returns Needs Verification. The stated slot width is used for thickness checks."
       }
     },
     {
@@ -874,10 +870,7 @@
           "v": "GDDR7",
           "src": "s1"
         },
-        "lengthMm": {
-          "v": 304,
-          "src": "s1"
-        },
+        "lengthMm": null,
         "heightMm": null,
         "thicknessMm": null,
         "slotWidth": {
@@ -950,6 +943,7 @@
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
         "status": "partial",
         "unknownFields": [
+          "specs.lengthMm",
           "specs.heightMm",
           "specs.thicknessMm",
           "specs.required12v2x6RatingW",
@@ -961,7 +955,7 @@
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "Power connectors: \"1 x 16-pin\" (recorded as 12V-2x6). Accessories include \"1 x Adapter Cable (1 to 2)\", recorded as a two-PCIe-8-pin to 16-pin adapter (ASUS does not name the connector types). Board power and PCIe lane count are not stated. ASUS lists \"Dimensions\" as three unlabeled values; the first (largest) is recorded as length, following the usual length x height x thickness order. The other two axes are not labeled, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks."
+        "notes": "Power connectors: \"1 x 16-pin\" (recorded as 12V-2x6). Accessories include \"1 x Adapter Cable (1 to 2)\", recorded as a two-PCIe-8-pin to 16-pin adapter (ASUS does not name the connector types). Board power and PCIe lane count are not stated. ASUS lists \"Dimensions\" as \"304 x 126 x 50 mm\" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown (catalog 0.1.2), so the case-length check returns Needs Verification. The stated slot width is used for thickness checks."
       }
     },
     {
@@ -987,10 +981,7 @@
           "v": "GDDR7",
           "src": "s1"
         },
-        "lengthMm": {
-          "v": 228,
-          "src": "s1"
-        },
+        "lengthMm": null,
         "heightMm": null,
         "thicknessMm": null,
         "slotWidth": {
@@ -1051,6 +1042,7 @@
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
         "status": "partial",
         "unknownFields": [
+          "specs.lengthMm",
           "specs.heightMm",
           "specs.thicknessMm",
           "specs.required12v2x6RatingW",
@@ -1064,7 +1056,7 @@
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "Accessories: Speedsetup Manual, Thank You Card (no power adapter). Board power and PCIe lane count are not stated. Finish is taken from the product name (\"White Edition\"). ASUS lists \"Dimensions\" as three unlabeled values; the first (largest) is recorded as length, following the usual length x height x thickness order. The other two axes are not labeled, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks."
+        "notes": "Accessories: Speedsetup Manual, Thank You Card (no power adapter). Board power and PCIe lane count are not stated. Finish is taken from the product name (\"White Edition\"). ASUS lists \"Dimensions\" as \"228 x 123 x 50 mm\" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown (catalog 0.1.2), so the case-length check returns Needs Verification. The stated slot width is used for thickness checks."
       }
     }
   ]

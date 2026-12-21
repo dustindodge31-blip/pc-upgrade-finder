@@ -2,6 +2,11 @@
 
 Changes to `public/data/catalog/`. Each release of catalog data needs approval (see `docs/catalog-source-report.md`).
 
+## 0.1.2 (2026-12-21): Stage 5 review follow-up
+
+- **Graphics card length.** ASUS and PowerColor publish three unlabeled dimensions. 0.1.1 recorded the first value as length; under the Stage 5 review this inference is no longer treated as a confirmed length. Length is now unknown for the PowerColor Red Devil Spectral White RX 9070 XT, ASUS TUF GAMING RTX 5070 Ti OC, ASUS Prime RTX 5070 and ASUS Dual RTX 5060 White. Each entry's notes quote the published values. The case-length check returns Needs Verification for these cards.
+- No entries added or removed; no schema changes; no domains added. Not yet approved for public release.
+
 ## 0.1.1 (2026-12-21): Stage 3 review follow-ups
 
 0.1.0 was approved as the initial development dataset; this version applies the review decisions. Not yet approved for public release.

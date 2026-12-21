@@ -425,6 +425,8 @@ input[type="text"] {
 .plan-kind { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .plan-title { margin: 0; font-size: 1.15rem; font-weight: 740; overflow-wrap: anywhere; }
 .plan-status .pill { white-space: normal; text-align: left; }
+.tag-class--potential-upgrade, .tag-class--added { color: #9fdcff; border-color: rgba(58, 183, 255, 0.4); background: rgba(58, 183, 255, 0.08); }
+.tag-class--alternative { color: var(--text-soft); }
 .tag-required { color: #fde68a; border-color: var(--warn-line); background: var(--warn-bg); }
 .plan-changes { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .plan-change { padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.02); display: grid; gap: 4px; align-content: start; min-width: 0; }

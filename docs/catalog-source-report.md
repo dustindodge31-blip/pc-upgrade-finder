@@ -1,12 +1,12 @@
 # Hardware catalog: source and validation report
 
-Stage 3 of Phase 2, with the follow-ups from the Stage 3 review. Catalog version 0.1.1, researched and verified on 2026-12-21.
+Stage 3 of Phase 2, with the follow-ups from the Stage 3 and Stage 5 reviews. Catalog version 0.1.2, researched and verified on 2026-12-21.
 
 **Status: approved as the initial development dataset (2026-12-21). Not yet approved for public release.** Before release, a review-ready report with exact model names, source URLs, unresolved issues and verification status is required. Nothing has been pushed or deployed.
 
 ### Decisions from the Stage 3 review
 
-| # | Decision | How it is applied in 0.1.1 |
+| # | Decision | How it is applied in 0.1.2 |
 |---|---|---|
 | 1 | NVIDIA "Required System Power" is manufacturer guidance based on a specified configuration | Recorded as `recommended`. Below it: Needs Verification, never an automatic Incompatible (item 8) |
 | 2 | Accept the ASUS "1 to 3" / "1 to 2" adapter interpretation if the exact adapter and its connections are documented; daisy-chained cables are not assumed safe or sufficient | Each adapter now carries the maker's exact wording (`includedAdapters[].makerWording`), which results quote. The adapter's 8-pin plugs must be fed by separate PCIe cables unless a maker explicitly allows a daisy-chained cable (item 10) |
@@ -14,6 +14,7 @@ Stage 3 of Phase 2, with the follow-ups from the Stage 3 review. Catalog version
 | 4 | Use Sapphire's "H" as thickness only if confirmed against the exact product's dimensions | Not confirmable from Sapphire's documentation, so thickness is unknown. The same rule is applied to every card whose maker doesn't label its axes (item 9) |
 | 5 | Five power supplies are acceptable for V1; do not invent a sixth | Unchanged: 5 |
 | 6 | An ASUS-only motherboard catalog is acceptable for development; the UI must say so | The finder states the catalog's coverage next to the motherboard choice and in its coverage panel |
+| 7 | (Stage 5 review) Don't treat inferred dimensions on the four ASUS/PowerColor cards as confirmed lengths | Length is unknown for those cards; the published unlabeled dimensions are quoted in their notes. The case-length check returns Needs Verification for them (item 15) |
 
 ## 1. Summary
 
@@ -124,7 +125,7 @@ Each item records what was done and why.
 12. **Corsair RM1000x efficiency.** The spec table says Cybenetics Gold, but the marketing text mentions "Platinum/Titanium efficiency". The spec table is recorded; efficiency is informational only.
 13. **Corsair 12V-2x6 cable ratings.** The RM850x and SF750 pages don't state the rating of the included cable. The "600W 12V-2x6 cable" shown on the RM850x page is a separately sold accessory and isn't counted. Only the RM1000x states one ("rated for 600W").
 14. **Seasonic connector table.** The original FOCUS GX datasheet's PDF layout misaligns the table columns. It was read in raw text order, which pairs each model with its row: GX-650 "4 (2 cables)", GX-850 "6 (3 cables)".
-15. **Graphics card length from unlabeled dimensions (new in 0.1.1, needs approval).** ASUS and PowerColor list three unlabeled values. The first and largest is recorded as length, following the usual length × height × thickness order; PowerColor's "with bracket" figure (352 mm) is longer, consistent with the first value being length. This affects four cards (ASUS TUF RTX 5070 Ti, Prime RTX 5070, Dual RTX 5060, PowerColor Red Devil). The alternative is to record their length as unknown, which turns the case-length check into Needs Verification for them.
+15. **Graphics card length from unlabeled dimensions (resolved in 0.1.2 by review decision 7).** ASUS and PowerColor list three unlabeled values: ASUS TUF RTX 5070 Ti "329 x 140 x 62.5 mm", ASUS Prime RTX 5070 "304 x 126 x 50 mm", ASUS Dual RTX 5060 "228 x 123 x 50 mm", PowerColor Red Devil "340mm*132mm*69mm" ("352mm*149mm*69mm with bracket"). 0.1.1 recorded the first value as length. In 0.1.2 length is **unknown** for these four cards, because neither maker says which value is the length. The values are quoted in each entry's notes so visitors can compare them with their case, and the case-length check returns Needs Verification. Slot width is still used for the thickness check. Still unresolved: a labeled length from ASUS or PowerColor would let these cards be checked conclusively.
 
 ## 6. Rejected candidates
 
@@ -150,6 +151,7 @@ Each item records what was done and why.
 - **Graphics cards.**
   - NVIDIA and ASUS don't state the PCIe lane count, so the PCIe-link check doesn't run for those cards.
   - Board power is unstated for PowerColor and ASUS cards. Thickness in mm and height are unknown for every card (item 9); slot width is known for all ten.
+  - Length is unknown for the PowerColor and three ASUS cards (item 15), so their case-length check is always Needs Verification.
   - No card in the catalog documents a requirement for separate PCIe cables (`pcieCableGuidance`). No power supply documents daisy-chain guidance (`pcieDaisyChain`). Those D3 paths are covered by synthetic tests only.
 - **Memory.** Module heights aren't on the G.SKILL specification pages, except the Flare X5 (33 mm, from the page's series description).
 - **Power supplies.**
@@ -196,13 +198,13 @@ The validator reports entries due within two months as warnings, and overdue ent
 
 <!-- GENERATED:START (tools/source-report.js) -->
 
-Generated from `public/data/catalog/` (catalog version 0.1.1). Validation as of 2026-12-21: **37 entries, 0 errors, 0 warnings.**
+Generated from `public/data/catalog/` (catalog version 0.1.2). Validation as of 2026-12-21: **37 entries, 0 errors, 0 warnings.**
 
 | Kind | Entries | Fully verified | Partial | Unknown values |
 |---|---|---|---|---|
 | Processors | 8 | 7 | 1 | 2 |
 | Motherboards | 8 | 0 | 8 | 27 |
-| Graphics cards | 10 | 0 | 10 | 76 |
+| Graphics cards | 10 | 0 | 10 | 80 |
 | Memory kits | 6 | 1 | 5 | 6 |
 | Power supplies | 5 | 0 | 5 | 15 |
 
@@ -530,11 +532,11 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [Red Devil Spectral White AMD Radeon RX 9070 XT 16GB GDDR6 specifications](https://www.powercolor.com/product-detail231.htm) | manufacturer-spec | PowerColor | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, slotWidth, powerConnectors, includedAdapters, psuGuidance, pcieInterface, appearance.finish, appearance.rgb |
+| [Red Devil Spectral White AMD Radeon RX 9070 XT 16GB GDDR6 specifications](https://www.powercolor.com/product-detail231.htm) | manufacturer-spec | PowerColor | 2026-12-21 | gpuChip, memoryGB, memoryType, slotWidth, powerConnectors, includedAdapters, psuGuidance, pcieInterface, appearance.finish, appearance.rgb |
 
-Unknown: `heightMm`, `thicknessMm`, `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `chipVendorPsuReference`, `coolerDesign`, `fanCount`.
+Unknown: `lengthMm`, `heightMm`, `thicknessMm`, `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `chipVendorPsuReference`, `coolerDesign`, `fanCount`.
 
-Notes: Board dimensions: "340mm*132mm*69mm" (352mm*149mm*69mm with bracket), with no axis labels. The first value is recorded as length (the without-bracket figure, following the usual length x height x thickness order); the other two axes are not labeled, so height and thickness are recorded as unknown. Slot: "3". Extension power connector: "Three 8-pin PCI Express Power connectors". Accessories: graphics card keycap and graphics card holder (no power adapter). Board power is not stated. Finish is taken from the product name ("Spectral White").
+Notes: Board dimensions: "340mm*132mm*69mm" (352mm*149mm*69mm with bracket), with no axis labels. Because PowerColor doesn't say which value is the length, length, height and thickness are all recorded as unknown (catalog 0.1.2), so the case-length check returns Needs Verification. The first value is probably the length, but that is not confirmed. Slot: "3". Extension power connector: "Three 8-pin PCI Express Power connectors". Accessories: graphics card keycap and graphics card holder (no power adapter). Board power is not stated. Finish is taken from the product name ("Spectral White").
 
 #### NVIDIA GeForce RTX 5090 Founders Edition (`nvidia-geforce-rtx-5090-founders-edition`)
 
@@ -579,12 +581,12 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [TUF-RTX5070TI-O16G-GAMING tech specs](https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5070ti-o16g-gaming/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, slotWidth, powerConnectors, includedAdapters, psuGuidance, appearance.rgb |
+| [TUF-RTX5070TI-O16G-GAMING tech specs](https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5070ti-o16g-gaming/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | gpuChip, memoryGB, memoryType, slotWidth, powerConnectors, includedAdapters, psuGuidance, appearance.rgb |
 | [GeForce RTX 5070 Family specifications (NVIDIA reference figures)](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/) | manufacturer-spec | NVIDIA | 2026-12-21 | chipVendorPsuReference |
 
-Unknown: `heightMm`, `thicknessMm`, `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `pcieInterface`, `coolerDesign`, `fanCount`, `appearance.finish`.
+Unknown: `lengthMm`, `heightMm`, `thicknessMm`, `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `pcieInterface`, `coolerDesign`, `fanCount`, `appearance.finish`.
 
-Notes: Power connectors: "1 x 16-pin" (recorded as 12V-2x6). Accessories include "1 x Adpater Cable (1 to 3)" [sic]; with a single 16-pin input this is recorded as a three-PCIe-8-pin to 16-pin adapter, though ASUS does not name the connector types. Board power and PCIe lane count are not stated. AURA SYNC: ARGB. ASUS lists "Dimensions" as three unlabeled values; the first (largest) is recorded as length, following the usual length x height x thickness order. The other two axes are not labeled, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks.
+Notes: Power connectors: "1 x 16-pin" (recorded as 12V-2x6). Accessories include "1 x Adpater Cable (1 to 3)" [sic]; with a single 16-pin input this is recorded as a three-PCIe-8-pin to 16-pin adapter, though ASUS does not name the connector types. Board power and PCIe lane count are not stated. AURA SYNC: ARGB. ASUS lists "Dimensions" as "329 x 140 x 62.5 mm" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown (catalog 0.1.2), so the case-length check returns Needs Verification. The stated slot width is used for thickness checks.
 
 #### ASUS Prime GeForce RTX 5070 12GB GDDR7 (`asus-prime-geforce-rtx-5070`)
 
@@ -593,12 +595,12 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [PRIME-RTX5070-12G tech specs](https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rtx5070-12g/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, slotWidth, powerConnectors, includedAdapters, psuGuidance |
+| [PRIME-RTX5070-12G tech specs](https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rtx5070-12g/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | gpuChip, memoryGB, memoryType, slotWidth, powerConnectors, includedAdapters, psuGuidance |
 | [GeForce RTX 5070 Family specifications (NVIDIA reference figures)](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/) | manufacturer-spec | NVIDIA | 2026-12-21 | chipVendorPsuReference |
 
-Unknown: `heightMm`, `thicknessMm`, `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `pcieInterface`, `coolerDesign`, `fanCount`.
+Unknown: `lengthMm`, `heightMm`, `thicknessMm`, `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `pcieInterface`, `coolerDesign`, `fanCount`.
 
-Notes: Power connectors: "1 x 16-pin" (recorded as 12V-2x6). Accessories include "1 x Adapter Cable (1 to 2)", recorded as a two-PCIe-8-pin to 16-pin adapter (ASUS does not name the connector types). Board power and PCIe lane count are not stated. ASUS lists "Dimensions" as three unlabeled values; the first (largest) is recorded as length, following the usual length x height x thickness order. The other two axes are not labeled, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks.
+Notes: Power connectors: "1 x 16-pin" (recorded as 12V-2x6). Accessories include "1 x Adapter Cable (1 to 2)", recorded as a two-PCIe-8-pin to 16-pin adapter (ASUS does not name the connector types). Board power and PCIe lane count are not stated. ASUS lists "Dimensions" as "304 x 126 x 50 mm" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown (catalog 0.1.2), so the case-length check returns Needs Verification. The stated slot width is used for thickness checks.
 
 #### ASUS Dual GeForce RTX 5060 White Edition 8GB GDDR7 (`asus-dual-geforce-rtx-5060-white`)
 
@@ -607,11 +609,11 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [DUAL-RTX5060-8G-WHITE tech specs](https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx5060-8g-white/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, slotWidth, powerConnectors, includedAdapters, psuGuidance, appearance.finish |
+| [DUAL-RTX5060-8G-WHITE tech specs](https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx5060-8g-white/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | gpuChip, memoryGB, memoryType, slotWidth, powerConnectors, includedAdapters, psuGuidance, appearance.finish |
 
-Unknown: `heightMm`, `thicknessMm`, `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `chipVendorPsuReference`, `pcieInterface`, `coolerDesign`, `fanCount`, `appearance.rgb`.
+Unknown: `lengthMm`, `heightMm`, `thicknessMm`, `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `chipVendorPsuReference`, `pcieInterface`, `coolerDesign`, `fanCount`, `appearance.rgb`.
 
-Notes: Accessories: Speedsetup Manual, Thank You Card (no power adapter). Board power and PCIe lane count are not stated. Finish is taken from the product name ("White Edition"). ASUS lists "Dimensions" as three unlabeled values; the first (largest) is recorded as length, following the usual length x height x thickness order. The other two axes are not labeled, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks.
+Notes: Accessories: Speedsetup Manual, Thank You Card (no power adapter). Board power and PCIe lane count are not stated. Finish is taken from the product name ("White Edition"). ASUS lists "Dimensions" as "228 x 123 x 50 mm" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown (catalog 0.1.2), so the case-length check returns Needs Verification. The stated slot width is used for thickness checks.
 
 ### Memory kits
 

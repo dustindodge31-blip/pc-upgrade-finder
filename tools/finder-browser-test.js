@@ -226,8 +226,9 @@ try {
   check(full.power.status === "compatible" && full.bios.label === "Compatible · based on your entries" && full.core.status === "needs-verification" && /provisionally compatible/i.test(full.core.text),
     "Real build: Power confirmed on manufacturer data; Core provisional because the BIOS version is your entry", `${full.core.status} / ${full.power.status}`);
   check(/"1 x Adpater Cable \(1 to 3\)"/.test(full.conn.text) && /Uses 3 separate PCIe cables/.test(full.conn.text), "Adapter result quotes the maker's adapter and uses separate cables", full.conn.label);
-  check(full.length.label === "Compatible · based on your entries" && full.fit.status === "needs-verification", "Physical fit relies on case entries: provisionally compatible", full.fit.text.split("\n").join(" "));
-  check(full.verdict.status === "needs-verification" && /provisionally compatible/.test(full.verdict.label), "Complete build with visitor case data: Needs Verification · provisionally compatible", full.verdict.label);
+  check(full.length.status === "needs-verification" && /Length/.test(full.length.text) && /unknown/.test(full.length.text) && full.fit.status === "needs-verification",
+    "Card length ASUS doesn't label: Needs Verification even with a large case (0.1.2)", full.length.label);
+  check(full.verdict.status === "needs-verification" && full.verdict.label === "Needs Verification", "Complete build with an unconfirmed card length: Needs Verification", full.verdict.label);
   check(full.untested === 8, "'Not checked by this tool' list always shown", full.untested);
   check(/Results updated\. Overall: Needs Verification/.test(announced), "Screen readers are told when results change (polite live region)", announced);
   await shot("finder-desktop-build", { full: true, results: true });
@@ -444,15 +445,39 @@ try {
   await sleep(250);
   await shot("plans-desktop-technical", { full: false });
 
-  // Appearance preference: with no graphics card, every catalog card is a candidate.
+  // Appearance preference vs compatibility confidence. With no graphics card, every catalog card is a candidate.
+  // A case is entered, so cards whose length the maker doesn't label (catalog 0.1.2) keep a length warning.
   const look = await b.ev(`(async () => {
     T.choose('choose-gpu', '__none'); T.radio('upgrade-scope', 'drop-in');
+    T.q('#optional-details').open = true; T.type('case-maxGpuLengthMm', '400'); T.type('case-maxGpuSlots', '4');
+    await new Promise(x => setTimeout(x, 450));
     T.tick('upgrade-target', 'cpu', false); T.tick('upgrade-target', 'gpu');
     T.choose('pref-finish', 'white'); T.radio('upgrade-priority', 'appearance');
-    const plans = ${planInfo};
-    return { first: plans[0] && plans[0].text, n: plans.length, kinds: plans.map(p => p.roles.join('+')) };
+    await new Promise(x => setTimeout(x, 450));
+    const plans = T.qa('#upgrade-plans .plan').map(p => ({ id: p.dataset.plan, open: +p.dataset.open, cls: p.dataset.classification,
+      tag: (p.querySelector('.tag-class') || {}).textContent, text: p.textContent }));
+    return plans;
   })()`);
-  check(look.n >= 1 && /Matches your appearance preference/.test(look.first || "") && /white/.test(look.first || ""), "Appearance priority puts a documented white card first", look.kinds);
+  const opens = look.map((p) => p.open);
+  check(look.length >= 1 && opens.every((o, i) => i === 0 || o >= opens[i - 1]), "Appearance priority: compatibility confidence still orders the plans (fewest open items first)", opens);
+  const lengthUnknown = look.filter((p) => /asus|powercolor/.test(p.id));
+  check(lengthUnknown.every((p) => /Graphics card length/.test(p.text) && p.open > look[0].open) && !/Graphics card length:/.test(look[0].text),
+    "Cards with an unlabeled length keep their length warning and rank below confirmed ones", lengthUnknown.map((p) => `${p.id.split(":")[1]}=${p.open}`));
+  check(look.every((p) => p.cls === "added" && p.tag === "Adds a part"), "Adding a card where there is none is labelled 'Adds a part'", look.map((p) => p.tag));
+  const cls = await b.ev(`(async () => {
+    T.choose('choose-gpu', 'sapphire-pulse-rx-9070-xt'); T.choose('pref-finish', ''); T.radio('upgrade-priority', 'balance');
+    await new Promise(x => setTimeout(x, 450));
+    const plans = T.qa('#upgrade-plans .plan').map(p => ({ cls: p.dataset.classification, tag: (p.querySelector('.tag-class') || {}).textContent, text: p.textContent, why: p.querySelector('.plan-why').textContent,
+      dirs: [...p.querySelectorAll('.plan-tech tbody tr')].map(r => r.lastElementChild.textContent) }));
+    return plans;
+  })()`);
+  check(cls.length >= 1 && cls.every((p) => ["Potential upgrade", "Alternative"].includes(p.tag)), "Graphics card plans are labelled potential upgrade or alternative", cls.map((p) => p.tag));
+  check(cls.filter((p) => p.cls === "alternative").every((p) => /not a confirmed upgrade/.test(p.text) && !/Potential upgrade:/.test(p.text)), "Alternatives are never described as upgrades", cls.filter((p) => p.cls === "alternative").length);
+  check(cls.some((p) => /the same video memory \(16 GB\), with different video memory type GDDR6 → GDDR7/.test(p.text)), "A 16 GB card with different verified capabilities is offered as an alternative", cls.map((p) => p.tag));
+  check(cls.every((p) => p.dirs.length && p.dirs.every((d) => /Higher published value|Lower published value|Different capability|For reference|Not comparable/.test(d))), "Technical details state each difference without performance claims");
+  check(cls.every((p) => !/\bfaster than\b|better performance|\bscore\b|benchmark/i.test(p.why)), "No performance claims in why a plan is suggested", cls.map((p) => p.why.slice(0, 80)));
+  await b.ev("T.choose('choose-gpu', '__none'); T.radio('upgrade-priority', 'appearance'); T.choose('pref-finish', 'white'); 1");
+  await settle();
   const slowRes = await b.ev(`(async () => { T.tick('upgrade-target', 'gpu', false); T.tick('upgrade-slow', 'games'); T.radio('upgrade-priority', 'performance'); const p = ${planInfo}; return p.map(x => x.roles[0]); })()`);
   check(slowRes.length >= 1 && slowRes.every((r) => ["gpu", "cpu"].includes(r.replace("*", ""))), "'Games feel slow' looks at the graphics card and processor", slowRes);
 

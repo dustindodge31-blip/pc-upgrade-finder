@@ -35,14 +35,25 @@ const ROLE_NAME = { cpu: "processor", motherboard: "motherboard", memory: "memor
 const PSU_CHECKS = ["psu-wattage", "gpu-power-connectors", "cpu-power-connectors", "psu-form-factor"];
 const MEMORY_CHECKS = ["memory-generation", "memory-module-type", "memory-slots-capacity"];
 
-// Published specifications compared for each kind. "higher" marks the ones whose higher value counts
-// as an improvement for the no-downgrade filter. Nothing is weighted or combined into a score.
+// Published values compared for each kind. Nothing is weighted or combined into a score.
+//  spec:       a headline specification where a higher number is a verified specification increase
+//              (not proof of better real-world performance).
+//  capability: a verified difference in what the part supports; neither better nor worse.
+//  info:       shown for reference only.
 const SPEC_DIFFS = {
-  cpu: [["cores", "Cores", true], ["threads", "Threads", true], ["boostClockGHz", "Max boost clock", true, " GHz"], ["l3CacheMB", "L3 cache", true, " MB"],
-    ["officialMemorySpeedMTs", "Official memory speed", false, " MT/s"], ["integratedGraphics", "Integrated graphics", false]],
-  gpu: [["memoryGB", "Video memory", true, " GB"], ["memoryType", "Video memory type", false], ["boardPowerW", "Board power", false, " W"], ["lengthMm", "Length", false, " mm"]],
-  memory: [["totalGB", "Total capacity", true, " GB"], ["ratedSpeedMTs", "Rated speed", true, " MT/s"], ["type", "Type", false]],
-  psu: [["wattage", "Wattage", true, " W"], ["pcieConnectors", "PCIe power connectors", true], ["epsConnectors", "CPU power connectors", true]]
+  cpu: [["cores", "Cores", "spec"], ["threads", "Threads", "spec"], ["boostClockGHz", "Max boost clock", "spec", " GHz"], ["l3CacheMB", "L3 cache", "spec", " MB"],
+    ["memoryTypes", "Memory types", "capability"], ["officialMemorySpeedMTs", "Official memory speed", "capability", " MT/s"], ["integratedGraphics", "Integrated graphics", "capability"],
+    ["pcieGeneration", "PCIe generation", "capability"], ["defaultTdpW", "Default TDP", "info", " W"]],
+  gpu: [["memoryGB", "Video memory", "spec", " GB"], ["memoryType", "Video memory type", "capability"], ["pcieInterface", "PCIe interface", "capability"],
+    ["boardPowerW", "Board power", "info", " W"], ["lengthMm", "Length", "info", " mm"], ["slotWidth", "Slot width", "info"]],
+  memory: [["totalGB", "Total capacity", "spec", " GB"], ["ratedSpeedMTs", "Rated speed", "spec", " MT/s"], ["type", "Type", "capability"]],
+  psu: [["wattage", "Wattage", "spec", " W"], ["pcieConnectors", "PCIe power connectors", "spec"], ["epsConnectors", "CPU power connectors", "spec"],
+    ["atxVersion", "ATX version", "capability"], ["cable12v2x6", "Native 12V-2x6 cables", "capability"]]
+};
+export const CLASSIFICATION_TEXT = {
+  "potential-upgrade": "Potential upgrade",
+  alternative: "Alternative",
+  added: "Adds a part"
 };
 
 // ---------------------------------------------------------------------------
@@ -56,7 +67,15 @@ const labelOf = (role, v) => {
   return Array.isArray(v) && v.length > 1 ? `${v.length}× ${p.label}` : p.label;
 };
 const memTotal = (kits) => (kits || []).reduce((s, k) => (s === null || val(k, "totalGB") === null ? null : s + val(k, "totalGB")), 0);
-const display = (v, unit = "") => (v === null || v === undefined ? "unknown" : typeof v === "boolean" ? (v ? "yes" : "no") : `${v}${unit}`);
+function display(v, unit = "") {
+  if (v === null || v === undefined) return "unknown";
+  if (typeof v === "boolean") return v ? "yes" : "no";
+  if (Array.isArray(v)) return v.length ? v.map((x) => (x && typeof x === "object" && "count" in x ? `${x.count}${x.ratedW ? ` × ${x.ratedW} W` : ""}` : String(x))).join(", ") : "none";
+  if (typeof v === "object" && "gen" in v) return `PCIe ${v.gen} ×${v.lanes}`;
+  return `${v}${unit}`;
+}
+const lc = (label) => label.replace(/^[A-Z][a-z]/, (m) => m.toLowerCase());
+const listText = (a) => (a.length <= 1 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`);
 
 /** A new build: the current one with parts replaced. Changing the motherboard drops the old board's BIOS version. */
 function applyChanges(build, changes, { dropCooler = false } = {}) {
@@ -79,23 +98,61 @@ const openItems = (report) => report.checks.filter((c) => c.critical && c.reason
 const entryBased = (report) => report.checks.filter((c) => c.critical && c.status === STATUS.COMPATIBLE && (c.basis === "user" || c.basis === "mixed"));
 const brief = (c) => ({ id: c.id, title: c.title, status: c.status, label: c.label, message: c.message, action: c.action });
 
-/** Fact list comparing a new part with the current one; improved = at least one "higher" spec is higher. */
+/**
+ * Compare a new part's published values with the current part's.
+ * Returns { rows, higher, lower, same, differs, known, comparable, classification, summary }:
+ *  - higher / lower: headline specifications with a verified higher / lower published value;
+ *  - differs: capabilities that differ (neither better nor worse);
+ *  - classification: "potential-upgrade" (some headline spec higher, none lower), "alternative"
+ *    (mixed, or equal headline specs with different capabilities, or the current part's values are
+ *    unknown), "added" (no graphics card before), or null (no verified difference, or only lower
+ *    headline values: not suggested).
+ * A higher specification is a fact about the part, not evidence of better real-world performance.
+ */
 export function specComparison(kind, current, next) {
-  const rows = [];
-  let improved = false, comparable = false, known = false;
-  for (const [field, label, higher, unit = ""] of SPEC_DIFFS[kind] || []) {
-    const a = kind === "memory" && field === "totalGB" ? memTotal(current) : current && !first(current).none ? val(first(current), field) : null;
+  const rows = [], higher = [], lower = [], same = [], differs = [];
+  let known = false, comparable = false;
+  const none = !current || first(current).none;
+  for (const [field, label, role, unit = ""] of SPEC_DIFFS[kind] || []) {
+    const a = kind === "memory" && field === "totalGB" ? memTotal(current) : !none ? val(first(current), field) : null;
     const b = kind === "memory" && field === "totalGB" ? memTotal(next) : val(first(next), field);
     if (b === null || b === undefined) continue;
-    if (higher) known = true;
-    if (a !== null && a !== undefined && higher) comparable = true;
-    if (higher && a !== null && a !== undefined && typeof b === "number" && b > a) improved = true;
-    if (a === b) continue;
-    rows.push({ field, label, from: display(a, unit), to: display(b, unit), higher: !!(higher && typeof a === "number" && typeof b === "number" && b > a) });
+    const aKnown = a !== null && a !== undefined;
+    if (role === "spec") { known = true; if (aKnown) comparable = true; }
+    const from = display(a, unit), to = display(b, unit);
+    let direction = null;
+    if (aKnown && from === to) { if (role === "spec") same.push({ label, value: to }); continue; }
+    if (aKnown && role === "spec" && typeof a === "number" && typeof b === "number") direction = b > a ? "higher" : "lower";
+    else if (aKnown && role === "capability") direction = "different";
+    const row = { field, label, kind: role, from, to, direction };
+    rows.push(row);
+    if (direction === "higher") higher.push(row);
+    else if (direction === "lower") lower.push(row);
+    else if (direction === "different") differs.push(row);
   }
-  // Adding a graphics card where there is none is a change the visitor can ask for.
-  if (kind === "gpu" && current && first(current).none) { improved = true; comparable = true; }
-  return { rows, improved, comparable, known };
+  let classification = null;
+  if (kind === "gpu" && none && current) classification = "added";
+  else if (!known) classification = null;
+  else if (!comparable) classification = "alternative";
+  else if (higher.length && !lower.length) classification = "potential-upgrade";
+  else if (higher.length && lower.length) classification = "alternative";
+  else if (!higher.length && !lower.length && differs.length) classification = "alternative";
+  return { rows, higher, lower, same, differs, known, comparable, classification, summary: comparisonSummary(kind, classification, { higher, lower, same, differs, comparable }) };
+}
+
+function comparisonSummary(kind, classification, { higher, lower, same, differs, comparable }) {
+  const name = ROLE_NAME[kind];
+  const ch = (rows) => listText(rows.map((r) => `${lc(r.label)} ${r.from} → ${r.to}`));
+  const extra = differs.length ? ` Also different: ${ch(differs)}.` : "";
+  switch (classification) {
+    case "added": return `Adds a dedicated ${name} where you have none.`;
+    case "potential-upgrade": return `Potential upgrade: higher published ${ch(higher)}.${extra} Higher specifications don't by themselves show better real-world performance.`;
+    case "alternative":
+      if (!comparable) return `Alternative: your current ${name}'s published specifications aren't known, so the two can't be compared.`;
+      if (higher.length) return `Alternative, not a confirmed upgrade: higher published ${ch(higher)}, but lower ${ch(lower)}.${extra}`;
+      return `Alternative, not a confirmed upgrade: the same ${listText(same.map((r) => `${lc(r.label)} (${r.value})`))}, with different ${ch(differs)}. It isn't shown to be faster.`;
+    default: return null;
+  }
 }
 
 /** Appearance of a catalog entry against the visitor's preference. */
@@ -167,16 +224,25 @@ function biosUpdatePath(currentReport, newBuild, check) {
 // ---------------------------------------------------------------------------
 // Resolving a candidate into a complete, checked plan
 // ---------------------------------------------------------------------------
+/**
+ * Compatibility confidence comes first, for every priority: items still to verify (a required BIOS
+ * update counts as one), then results that rely on the visitor's own entries. Preferences only
+ * order plans with the same confidence, so a better look never moves a plan with more open
+ * compatibility items ahead.
+ */
+export function confidenceKey(plan) {
+  return [plan.open.length + (plan.biosSteps ? 1 : 0), (plan.fromEntries || []).length];
+}
+
 function rankKeys(plan, prefs) {
   const t = plan.addressesTargets ? 0 : 1;
-  const open = plan.open.length;
+  const [open, entries] = confidenceKey(plan);
   const extra = plan.changes.filter((c) => c.required).length + plan.requirements.length + (plan.kind === "platform" ? 1 : 0);
   const look = -plan.appearance.net;
   const budget = plan.price.withinBudget === true ? 0 : plan.price.fullyPriced && !plan.price.overBudget ? 1 : plan.price.overBudget ? 3 : 2;
-  const order = prefs.priority === "appearance" ? [t, look, open, extra, budget]
-    : prefs.priority === "performance" ? [t, open, extra, look, budget]
-      : [t, open, look, extra, budget];
-  return order;
+  const cls = plan.classification === "alternative" ? 1 : 0;
+  const prefsOrder = prefs.priority === "appearance" ? [look, extra, budget] : [extra, look, budget];
+  return [t, open, entries, ...prefsOrder, cls];
 }
 
 export function comparePlans(a, b, prefs) {
@@ -222,9 +288,9 @@ function resolve(ctx, primary, baseChanges, kind) {
       options.push({ entry, part, report: r });
     }
     if (!options.length) return { dropped: `no catalog ${ROLE_NAME[role]} resolves: ${failing.map((c) => c.title).join(", ")}` };
-    const keyed = options.map((o) => ({ ...o, open: openItems(o.report).length, look: -appearanceOf(o.entry, prefs).matches.length + appearanceOf(o.entry, prefs).mismatches.length,
+    const keyed = options.map((o) => ({ ...o, open: openItems(o.report).length, entries: entryBased(o.report).length, look: -appearanceOf(o.entry, prefs).matches.length + appearanceOf(o.entry, prefs).mismatches.length,
       priced: typeof ctx.prices[o.entry.id] === "number" ? ctx.prices[o.entry.id] : Infinity, name: `${o.entry.manufacturer} ${o.entry.model}` }));
-    keyed.sort((a, b) => a.open - b.open || (prefs.priority === "performance" ? 0 : a.look - b.look) || a.priced - b.priced || a.name.localeCompare(b.name, "en", { numeric: true }));
+    keyed.sort((a, b) => a.open - b.open || a.entries - b.entries || (prefs.priority === "performance" ? 0 : a.look - b.look) || a.priced - b.priced || a.name.localeCompare(b.name, "en", { numeric: true }));
     const pick = keyed[0];
     changes.push({ role, part: pick.part, required: true, from: labelOf(role, build[role]), to: pick.name, why: failing[0].message,
       alternatives: keyed.slice(1, 4).map((k) => k.name) });
@@ -268,11 +334,8 @@ function resolve(ctx, primary, baseChanges, kind) {
   const asked = changes.filter((c) => targets && targets.includes(c.role) && !c.required).map((c) => ROLE_NAME[c.role]);
   if (asked.length && prefs.chosenTargets && prefs.chosenTargets.length) why.push(`You asked to upgrade the ${asked.join(" and ")}.`);
   else if (asked.length && prefs.slow && prefs.slow.length) why.push(`You said ${prefs.slow.map((s) => SLOW_AREAS[s].label.toLowerCase()).join(" and ")} feel${prefs.slow.length > 1 ? "" : "s"} slow, so ${asked.join(" and ")} options are included.`);
-  for (const cmp of comparisons.filter((x) => !changes.find((c) => c.role === x.role).required)) {
-    const up = cmp.rows.filter((r) => r.higher);
-    if (up.length) why.push(`Higher published specs for the ${ROLE_NAME[cmp.role]}: ${up.map((r) => `${r.label.replace(/^[A-Z][a-z]/, (m) => m.toLowerCase())} ${r.from} → ${r.to}`).join(", ")}.`);
-    else if (!cmp.comparable) why.push(`Your current ${ROLE_NAME[cmp.role]}'s specifications weren't available, so they couldn't be compared.`);
-  }
+  for (const cmp of comparisons.filter((x) => !changes.find((c) => c.role === x.role).required)) if (cmp.summary) why.push(cmp.summary);
+  const lead = comparisons.find((x) => x.role === (kind === "platform" ? "cpu" : primary));
   if (kind === "platform") why.push(...ctx.platformWhy(next));
   why.push(...reasons);
   if (appearance.matches.length) why.push(`Matches your appearance preference: ${appearance.matches.join("; ")}.`);
@@ -281,6 +344,7 @@ function resolve(ctx, primary, baseChanges, kind) {
     plan: {
       id: changes.map((c) => `${c.role}:${first(c.part).id}`).join("+"),
       kind, primary, title,
+      classification: lead ? lead.classification : null,
       changes: changes.map((c) => ({ role: c.role, roleName: ROLE_NAME[c.role], from: c.from, to: c.to, id: first(c.part).id, qty: Array.isArray(c.part) ? c.part.length : 1, required: !!c.required, why: c.why || null, alternatives: c.alternatives || [] })),
       requirements, biosSteps, notes, why, comparisons, appearance, price, addressesTargets,
       report, verdict: report.verdict,
@@ -347,7 +411,7 @@ export function recommend(build, catalog, prefs = {}, options = {}) {
       if (role === "memory" && boardMem && entry.specs.type && entry.specs.type.v !== boardMem) continue; // the board can't take it
       const part = role === "memory" ? [catalogPart(entry)] : catalogPart(entry);
       const cmp = specComparison(role, build[role], part);
-      if (!cmp.known || (cmp.comparable && !cmp.improved)) continue; // nothing to show, or no published headline spec is higher
+      if (!cmp.classification) continue; // no verified difference, or only lower headline values
       candidates.push({ primary: role, kind: "drop-in", changes: [{ role, part, from: labelOf(role, build[role]), to: `${entry.manufacturer} ${entry.model}` }] });
     }
   }
@@ -369,7 +433,7 @@ export function recommend(build, catalog, prefs = {}, options = {}) {
       if (!cpuSocket || cpuSocket === socket) continue;
       const cpu = catalogPart(cpuEntry);
       const cmp = specComparison("cpu", build.cpu, cpu);
-      if (!cmp.known || (cmp.comparable && !cmp.improved)) continue;
+      if (!cmp.classification) continue;
       // Best motherboard for this processor (fewest open items, then appearance and price); others listed as alternatives.
       const boards = [];
       for (const boardEntry of catalog.list("motherboard")) {

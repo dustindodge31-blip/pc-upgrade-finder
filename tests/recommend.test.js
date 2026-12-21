@@ -2,7 +2,7 @@
 // the guarantees in technical plan section 7 (D5). Uses synthetic fixtures only.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { recommend, specComparison, planLabel, comparePlans, MAX_PLANS, PERFORMANCE_NOTICE, SLOW_AREAS } from "../public/assets/js/finder/recommend.js";
+import { recommend, specComparison, planLabel, comparePlans, confidenceKey, MAX_PLANS, PERFORMANCE_NOTICE, SLOW_AREAS } from "../public/assets/js/finder/recommend.js";
 import { evaluateBuild } from "../public/assets/js/finder/engine.js";
 import { catalogPart, userPart, noGpu, createBuild } from "../public/assets/js/finder/model.js";
 import { createCatalog } from "../public/assets/js/finder/data.js";
@@ -48,19 +48,35 @@ test("returns at most five plans and never pads the list", () => {
 });
 
 test("shows fewer plans, with a notice, when the catalog only supports a few", () => {
-  // Only one AM4 processor improves on cpu-am4-a's published specs (cpu-am4-new); the APU doesn't.
+  // Two AM4 processors differ from cpu-am4-a: cpu-am4-new (more cores: potential upgrade) and the APU (alternative).
   const r = run(am4(), { targets: ["cpu"], scope: "drop-in" });
-  assert.equal(r.plans.length, 1);
+  assert.equal(r.plans.length, 2);
   assert.equal(r.plans[0].changes[0].id, "synthetic-cpu-am4-new");
-  assert.ok(r.notices.some((n) => /Only 1 plan .*No options were invented/.test(n)));
+  assert.ok(r.notices.some((n) => /Only 2 plans .*No options were invented/.test(n)));
 });
 
-test("a part with no higher published headline spec is not offered as an upgrade", () => {
-  const r = run(am4(), { targets: ["cpu"], scope: "drop-in" });
-  assert.ok(!r.plans.some((p) => p.changes.some((c) => c.id === "synthetic-cpu-am4-apu")), "same cores, threads and boost: not an upgrade");
+test("equal headline specs with different capabilities are offered as an alternative, never as an upgrade", () => {
+  // cpu-am4-apu: same cores, threads and boost clock as cpu-am4-a; adds integrated graphics, PCIe 3.0 instead of 4.0.
   const cmp = specComparison("cpu", P("cpu-am4-a"), P("cpu-am4-apu"));
-  assert.equal(cmp.comparable, true);
-  assert.equal(cmp.improved, false);
+  assert.equal(cmp.classification, "alternative");
+  assert.equal(cmp.higher.length, 0);
+  assert.deepEqual(cmp.differs.map((r) => r.field).sort(), ["integratedGraphics", "pcieGeneration"]);
+  const r = run(am4(), { targets: ["cpu"], scope: "drop-in" });
+  const apu = r.plans.find((p) => p.changes[0].id === "synthetic-cpu-am4-apu");
+  assert.ok(apu);
+  assert.equal(apu.classification, "alternative");
+  assert.ok(apu.why.some((w) => /^Alternative, not a confirmed upgrade: the same cores \(6\), threads \(12\) and max boost clock \(4\.4 GHz\), with different .*isn't shown to be faster/.test(w)), apu.why.join(" | "));
+  assert.ok(!apu.why.some((w) => /Potential upgrade|faster than|better performance/i.test(w)));
+});
+
+test("a part with no verified difference, or only lower headline values, is not suggested", () => {
+  assert.equal(specComparison("cpu", P("cpu-am4-a"), P("cpu-am4-a")).classification, null);
+  const lower = specComparison("memory", [P("ram-ddr4-4x32")], [P("ram-ddr4-2x16")]); // 128 → 32 GB; 3200 → 3600 MT/s
+  assert.equal(lower.classification, "alternative", "mixed: higher speed, lower capacity");
+  const onlyLower = specComparison("psu", P("psu-850-native"), P("psu-650-legacy"));
+  assert.equal(onlyLower.classification, null);
+  const r = run(am4({ psu: P("psu-850-native") }), { targets: ["psu"] });
+  assert.ok(!r.plans.some((p) => p.changes[0].id === "synthetic-psu-650-legacy"));
 });
 
 test("a catalog part whose headline specs are all unknown is not suggested", () => {
@@ -302,20 +318,49 @@ test("fewer items to verify, then fewer co-replacements (drop-in before platform
     assert.deepEqual([many, platform, few].sort((x, y) => comparePlans(x, y, { priority })).map((x) => x.id), ["1", "3", "2"]);
 });
 
-test("appearance priority puts a matching look ahead of fewer verification items; performance does not", () => {
+test("compatibility confidence outranks appearance, for every priority", () => {
   const app = (f) => ({ finish: { v: [f], src: "s1" }, rgb: null });
+  // The white card's length, thickness and PSU guidance are unknown; the black card's are published.
   const white = { ...syn("gpu", "gpu-white", { gpuChip: "Synthetic GX 300", memoryGB: 12, powerConnectors: [{ type: "8-pin PCIe", count: 1 }], includedAdapters: [], boardPowerW: 150 }), appearance: app("white") };
   const black = { ...syn("gpu", "gpu-black", { gpuChip: "Synthetic GX 300", memoryGB: 12, lengthMm: 250, thicknessMm: 45, slotWidth: 2, powerConnectors: [{ type: "8-pin PCIe", count: 1 }], includedAdapters: [], boardPowerW: 150,
     psuGuidance: { watts: 550, kind: "recommended", wording: "550 W", appliesTo: "this-model" } }), appearance: app("black") };
   const cat = createCatalog({ ...syntheticCatalog, gpu: [white, black] });
-  const prefs = { targets: ["gpu"], appearance: { finish: "white" } };
-  const byLook = run(am4(), { ...prefs, priority: "appearance" }, cat);
-  const byPerf = run(am4(), { ...prefs, priority: "performance" }, cat);
-  assert.equal(byLook.plans[0].changes[0].id, "synthetic-gpu-white");
-  assert.ok(byLook.plans[0].appearance.matches.length);
+  for (const priority of ["appearance", "balance", "performance"]) {
+    const r = run(am4(), { targets: ["gpu"], appearance: { finish: "white" }, priority }, cat);
+    assert.equal(r.plans[0].changes[0].id, "synthetic-gpu-black", `${priority}: fewer open compatibility items first`);
+    const w = r.plans.find((p) => p.changes[0].id === "synthetic-gpu-white");
+    assert.ok(w, "the better-looking card is still shown");
+    assert.ok(w.open.length > r.plans[0].open.length, "with its open items");
+    assert.ok(w.open.some((o) => o.id === "gpu-length"), "its unresolved warning stays visible");
+    assert.notEqual(w.label.status, "compatible");
+    assert.ok(w.appearance.matches.length);
+  }
+});
+
+test("among plans with the same compatibility confidence, the appearance priority decides by look", () => {
+  const app = (f) => ({ finish: { v: [f], src: "s1" }, rgb: null });
+  const specs = { gpuChip: "Synthetic GX 300", memoryGB: 12, lengthMm: 250, thicknessMm: 45, slotWidth: 2, powerConnectors: [{ type: "8-pin PCIe", count: 1 }], includedAdapters: [], boardPowerW: 150,
+    psuGuidance: { watts: 550, kind: "recommended", wording: "550 W", appliesTo: "this-model" } };
+  const white = { ...syn("gpu", "gpu-white", specs), appearance: app("white") };
+  const black = { ...syn("gpu", "gpu-black", specs), appearance: app("black") };
+  const cat = createCatalog({ ...syntheticCatalog, gpu: [white, black] });
+  const byLook = run(am4(), { targets: ["gpu"], appearance: { finish: "white" }, priority: "appearance" }, cat);
+  assert.deepEqual(byLook.plans.map((p) => p.changes[0].id), ["synthetic-gpu-white", "synthetic-gpu-black"]);
+  assert.deepEqual(confidenceKey(byLook.plans[0]), confidenceKey(byLook.plans[1]));
   assert.ok(byLook.plans[0].why.some((w) => /Matches your appearance preference/.test(w)));
-  assert.equal(byPerf.plans[0].changes[0].id, "synthetic-gpu-black", "the white card has more unknowns (length, thickness, PSU guidance)");
-  assert.ok(byPerf.plans.find((p) => p.changes[0].id === "synthetic-gpu-black").appearance.mismatches.length);
+  // Balance also uses the look once confidence and co-replacements are equal.
+  const balance = run(am4(), { targets: ["gpu"], appearance: { finish: "white" }, priority: "balance" }, cat);
+  assert.equal(balance.plans[0].changes[0].id, "synthetic-gpu-white");
+});
+
+test("the appearance priority never ranks a plan with more open items first (ordering keys)", () => {
+  const base = { kind: "drop-in", addressesTargets: true, requirements: [], changes: [], fromEntries: [], price: { fullyPriced: false } };
+  const pretty = { ...base, title: "A pretty", id: "p", open: [{}, {}], appearance: { net: 2 } };
+  const plain = { ...base, title: "B plain", id: "q", open: [{}], appearance: { net: -1 } };
+  const bios = { ...base, title: "C bios", id: "b", open: [], biosSteps: ["update"], appearance: { net: 3 } };
+  const entries = { ...base, title: "D entries", id: "e", open: [{}], fromEntries: [{}], appearance: { net: 3 } };
+  for (const priority of ["appearance", "balance", "performance"])
+    assert.deepEqual([pretty, entries, plain, bios].sort((x, y) => comparePlans(x, y, { priority })).map((x) => x.id), ["b", "q", "e", "p"], priority);
 });
 
 test("undocumented appearance is reported as unknown, not assumed", () => {
@@ -348,12 +393,47 @@ test("each plan explains why, lists every change and what still needs verificati
 test("spec differences are facts: published values only, no invented figures", () => {
   const cmp = specComparison("cpu", P("cpu-am4-a"), P("cpu-am4-new"));
   const cores = cmp.rows.find((r) => r.field === "cores");
-  assert.deepEqual([cores.from, cores.to, cores.higher], ["6", "8", true]);
+  assert.deepEqual([cores.from, cores.to, cores.direction], ["6", "8", "higher"]);
+  assert.equal(cmp.classification, "potential-upgrade");
+  assert.match(cmp.summary, /^Potential upgrade: higher published cores 6 → 8 and threads 12 → 16\..*don't by themselves show better real-world performance/);
   // cpu-am4-new's boost clock is unknown: no row is invented for it
   assert.ok(!cmp.rows.some((r) => r.field === "boostClockGHz"));
   const gpu = specComparison("gpu", noGpu(), P("gpu-short-8pin"));
-  assert.equal(gpu.improved, true);
-  assert.ok(gpu.rows.every((r) => r.from === "unknown"));
+  assert.equal(gpu.classification, "added");
+  assert.ok(gpu.rows.every((r) => r.from === "unknown" && r.direction === null));
+});
+
+test("GPUs with equal video memory: different verified capabilities make an alternative, never a faster card", () => {
+  const cur = syn("gpu", "gpu-cur", { gpuChip: "Synthetic GX 400", memoryGB: 16, memoryType: "GDDR6", lengthMm: 250, thicknessMm: 45, slotWidth: 2,
+    powerConnectors: [{ type: "8-pin PCIe", count: 2 }], includedAdapters: [], boardPowerW: 250, psuGuidance: { watts: 650, kind: "recommended", wording: "650 W", appliesTo: "this-model" }, pcieInterface: { gen: "4.0", lanes: 16 } });
+  const mk = (slug, extra) => syn("gpu", slug, { ...{ gpuChip: "Synthetic GX 410", memoryGB: 16, memoryType: "GDDR6", lengthMm: 250, thicknessMm: 45, slotWidth: 2,
+    powerConnectors: [{ type: "8-pin PCIe", count: 2 }], includedAdapters: [], boardPowerW: 250, psuGuidance: { watts: 650, kind: "recommended", wording: "650 W", appliesTo: "this-model" }, pcieInterface: { gen: "4.0", lanes: 16 } }, ...extra });
+  const newerMem = mk("gpu-gddr7", { memoryType: "GDDR7" });
+  const newerPcie = mk("gpu-pcie5", { pcieInterface: { gen: "5.0", lanes: 16 } });
+  const identical = mk("gpu-same", {});
+  const lessMem = mk("gpu-12gb", { memoryGB: 12, memoryType: "GDDR7" });
+  const cat = createCatalog({ ...syntheticCatalog, gpu: [cur, newerMem, newerPcie, identical, lessMem] });
+  const r = run(am4({ gpu: catalogPart(cur) }), { targets: ["gpu"] }, cat);
+  const ids = r.plans.map((p) => p.changes[0].id);
+  assert.ok(ids.includes("synthetic-gpu-gddr7"), "equal VRAM, different memory type: not excluded");
+  assert.ok(ids.includes("synthetic-gpu-pcie5"), "equal VRAM, different PCIe interface: not excluded");
+  assert.ok(!ids.includes("synthetic-gpu-same"), "no verified difference: not suggested");
+  assert.ok(!ids.includes("synthetic-gpu-12gb"), "lower video memory only: not suggested as an upgrade");
+  for (const p of r.plans) {
+    assert.equal(p.classification, "alternative");
+    const text = p.why.join(" ");
+    assert.match(text, /Alternative, not a confirmed upgrade: the same video memory \(16 GB\), with different (video memory type GDDR6 → GDDR7|PCIe interface PCIe 4\.0 ×16 → PCIe 5\.0 ×16)\. It isn't shown to be faster\./);
+    assert.doesNotMatch(text, /Potential upgrade|higher published|faster than|better performance/i);
+    assert.ok(p.comparisons[0].rows.every((row) => row.direction !== "higher"));
+  }
+});
+
+test("a potential upgrade ranks before an alternative only when compatibility confidence and preferences are equal", () => {
+  const base = { kind: "drop-in", addressesTargets: true, requirements: [], changes: [], fromEntries: [], appearance: { net: 0 }, price: { fullyPriced: false } };
+  const alt = { ...base, title: "A alt", id: "a", open: [], classification: "alternative" };
+  const up = { ...base, title: "B up", id: "b", open: [], classification: "potential-upgrade" };
+  const upOpen = { ...base, title: "C up open", id: "c", open: [{}], classification: "potential-upgrade" };
+  assert.deepEqual([upOpen, alt, up].sort((x, y) => comparePlans(x, y, { priority: "performance" })).map((x) => x.id), ["b", "a", "c"]);
 });
 
 test("no performance scores, tiers, rankings or benchmark figures anywhere in the output", () => {

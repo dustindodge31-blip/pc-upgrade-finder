@@ -119,7 +119,29 @@ test("GPU dimensions: only axes the maker labels are recorded; slot width drives
     const s = catalog.get(id).specs;
     assert.equal(s.thicknessMm, null, `${id}: thickness axis not labeled by the maker`);
     assert.equal(s.heightMm, null, `${id}: height axis not labeled by the maker`);
-    assert.ok(s.slotWidth && s.lengthMm, `${id}: slot width and length recorded`);
+    assert.ok(s.slotWidth, `${id}: slot width recorded`);
+  }
+  for (const id of ["sapphire-pulse-rx-9070-xt", "sapphire-pure-rx-9070-xt-oc", "sapphire-pulse-rx-9060-xt-oc-16gb"])
+    assert.ok(catalog.get(id).specs.lengthMm, `${id}: Sapphire labels length "(L)"`);
+});
+
+test("GPU length (0.1.2): unlabeled ASUS/PowerColor dimensions are not treated as a confirmed length", () => {
+  const published = {
+    "powercolor-red-devil-spectral-white-rx-9070-xt": "340mm*132mm*69mm",
+    "asus-tuf-gaming-geforce-rtx-5070-ti-oc": "329 x 140 x 62.5 mm",
+    "asus-prime-geforce-rtx-5070": "304 x 126 x 50 mm",
+    "asus-dual-geforce-rtx-5060-white": "228 x 123 x 50 mm"
+  };
+  for (const [id, dims] of Object.entries(published)) {
+    const e = catalog.get(id);
+    assert.equal(e.specs.lengthMm, null, `${id}: length unknown`);
+    assert.ok(e.verification.unknownFields.includes("specs.lengthMm"));
+    assert.ok(e.verification.notes.includes(dims), `${id}: the maker's unlabeled dimensions are quoted for the visitor`);
+    // Neither a very large nor a very small case gives a conclusive result.
+    for (const max of [600, 150]) {
+      const c = run({ gpu: P(id), case: U("case", { maxGpuLengthMm: max }) }).by["gpu-length"];
+      expect(c, "needs-verification", { reason: "data-missing" });
+    }
   }
   for (const id of ["nvidia-geforce-rtx-5090-founders-edition", "nvidia-geforce-rtx-5080-founders-edition", "nvidia-geforce-rtx-5070-founders-edition"])
     assert.equal(catalog.get(id).specs.heightMm, null, `${id}: NVIDIA's "Width" is not recorded as height`);
