@@ -12,13 +12,13 @@
 // Chrome path: set CHROME_PATH to override auto-detection.
 // Exit code 0 when every check passes, 1 otherwise.
 
-import { spawn } from "node:child_process";
-import { writeFile, mkdir, readFile, readdir, rm, mkdtemp } from "node:fs/promises";
+import { writeFile, mkdir, readFile, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { startServer } from "./lib/static-server.js";
+import { launchBrowser, comparePng, sleep } from "./lib/browser.js";
 
 const REPO = resolve(join(dirname(fileURLToPath(import.meta.url)), ".."));
 const args = process.argv.slice(2);
@@ -31,22 +31,6 @@ const VIEWPORTS = [["desktop", 1440, 900], ["tablet", 820, 1180], ["mobile", 390
 
 const results = [];
 const check = (ok, name, detail = "") => results.push({ ok: !!ok, name, detail: String(detail) });
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-function findChrome() {
-  const candidates = [
-    process.env.CHROME_PATH,
-    "C:/Program Files/Google/Chrome/Application/chrome.exe",
-    "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
-    "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
-    "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"
-  ].filter(Boolean);
-  const found = candidates.find((p) => existsSync(p));
-  if (!found) throw new Error("No Chrome or Edge found. Set CHROME_PATH.");
-  return found;
-}
 
 // ---------- server ----------
 let server = null;
@@ -67,69 +51,22 @@ async function status(path) { const r = await fetch(new URL(path, BASE), { redir
   const nf = await status("/this-page-does-not-exist");
   const nfText = await nf.text();
   check(nf.status === 404 && /This part isn/.test(nfText), "Unknown paths return the custom 404 page", nf.status);
+  const finder = await status("/finder/");
+  check(finder.status === 200 && /default-src 'self'/.test(finder.headers.get("content-security-policy") || ""), "Finder page responds 200 with the same security headers", finder.status);
+  const finderNoSlash = await status("/finder");
+  check([301, 308].includes(finderNoSlash.status) && /\/finder\/$/.test(finderNoSlash.headers.get("location") || ""), "/finder redirects to /finder/", finderNoSlash.status);
   for (const p of ["/tests/", "/tools/release-check.js", "/docs/phase-2-technical-plan.md", "/README.md", "/public/index.html"]) {
     const r = await status(p);
     check(r.status === 404, `Development path not served: ${p}`, r.status);
   }
 }
 
-// ---------- Chrome via CDP ----------
-const profile = await mkdtemp(join(tmpdir(), "puf-chrome-"));
-const port = 9300 + Math.floor(Math.random() * 500);
-const chrome = spawn(findChrome(), ["--headless=new", `--remote-debugging-port=${port}`, "--no-first-run",
-  "--no-default-browser-check", "--hide-scrollbars", `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
-
-let targets;
-for (let i = 0; i < 60 && !targets; i++) {
-  try { targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json(); } catch { await sleep(250); }
-}
-const ws = new WebSocket(targets.find((t) => t.type === "page").webSocketDebuggerUrl);
-await new Promise((r, j) => { ws.addEventListener("open", r); ws.addEventListener("error", j); });
-
-let msgId = 0;
-const pending = new Map();
-const problems = [];
-const requests = [];
-ws.addEventListener("message", (e) => {
-  const m = JSON.parse(e.data);
-  if (m.method === "Network.requestWillBeSent") requests.push(m.params.request.url);
-  if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
-  if (m.method === "Runtime.exceptionThrown") problems.push("exception: " + (m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text));
-  if (m.method === "Runtime.consoleAPICalled" && ["error", "warning", "assert"].includes(m.params.type))
-    problems.push("console." + m.params.type + ": " + m.params.args.map((a) => a.value ?? a.description).join(" "));
-  // The 404 page is requested on purpose; only that exact request's 404 log entry is expected.
-  if (m.method === "Log.entryAdded" && ["error", "warning"].includes(m.params.entry.level) &&
-      !(/status of 404/.test(m.params.entry.text) && (m.params.entry.url || "").endsWith("/this-page-does-not-exist")))
-    problems.push("log: " + m.params.entry.text + (m.params.entry.url ? " (" + m.params.entry.url + ")" : ""));
-});
-const send = (method, params = {}) => new Promise((r) => { const i = ++msgId; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
-async function ev(expr) {
-  const r = await send("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true });
-  if (r.result?.exceptionDetails) throw new Error("evaluate failed: " + (r.result.exceptionDetails.exception?.description || r.result.exceptionDetails.text));
-  return r.result.result.value;
-}
-async function viewport(w, h) { await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: w < 700 }); }
-async function open(path, wait = 900) {
-  await send("Page.navigate", { url: new URL(path, BASE).href });
-  await sleep(wait);
-  await ev("new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r))");
-}
-async function screenshot(name, full = true) {
-  // Freeze every animation at its start so screenshots are deterministic and comparable.
-  await ev("document.getAnimations().forEach(a => { a.pause(); a.currentTime = 0; }); 1");
-  let clip;
-  if (full) {
-    const size = await ev("({ w: document.documentElement.clientWidth, h: document.documentElement.scrollHeight })");
-    clip = { x: 0, y: 0, width: size.w, height: size.h, scale: 1 };
-  }
-  const r = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: full, ...(clip ? { clip } : {}) });
-  await writeFile(join(OUT, name + ".png"), Buffer.from(r.result.data, "base64"));
-}
-
-await send("Runtime.enable");
-await send("Log.enable");
-await send("Page.enable");
-await send("Network.enable");
+// ---------- Chrome via CDP (tools/lib/browser.js) ----------
+// The 404 page is requested on purpose; only that exact request's 404 log entry is expected.
+const browser = await launchBrowser({ ignoreLog: (entry) => /status of 404/.test(entry.text) && (entry.url || "").endsWith("/this-page-does-not-exist") });
+const { send, ev, viewport, problems, requests } = browser;
+const open = (path, wait) => browser.open(new URL(path, BASE).href, wait);
+const screenshot = (name, full = true) => browser.screenshot(join(OUT, name + ".png"), full);
 
 try {
   // ---------- 1. Layout + screenshots at each viewport (reduced motion for deterministic images) ----------
@@ -307,23 +244,7 @@ try {
     for (const f of (await readdir(COMPARE)).filter((x) => x.endsWith(".png"))) {
       const curPath = join(OUT, f);
       if (!existsSync(curPath)) continue;
-      const a = (await readFile(join(COMPARE, f))).toString("base64");
-      const b = (await readFile(curPath)).toString("base64");
-      const diff = await ev(`(async () => {
-        const load = (d) => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = 'data:image/png;base64,' + d; });
-        const [A, B] = await Promise.all([load(${JSON.stringify(a)}), load(${JSON.stringify(b)})]);
-        if (A.width !== B.width || A.height !== B.height) return 'size ' + A.width + 'x' + A.height + ' vs ' + B.width + 'x' + B.height;
-        const px = (img) => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0); return x.getImageData(0, 0, img.width, img.height).data; };
-        // Count pixels whose colour differs by more than 2 levels in any channel. Chrome's gradient
-        // dithering varies by 1-2 levels between identical renders, so smaller deltas are noise.
-        const p = px(A), q = px(B); let n = 0, max = 0;
-        for (let i = 0; i < p.length; i += 4) {
-          const d = Math.max(Math.abs(p[i] - q[i]), Math.abs(p[i+1] - q[i+1]), Math.abs(p[i+2] - q[i+2]));
-          if (d > max) max = d;
-          if (d > 2) n++;
-        }
-        return { n, max };
-      })()`);
+      const diff = await comparePng(browser, join(COMPARE, f), curPath, readFile);
       const ok = typeof diff === "object" && diff.n === 0;
       check(ok, `Matches baseline: ${f}`, typeof diff === "object" ? `${diff.n} pixels differ beyond noise (largest channel delta ${diff.max})` : diff);
     }
@@ -331,11 +252,8 @@ try {
 } catch (err) {
   check(false, "Test run completed", err.stack || err.message);
 } finally {
-  ws.close();
-  chrome.kill();
+  await browser.close();
   if (server) await server.close();
-  await sleep(300);
-  await rm(profile, { recursive: true, force: true }).catch(() => {});
 }
 
 const width = Math.max(...results.map((r) => r.name.length));

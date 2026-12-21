@@ -1,6 +1,11 @@
 # PC Upgrade Finder: Phase 2 technical plan
 
-**Status:** revision 5, 2026-12-21. Approved. Stages 1 (Foundation), 2 (Engine core) and 3 (Catalog) are complete on the local `phase-2-engine` branch. The researched catalog **awaits your data review** before release: see [catalog-source-report.md](catalog-source-report.md). Power decisions D1–D3 from the stage 3 approval are implemented (section 5.1).
+**Status:** revision 6, 2026-12-21. Approved. Stages 1–4 are complete on the local `phase-2-engine` branch. Catalog 0.1.1 is approved as the development dataset; it needs a review-ready report and approval before public release ([catalog-source-report.md](catalog-source-report.md)). Stage 4 (the finder page) awaits visual review.
+
+**Changes in revision 6**
+
+- **Stage 4:** the finder page at `/finder/` (section 10). Catalog follow-ups from the Stage 3 review are recorded in the source report and data changelog (0.1.1).
+- **Testing:** `tools/finder-browser-test.js` tests the finder page; both browser tools share `tools/lib/browser.js`.
 
 **Changes in revision 5**
 
@@ -506,7 +511,8 @@ No MSRP data is stored or shown.
   - nothing in `public/` is a test, tool, doc or `.md` file;
   - no external URLs in scripts or styles;
   - `_headers` has no `interest-cohort` entry.
-- **`tools/browser-smoke.js`:** headless Chrome, as in Phase 1. It covers console errors, layout at 390, 820 and 1440 px, keyboard flow, labels and screenshots, for both `/` and `/finder/`.
+- **`tools/browser-smoke.js`:** headless Chrome, as in Phase 1. It covers the homepage (console errors, layout at 390, 820 and 1440 px, keyboard flow, labels, screenshots and baseline comparison) and the security headers of `/` and `/finder/`.
+- **`tools/finder-browser-test.js`:** the finder page with the real catalog: selection and live updates, manual entry and invalid values, missing information, conflicts, the "based on your entries" rules, accessibility and keyboard use, privacy (same-origin requests, no storage), and layouts at 1440, 820 and 390 px.
 
 **Run with:** `node tools/validate-data.js && node --test "tests/**/*.test.js" && node tools/release-check.js && node tools/browser-smoke.js`.
 
@@ -521,7 +527,7 @@ All work happens on the local `phase-2-engine` branch, one commit or more per st
 | **1. Foundation ✅ done** | Removed `interest-cohort` from `_headers`. Moved public files into `public/` with `git mv` (homepage unchanged). Added `release-check.js`, `browser-smoke.js`, `transition-mirror.js`, the local Cloudflare-like server, and tests. Rehearsed the migration locally. README updated. | Your review of the stage 1 report |
 | **2. Engine core ✅ done** | Data schema, validator, BIOS parsers, all 17 rules, verdict and group logic, tests with synthetic fixtures. The PSU estimate methodology is proposed in `docs/psu-estimate-proposal.md`; no estimate formula is implemented. | Your review of the stage 2 report and the PSU proposal |
 | **3. Catalog ✅ done** | 37 manufacturer-verified entries (8 CPUs, 8 boards, 10 GPUs, 6 memory kits, 5 PSUs); D1–D3 implemented; real-hardware test scenarios; `docs/catalog-source-report.md` (generated source tables plus research findings) and `docs/data-changelog.md` | **Your data review: required before release** |
-| **4. Finder UI** | `/finder/` page: catalog parts and visitor entry, case and cooler forms, verdict, group summaries, evidence, Not-checked list, mobile and accessibility | Visual review |
+| **4. Finder UI ✅ done** | `/finder/` page: catalog choice or labelled manual entry for each part (essential fields first, more on request); optional case, cooler and BIOS version; live verdict, Core platform / Power / Physical fit summaries, plain-language reasons, evidence with manufacturer sources vs your entries, Not-checked list; catalog coverage stated; responsive (desktop two-column, tablet/mobile single column with a results bar) and accessible. Tests: `tests/ui.test.js`, `tools/finder-browser-test.js` | **Visual review** |
 | **5. Recommendations** | Plans, co-replacements, priorities, appearance, scope, prices, explanations | Your review |
 | **6. Integration and release** | Label the homepage demos "Phase 1 concept demo"; point the Find My Upgrade buttons to `/finder/`; full test run. Then, only with your approval: merge, Cloudflare setting change, push, live verification (section 2.3). | **Final approval** |
 | Later | Shareable builds through URL parameters; evidence-based performance comparisons; more catalog entries | |

@@ -5,7 +5,8 @@ and planning upgrades.
 
 > **Status:** the live homepage is a preview. Its interactive demos use fictional sample
 > parts or the visitor's own inputs, not real product, price or compatibility data.
-> Phase 2, the real compatibility engine, is in development. See
+> Phase 2, the real compatibility engine, is in development: the compatibility finder page
+> (`public/finder/`) works locally but isn't released yet. See
 > [docs/phase-2-technical-plan.md](docs/phase-2-technical-plan.md).
 
 ## Repository layout
@@ -17,8 +18,11 @@ public/                  The website: the only folder that is published
   favicon.svg            Brand mark / favicon
   _headers               Cloudflare Pages security and cache headers
   assets/css/styles.css  Styles (no framework)
+  assets/css/finder.css  Compatibility finder styles
+  finder/index.html      Compatibility finder page
   assets/js/main.js      Homepage script (no dependencies, no network calls)
   assets/js/finder/      Compatibility engine (browser + Node; no DOM or network in the logic)
+  assets/js/finder/ui/   Finder page code (DOM); fields.js and format.js are pure and Node-tested
   data/catalog/          Hardware catalog JSON (manufacturer-sourced; see docs/catalog-source-report.md)
 
 tests/                   Node.js tests and synthetic fixtures (development only, never published)
@@ -40,7 +44,7 @@ node tools/lib/static-server.js public 8080
 python -m http.server 8080 --directory public
 ```
 
-Then open http://localhost:8080.
+Then open http://localhost:8080 (homepage) or http://localhost:8080/finder/ (compatibility finder).
 
 ## Checks (Node.js 22 or later, no dependencies to install)
 
@@ -48,12 +52,14 @@ Then open http://localhost:8080.
 node tools/validate-data.js            # hardware catalog: schema, sources, dates, conflicts
 node --test "tests/**/*.test.js"       # unit tests (engine, rules, BIOS, schema, tooling)
 node tools/release-check.js            # deployment and publishing rules
-node tools/browser-smoke.js            # browser, accessibility and header checks (uses local Chrome or Edge)
+node tools/browser-smoke.js            # homepage browser, accessibility and header checks (uses local Chrome or Edge)
+node tools/finder-browser-test.js      # finder page: selection, manual entry, conflicts, accessibility, layouts
 node tools/schema-doc.js               # regenerate docs/data-schema.md after schema changes
 node tools/source-report.js            # regenerate the source tables in docs/catalog-source-report.md after data changes
 ```
 
 `browser-smoke.js` also accepts `--url <deployed site>` and `--compare <baseline screenshot folder>`.
+Both browser tools accept `--out <folder>` for their screenshots.
 
 ## Deploy (Cloudflare Pages)
 

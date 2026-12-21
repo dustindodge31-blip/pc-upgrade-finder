@@ -1,0 +1,373 @@
+// Browser tests for the compatibility finder page (/finder/). Development only.
+// Drives a local Chrome/Edge (tools/lib/browser.js) against the static site in public/, using the
+// real catalog and engine. Covers selection, manual entry, invalid input, missing information,
+// conflicts, live updates, accessibility, keyboard use, privacy, and desktop/tablet/mobile layouts.
+//
+// Usage: node tools/finder-browser-test.js [--dir public] [--out <screenshot dir>]
+// Exit code 0 when every check passes, 1 otherwise.
+
+import { mkdir, mkdtemp } from "node:fs/promises";
+import { join, resolve, dirname } from "node:path";
+import { tmpdir } from "node:os";
+import { fileURLToPath } from "node:url";
+import { startServer } from "./lib/static-server.js";
+import { launchBrowser, sleep } from "./lib/browser.js";
+
+const REPO = resolve(join(dirname(fileURLToPath(import.meta.url)), ".."));
+const args = process.argv.slice(2);
+const opt = (name, def) => { const i = args.indexOf(name); return i !== -1 ? args[i + 1] : def; };
+const DIR = resolve(REPO, opt("--dir", "public"));
+const OUT = resolve(opt("--out", await mkdtemp(join(tmpdir(), "puf-finder-"))));
+await mkdir(OUT, { recursive: true });
+
+const results = [];
+const check = (ok, name, detail = "") => results.push({ ok: !!ok, name, detail: typeof detail === "string" ? detail : JSON.stringify(detail) });
+
+const server = await startServer(DIR);
+const URL_ = server.url + "finder/";
+const b = await launchBrowser();
+
+// In-page helpers (installed after each navigation).
+const HELPERS = `(() => {
+  window.T = {
+    q: (s) => document.querySelector(s),
+    qa: (s) => [...document.querySelectorAll(s)],
+    choose(id, v) { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })); },
+    type(id, v) { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); },
+    tick(name, v, on = true) { const e = document.querySelector('input[name="' + name + '"][value="' + v + '"]'); e.checked = on; e.dispatchEvent(new Event('change', { bubbles: true })); },
+    radio(name, v) { const e = document.querySelector('input[name="' + name + '"][value="' + v + '"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); },
+    reset() { document.getElementById('reset-button').click(); },
+    check(id) { const e = document.querySelector('[data-check="' + id + '"]'); return e ? { status: e.dataset.status, label: e.querySelector('.pill').textContent.trim(), text: e.textContent } : null; },
+    verdict() { const v = document.getElementById('verdict'); return v ? { status: v.dataset.status, label: document.getElementById('verdict-label').textContent } : null; },
+    group(id) { const g = document.querySelector('.group-summary[data-group="' + id + '"]'); return g ? { status: g.dataset.status, text: g.innerText } : null; }
+  };
+  return true;
+})()`;
+async function load(path = URL_) {
+  await b.open(path);
+  const ready = await b.until("document.documentElement.dataset.finderReady === 'true'", 8000);
+  await b.ev(HELPERS);
+  return ready;
+}
+const settle = () => sleep(350); // text inputs update after a 200 ms pause
+async function shot(name, { full = true, results = false } = {}) {
+  if (results) await b.ev("(() => { const r = document.getElementById('results'); r.style.position = 'static'; r.style.maxHeight = 'none'; r.style.overflow = 'visible'; return 1; })()");
+  // Full-page captures: start at the top, and leave out the fixed results bar (it would appear mid-page).
+  if (full) { await b.ev("window.scrollTo(0, 0); document.getElementById('mobile-bar').style.visibility = 'hidden'; 1"); await sleep(150); }
+  await b.screenshot(join(OUT, name + ".png"), full);
+  if (full) await b.ev("document.getElementById('mobile-bar').style.visibility = ''; 1");
+  if (results) await b.ev("(() => { const r = document.getElementById('results'); r.style.position = ''; r.style.maxHeight = ''; r.style.overflow = ''; return 1; })()");
+}
+
+try {
+  await b.reducedMotion(true);
+  await b.viewport(1440, 900);
+
+  // ---------- 1. Loading, catalog and coverage ----------
+  check(await load(), "Finder loads and initialises");
+  const start = await b.ev(`(() => ({
+    title: document.title,
+    options: Object.fromEntries(['cpu','motherboard','memory','gpu','psu'].map(k => [k, T.qa('#choose-' + k + ' option').filter(o => o.value && !o.value.startsWith('__')).length])),
+    manualOptions: T.qa('select[id^=choose-] option[value=__manual]').length,
+    noGpu: !!T.q('#choose-gpu option[value=__none]'),
+    empty: !!T.q('.empty-state'),
+    notice: T.q('#coverage-notice').innerText,
+    boardHint: T.q('#choose-motherboard-hint').innerText,
+    coverageRows: T.qa('#coverage-body tbody tr').length,
+    homepageLink: T.q('.site-nav a[href="../"]') !== null
+  }))()`);
+  check(JSON.stringify(start.options) === JSON.stringify({ cpu: 8, motherboard: 8, memory: 6, gpu: 10, psu: 5 }), "Catalog parts listed in each part list", start.options);
+  check(start.manualOptions === 5 && start.noGpu, "Every part offers manual entry; graphics card offers 'no graphics card'", start);
+  check(start.empty, "Empty state shown before any part is chosen");
+  check(/motherboards are ASUS only/.test(start.notice) && /Only ASUS motherboards are in the catalog/.test(start.boardHint) && start.coverageRows === 5,
+    "Limited catalog coverage is stated (notice, motherboard hint, coverage table)", start.notice);
+  await shot("finder-desktop-empty", { full: false });
+
+  // ---------- 2. Selection and live updates (real catalog) ----------
+  const bios = await b.ev(`(async () => {
+    T.choose('choose-cpu', 'amd-ryzen-7-5800x3d'); T.choose('choose-motherboard', 'asus-prime-b450m-a-ii');
+    const r = { before: T.check('bios-requirement') };
+    T.q('#optional-details').open = true;
+    T.type('bios-version', '2409');
+    await new Promise(x => setTimeout(x, 350));
+    r.old = T.check('bios-requirement'); r.verdictOld = T.verdict();
+    r.evidenceUser = T.q('[data-check="bios-requirement"] .tag-user') !== null;
+    r.sourceLinks = T.qa('[data-check="bios-requirement"] a.source-link').map(a => a.href);
+    T.choose('choose-cpu', 'amd-ryzen-5-5600x');
+    r.after = T.check('bios-requirement'); r.verdictAfter = T.verdict();
+    r.summaryLinks = T.qa('#part-motherboard-summary a.source-link').length;
+    r.badge = T.q('#part-cpu-badge').innerText;
+    r.hint = T.q('#bios-version-hint').innerText;
+    return r;
+  })()`);
+  check(bios.before.status === "needs-verification" && /needs BIOS 3211 or later/.test(bios.before.text), "BIOS check asks for the installed version", bios.before.label);
+  check(bios.old.label === "Incompatible · BIOS update required" && bios.verdictOld.label === "Incompatible · BIOS update required", "Old BIOS: 'Incompatible · BIOS update required'", bios.verdictOld);
+  check(bios.evidenceUser && bios.sourceLinks.length > 0 && bios.sourceLinks.every((u) => /^https:\/\/[a-z]+\.asus\.com\//.test(u)), "Evidence separates visitor entries from manufacturer sources", bios.sourceLinks[0]);
+  check(bios.after.status === "compatible", "Changing the processor updates results immediately", bios.after.label);
+  check(bios.summaryLinks >= 3 && /Manufacturer data/.test(bios.badge), "Chosen part shows manufacturer data with source links", `${bios.summaryLinks} links; badge ${bios.badge}`);
+  check(/For ASUS boards it looks like 3607/.test(bios.hint), "BIOS hint follows the chosen board's version format", bios.hint);
+
+  // ---------- 3. Conflicts explained in ordinary language ----------
+  const conflicts = await b.ev(`(async () => {
+    T.reset();
+    T.choose('choose-cpu', 'amd-ryzen-7-9800x3d'); T.choose('choose-motherboard', 'asus-tuf-gaming-b550-plus');
+    T.choose('choose-memory', 'gskill-f5-6000j3038f16gx2-tz5nr');
+    T.choose('choose-gpu', 'powercolor-red-devil-spectral-white-rx-9070-xt'); T.choose('choose-psu', 'seasonic-focus-gx-650');
+    const r = { socket: T.check('cpu-socket'), mem: T.check('memory-generation'), watts: T.check('psu-wattage'), conn: T.check('gpu-power-connectors'), verdict: T.verdict(), power: T.group('power'), core: T.group('core') };
+    r.whyShown = T.q('[data-check="cpu-socket"] .check-why').textContent;
+    r.actionShown = !!T.q('[data-check="psu-wattage"] .check-action');
+    r.firstInGroup = T.q('#group-core .check').dataset.status;
+    T.choose('choose-cpu', 'amd-ryzen-7-5800x3d'); T.choose('choose-gpu', '__none');
+    r.display = T.check('display-output');
+    T.choose('choose-cpu', 'amd-ryzen-5-8600g');
+    r.displayIgpu = T.check('display-output');
+    return r;
+  })()`);
+  check(conflicts.socket.status === "incompatible" && /socket AM5 but the motherboard has socket AM4/.test(conflicts.socket.text), "Socket conflict explained", conflicts.socket.label);
+  check(conflicts.mem.status === "incompatible" && /DDR4 and DDR5 modules aren't interchangeable/.test(conflicts.mem.text), "Memory type conflict explained", conflicts.mem.label);
+  check(conflicts.watts.status === "incompatible" && /below the 900 W the card maker states as the minimum/.test(conflicts.watts.text) && conflicts.actionShown, "Power supply wattage conflict explained with what to do", conflicts.watts.label);
+  check(conflicts.conn.status === "incompatible" || conflicts.conn.status === "needs-verification", "Power connector check runs on daisy-chained cables (D3)", conflicts.conn.label);
+  check(/don't work together as specified/.test(conflicts.whyShown), "Each result says why in plain language", conflicts.whyShown);
+  check(conflicts.verdict.status === "incompatible" && conflicts.power.status === "incompatible" && conflicts.core.status === "incompatible", "Verdict and Core platform / Power summaries show the conflicts", conflicts.verdict);
+  check(conflicts.firstInGroup === "incompatible", "Conflicts are listed first in their group");
+  check(conflicts.display.status === "incompatible" && /no integrated graphics/.test(conflicts.display.text), "No graphics card + CPU without graphics: display conflict", conflicts.display.label);
+  check(conflicts.displayIgpu.status === "compatible", "Processor with integrated graphics: display output confirmed", conflicts.displayIgpu.label);
+
+  // ---------- 4. Missing information ----------
+  const missing = await b.ev(`(async () => {
+    T.reset();
+    T.choose('choose-gpu', 'sapphire-pulse-rx-9070-xt');
+    T.q('#optional-details').open = true;
+    T.type('case-maxGpuThicknessMm', '70');
+    await new Promise(x => setTimeout(x, 350));
+    const r = { thick: T.check('gpu-thickness'), length: T.check('gpu-length'), fit: T.group('fit') };
+    r.missingList = T.q('[data-check="gpu-length"] .missing-list') ? T.q('[data-check="gpu-length"] .missing-list').textContent : '';
+    r.buttons = T.qa('[data-check="gpu-length"] .link-button').map(x => x.textContent);
+    T.choose('choose-cpu', 'amd-ryzen-7-9800x3d'); T.choose('choose-motherboard', 'asus-tuf-gaming-b650-plus-wifi');
+    T.type('bios-version', '3001');
+    await new Promise(x => setTimeout(x, 350));
+    r.conflictingRows = T.check('bios-requirement');
+    T.choose('choose-motherboard', 'asus-prime-x870-p-wifi');
+    r.unclear = T.check('bios-requirement');
+    return r;
+  })()`);
+  check(missing.thick.status === "needs-verification" && /different units/.test(missing.thick.text), "GPU thickness: slot count vs mm limit is Needs Verification, not guessed", missing.thick.label);
+  check(missing.length.status === "needs-verification" && /Maximum graphics card length/.test(missing.missingList) && /not entered/.test(missing.missingList), "Missing case value is named as missing", missing.missingList);
+  check(missing.buttons.includes("Enter case details"), "Missing input offers a button to enter it", missing.buttons.join(", "));
+  check(missing.fit.status === "needs-verification", "Physical fit summary reflects missing information", missing.fit.text.split("\n").join(" "));
+  check(missing.conflictingRows.status === "needs-verification" && /rows disagree/.test(missing.conflictingRows.text), "Contradictory ASUS rows: no conclusive BIOS result even for a newer BIOS", missing.conflictingRows.label);
+  check(missing.unclear.status === "needs-verification" && /shows "all"/.test(missing.unclear.text), "ASUS 'all' explained as an unknown minimum", missing.unclear.label);
+
+  // Goto button moves focus to the missing input.
+  const gotoFocus = await b.ev(`(() => { T.q('#optional-details').open = false; T.qa('[data-check="gpu-length"] .link-button').find(x => /case/.test(x.textContent)).click();
+    return { open: T.q('#optional-details').open, focus: document.activeElement.id }; })()`);
+  check(gotoFocus.open && gotoFocus.focus.startsWith("case-"), "'Enter case details' opens the optional section and focuses the case form", gotoFocus);
+
+  // ---------- 5. Manual entry and invalid values ----------
+  const manual = await b.ev(`(async () => {
+    T.reset();
+    T.choose('choose-cpu', '__manual');
+    const r = { formShown: !T.q('#m-cpu-form').hidden, badge: T.q('#part-cpu-badge').innerText };
+    T.choose('m-cpu-socket', 'AM5'); T.tick('m-cpu-memoryTypes', 'DDR5'); T.choose('m-cpu-integratedGraphics', 'no');
+    T.type('m-cpu-name', 'My test CPU');
+    T.choose('choose-motherboard', 'asus-prime-a620m-a');
+    await new Promise(x => setTimeout(x, 350));
+    r.socket = T.check('cpu-socket'); r.support = T.check('board-cpu-support'); r.verdict = T.verdict();
+    r.partTag = T.q('.verdict-parts .tag-user') ? T.q('.verdict-parts .tag-user').textContent : '';
+    T.choose('choose-memory', '__manual');
+    T.choose('m-memory-type', 'DDR5'); T.type('m-memory-moduleCount', '99'); T.type('m-memory-capacityPerModuleGB', '16');
+    await new Promise(x => setTimeout(x, 350));
+    const err = T.q('[data-field="moduleCount"] .field-error');
+    r.error = { shown: !err.hidden, text: err.textContent, invalid: T.q('#m-memory-moduleCount').getAttribute('aria-invalid'), described: T.q('#m-memory-moduleCount').getAttribute('aria-describedby') };
+    r.slots = T.check('memory-slots-capacity');
+    T.type('m-memory-moduleCount', '2');
+    await new Promise(x => setTimeout(x, 350));
+    r.fixed = { shown: !err.hidden, invalid: T.q('#m-memory-moduleCount').hasAttribute('aria-invalid'), slots: T.check('memory-slots-capacity') };
+    // PSU: connectors split into cables that don't divide evenly
+    T.choose('choose-psu', '__manual'); T.type('m-psu-pcieConnectors', '3');
+    T.q('#m-psu-form details').open = true; T.choose('m-psu-perCable', '2');
+    await new Promise(x => setTimeout(x, 350));
+    r.psuError = T.q('[data-field="pcieCableRuns"] .field-error').textContent;
+    return r;
+  })()`);
+  check(manual.formShown && /Entered by you/.test(manual.badge), "'Isn't listed' opens a labelled manual entry form", manual.badge);
+  check(manual.socket.label === "Compatible · based on your entries", "Results from visitor data are labelled 'based on your entries'", manual.socket.label);
+  check(manual.support.status === "needs-verification" && /entered by you/.test(manual.support.text), "A visitor-entered CPU is never matched to a support list", manual.support.label);
+  check(manual.verdict.status !== "compatible", "Whole-build verdict is never plain Compatible with visitor data", manual.verdict.label);
+  check(/My test CPU · your entries/.test(manual.partTag), "Visitor-entered parts are marked in the result", manual.partTag);
+  check(manual.error.shown && /from 1 to 8/.test(manual.error.text) && manual.error.invalid === "true" && /moduleCount-error/.test(manual.error.described), "Invalid value: inline error, aria-invalid, linked description", manual.error.text);
+  check(manual.slots.status === "needs-verification" && /Modules in kit/.test(manual.slots.text), "Invalid value is ignored and treated as unknown", manual.slots.label);
+  check(!manual.fixed.shown && !manual.fixed.invalid && manual.fixed.slots.status === "compatible", "Correcting the value clears the error and updates the result", manual.fixed.slots.label);
+  check(/can't be split evenly/.test(manual.psuError), "Inconsistent cable layout is rejected with an explanation", manual.psuError);
+  await shot("finder-desktop-manual", { full: true, results: true });
+
+  // ---------- 6. A complete build with case and cooler ----------
+  const full = await b.ev(`(async () => {
+    T.reset();
+    T.choose('choose-cpu', 'amd-ryzen-7-7800x3d'); T.choose('choose-motherboard', 'asus-tuf-gaming-b650-plus-wifi');
+    T.choose('choose-memory', 'gskill-f5-6000j3038f16gx2-tz5nr'); T.choose('choose-gpu', 'asus-tuf-gaming-geforce-rtx-5070-ti-oc');
+    T.choose('choose-psu', 'seasonic-focus-gx-850');
+    T.q('#optional-details').open = true;
+    T.type('case-maxGpuLengthMm', '360'); T.type('case-maxGpuSlots', '4'); T.tick('case-supportedFormFactors', 'ATX'); T.tick('case-psuFormFactors', 'ATX');
+    T.type('case-maxCpuCoolerHeightMm', '165');
+    T.radio('cooler-mode', 'separate'); T.type('cooler-heightMm', '155'); T.tick('cooler-sockets', 'AM5');
+    T.type('bios-version', '1409');
+    await new Promise(x => setTimeout(x, 350));
+    const r = { verdict: T.verdict(), core: T.group('core'), power: T.group('power'), fit: T.group('fit'), conn: T.check('gpu-power-connectors'), bios: T.check('bios-requirement'), length: T.check('gpu-length') };
+    r.untested = T.qa('.untested li').length;
+    r.announce = document.getElementById('announcer').textContent;
+    return r;
+  })()`);
+  await sleep(800);
+  const announced = await b.ev("document.getElementById('announcer').textContent");
+  check(full.power.status === "compatible" && full.bios.label === "Compatible · based on your entries" && full.core.status === "needs-verification" && /provisionally compatible/i.test(full.core.text),
+    "Real build: Power confirmed on manufacturer data; Core provisional because the BIOS version is your entry", `${full.core.status} / ${full.power.status}`);
+  check(/"1 x Adpater Cable \(1 to 3\)"/.test(full.conn.text) && /Uses 3 separate PCIe cables/.test(full.conn.text), "Adapter result quotes the maker's adapter and uses separate cables", full.conn.label);
+  check(full.length.label === "Compatible · based on your entries" && full.fit.status === "needs-verification", "Physical fit relies on case entries: provisionally compatible", full.fit.text.split("\n").join(" "));
+  check(full.verdict.status === "needs-verification" && /provisionally compatible/.test(full.verdict.label), "Complete build with visitor case data: Needs Verification · provisionally compatible", full.verdict.label);
+  check(full.untested === 8, "'Not checked by this tool' list always shown", full.untested);
+  check(/Results updated\. Overall: Needs Verification/.test(announced), "Screen readers are told when results change (polite live region)", announced);
+  await shot("finder-desktop-build", { full: true, results: true });
+  await shot("finder-desktop-viewport", { full: false });
+
+  // ---------- 7. Accessibility ----------
+  // Open every disclosure so hidden controls are audited too.
+  await b.ev("T.qa('details').forEach(d => d.open = true); T.choose('choose-memory', '__manual'); 1");
+  await settle();
+  const a11y = await b.ev(`(() => {
+    const all = (s) => [...document.querySelectorAll(s)];
+    const r = {};
+    r.lang = document.documentElement.lang;
+    r.h1 = all('h1').length;
+    const levels = all('h1,h2,h3,h4,h5,h6').filter(h => h.offsetParent !== null).map(h => +h.tagName[1]);
+    r.headingSkips = levels.filter((l, i) => i > 0 && l > levels[i - 1] + 1).length;
+    r.unlabeled = all('input, select, textarea').filter(e => !(e.labels && e.labels.length) && !e.getAttribute('aria-label') && !e.getAttribute('aria-labelledby')).map(e => e.id || e.name);
+    const ids = {}; all('[id]').forEach(e => ids[e.id] = (ids[e.id] || 0) + 1);
+    r.dupIds = Object.keys(ids).filter(k => ids[k] > 1);
+    r.brokenAria = [];
+    for (const attr of ['aria-controls', 'aria-labelledby', 'aria-describedby']) all('[' + attr + ']').forEach(e => e.getAttribute(attr).split(/\\s+/).forEach(id => { if (id && !document.getElementById(id)) r.brokenAria.push(attr + '=' + id); }));
+    all('label[for]').forEach(l => { if (!document.getElementById(l.htmlFor)) r.brokenAria.push('for=' + l.htmlFor); });
+    const name = (e) => (e.getAttribute('aria-label') || e.textContent || e.getAttribute('title') || '').trim();
+    r.unnamed = all('a[href], button, summary').filter(e => !name(e)).map(e => e.outerHTML.slice(0, 60));
+    r.landmarks = ['header', 'nav', 'main', 'footer'].filter(t => !document.querySelector(t));
+    r.live = document.getElementById('announcer').getAttribute('aria-live');
+    r.statusNotColourOnly = all('.pill').every(p => p.textContent.trim().length > 0);
+    r.tablesHeaders = all('table').every(t => t.querySelector('th[scope]') && t.querySelector('caption'));
+    r.externalLinks = all('a[target=_blank]').every(a => /noopener/.test(a.rel) && /noreferrer/.test(a.rel));
+    r.fieldsetsLegend = all('fieldset').every(f => f.querySelector(':scope > legend'));
+    // Contrast of status pill text on its own tinted background over the panel colour (approximation: opaque panel #181c25).
+    const parse = (c) => c.match(/[\\d.]+/g).map(Number);
+    const lum = (rgb) => { const [R, G, B] = rgb.slice(0, 3).map(x => x / 255).map(x => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); return 0.2126 * R + 0.7152 * G + 0.0722 * B; };
+    const blend = (fg, bg) => { const a = fg[3] ?? 1; return [0, 1, 2].map(i => fg[i] * a + bg[i] * (1 - a)); };
+    const panel = [24, 28, 37];
+    r.contrast = all('.pill, .tag, .check-why, .hint, .part-meta, .verdict-counts, .field-error').slice(0, 400).map(e => {
+      const s = getComputedStyle(e); const bg = blend(parse(s.backgroundColor), panel); const fg = blend(parse(s.color), bg);
+      const L = [lum(fg), lum(bg)].sort((x, y) => y - x); return { cls: e.className, ratio: +((L[0] + 0.05) / (L[1] + 0.05)).toFixed(2) };
+    });
+    r.minContrast = r.contrast.reduce((m, c) => (c.ratio < m.ratio ? c : m), { ratio: 99 });
+    // Touch targets: interactive controls at least 24x24 CSS px (WCAG 2.2 AA)
+    r.smallTargets = all('select, input:not([type=checkbox]):not([type=radio]), button, .chip span, .radio').filter(e => e.offsetParent !== null).filter(e => { const b = e.getBoundingClientRect(); return b.width < 24 || b.height < 24; }).map(e => e.id || e.className);
+    return r;
+  })()`);
+  check(a11y.lang === "en" && a11y.h1 === 1, "Language set and exactly one h1", `${a11y.lang}, ${a11y.h1}`);
+  check(a11y.headingSkips === 0, "No skipped heading levels", a11y.headingSkips);
+  check(a11y.unlabeled.length === 0, "Every form control has a label", a11y.unlabeled.join(", "));
+  check(a11y.dupIds.length === 0, "No duplicate ids", a11y.dupIds.join(", "));
+  check(a11y.brokenAria.length === 0, "ARIA and label references resolve", a11y.brokenAria.join(", "));
+  check(a11y.unnamed.length === 0, "Links, buttons and disclosures have accessible names", a11y.unnamed.join(" | "));
+  check(a11y.landmarks.length === 0, "Header, nav, main and footer landmarks present", a11y.landmarks.join(", "));
+  check(a11y.live === "polite", "Result announcements use a polite live region");
+  check(a11y.statusNotColourOnly, "Statuses are shown as text, not colour alone");
+  check(a11y.tablesHeaders, "Data tables have captions and header cells");
+  check(a11y.fieldsetsLegend, "Grouped controls have legends");
+  check(a11y.externalLinks, "Manufacturer links open safely (noopener, noreferrer)");
+  check(a11y.minContrast.ratio >= 4.5, "Result text contrast meets WCAG AA 4.5:1", `lowest ${a11y.minContrast.ratio} (${a11y.minContrast.cls})`);
+  check(a11y.smallTargets.length === 0, "Controls are at least 24×24 px", a11y.smallTargets.join(", "));
+
+  // Keyboard: choose a part with the keyboard only, then Tab through the page.
+  await load();
+  const kb = await b.ev("(() => { document.getElementById('choose-cpu').focus(); return document.activeElement.id; })()");
+  await b.key("ArrowDown", "ArrowDown", 40); await b.key("ArrowDown", "ArrowDown", 40);
+  await settle();
+  const kbResult = await b.ev("({ value: document.getElementById('choose-cpu').value, verdict: !!document.getElementById('verdict') })");
+  check(kb === "choose-cpu" && kbResult.value && kbResult.verdict, "Keyboard: a part can be chosen with the arrow keys and results appear", kbResult.value);
+  await b.ev("window.scrollTo(0, 0); document.activeElement.blur(); 1");
+  const stops = [];
+  for (let i = 0; i < 160; i++) {
+    await b.key("Tab", "Tab", 9);
+    const info = await b.ev(`(() => {
+      const e = document.activeElement;
+      if (!e || e === document.body) return null;
+      const target = (getComputedStyle(e).opacity === '0' && e.nextElementSibling) ? e.nextElementSibling : e;
+      const s = getComputedStyle(target);
+      const indicator = (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== 'none';
+      const box = e.getBoundingClientRect();
+      return { key: e.id || e.getAttribute('href') || e.textContent.trim().slice(0, 30) || e.tagName, indicator, visible: box.width > 0 && box.height > 0 };
+    })()`);
+    if (!info) break;
+    if (stops.length && stops[0].key === info.key && i > 3) break;
+    stops.push(info);
+  }
+  const noIndicator = stops.filter((s) => !s.indicator || !s.visible).map((s) => s.key);
+  check(stops.length > 15, "Keyboard: the finder is reachable by Tab", `${stops.length} focus stops`);
+  check(noIndicator.length === 0, "Keyboard: every focus stop shows a focus indicator", noIndicator.join(", "));
+
+  // ---------- 8. Responsive layouts ----------
+  const LAYOUTS = [["desktop", 1440, 900], ["tablet", 820, 1180], ["mobile", 390, 844]];
+  for (const [name, w, h] of LAYOUTS) {
+    await b.viewport(w, h);
+    await load();
+    await b.ev(`(() => { T.choose('choose-cpu', 'amd-ryzen-5-5600x'); T.choose('choose-motherboard', 'asus-rog-strix-b550-i-gaming');
+      T.choose('choose-memory', 'gskill-f4-3200c16q-64gvk'); T.choose('choose-gpu', 'nvidia-geforce-rtx-5090-founders-edition'); T.choose('choose-psu', 'corsair-sf750-2024'); return 1; })()`);
+    await settle();
+    const layout = await b.ev(`(() => ({
+      sw: document.documentElement.scrollWidth,
+      cols: getComputedStyle(document.querySelector('.finder-layout')).gridTemplateColumns.split(' ').length,
+      sticky: getComputedStyle(document.getElementById('results')).position,
+      bar: !document.getElementById('mobile-bar').hidden && getComputedStyle(document.getElementById('mobile-bar')).display !== 'none',
+      slots: T.check('memory-slots-capacity').status
+    }))()`);
+    check(layout.sw <= w, `No horizontal overflow at ${w}px with long product names`, `scrollWidth ${layout.sw}`);
+    if (name === "desktop") check(layout.cols === 2 && layout.sticky === "sticky" && !layout.bar, "Desktop: parts and results side by side, results stay in view", layout);
+    else check(layout.cols === 1 && layout.bar, `${name}: single column with a 'See results' bar`, layout);
+    check(layout.slots === "incompatible", `${name}: 4-module kit on a 2-slot Mini-ITX board flagged`, layout.slots);
+    await shot(`finder-${name}-build`, { full: true, results: name === "desktop" });
+    if (name !== "desktop") {
+      await b.ev("document.getElementById('results').scrollIntoView(); 1");
+      await sleep(300);
+      await shot(`finder-${name}-results-viewport`, { full: false });
+      const barHidden = await b.ev("document.getElementById('mobile-bar').hidden");
+      check(barHidden, `${name}: results bar hides when the results are on screen`);
+    }
+  }
+  await b.viewport(390, 844);
+  await load();
+  await b.ev("document.querySelector('.nav-toggle').click(); 1");
+  const nav = await b.ev("({ open: getComputedStyle(document.getElementById('site-nav')).display, expanded: document.querySelector('.nav-toggle').getAttribute('aria-expanded') })");
+  check(nav.open === "block" && nav.expanded === "true", "Mobile menu works on the finder page", nav);
+
+  // ---------- 9. Privacy and safety ----------
+  const origin = new URL(server.url).origin;
+  const offsite = [...new Set(b.requests)].filter((u) => !u.startsWith(origin) && !/^(data|about|blob):/.test(u));
+  check(offsite.length === 0, "No requests to other sites (manufacturer links are never fetched)", offsite.length ? offsite.join(", ") : `${b.requests.length} requests, all same-origin`);
+  const storage = await b.ev("({ cookies: document.cookie, local: localStorage.length, session: sessionStorage.length })");
+  check(!storage.cookies && storage.local === 0 && storage.session === 0, "Nothing stored in the browser (no cookies or storage)", storage);
+  const inj = await b.ev(`(async () => {
+    T.choose('choose-gpu', '__manual'); T.type('m-gpu-name', '<img src=x onerror=alert(1)>');
+    await new Promise(x => setTimeout(x, 350));
+    return { imgs: document.querySelectorAll('#results img').length, shown: document.getElementById('results').innerText.includes('<img src=x') };
+  })()`);
+  check(inj.imgs === 0 && inj.shown, "Visitor text is shown as text, never as markup", inj);
+  check(b.problems.length === 0, "No console errors, warnings, CSP violations or exceptions", b.problems.join(" || "));
+} catch (err) {
+  check(false, "Test run completed", err.stack || err.message);
+} finally {
+  await b.close();
+  await server.close();
+}
+
+const width = Math.max(...results.map((r) => r.name.length));
+for (const r of results) console.log(`${r.ok ? "PASS" : "FAIL"}  ${r.name.padEnd(width)}  ${r.detail}`);
+const failed = results.filter((r) => !r.ok).length;
+console.log(`\n${results.length - failed}/${results.length} checks passed. Screenshots: ${OUT}`);
+process.exit(failed ? 1 : 0);
