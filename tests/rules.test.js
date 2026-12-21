@@ -186,13 +186,23 @@ test("rule 13: without a manufacturer figure there is no estimate and no conclus
   expect(run({ gpu: P("gpu-long-12v"), psu: U("psu", { formFactor: "ATX" }) }).by["psu-wattage"], "needs-verification", { message: /Wattage/ });
 });
 
+test("rule 13 (D1): a GPU chip vendor's reference figure is informational only", () => {
+  // Even a power supply far above the reference figure is not confirmed by it.
+  for (const psu of ["psu-650-legacy", "psu-1000-450cable"]) {
+    const c = run({ gpu: P("gpu-separate-cables"), psu: P(psu) }).by["psu-wattage"];
+    expect(c, "needs-verification", { reason: "data-missing" });
+    assert.ok(c.evidence.some((e) => e.field === "chipVendorPsuReference"), "reference figure shown as evidence");
+    assert.ok(c.notes.some((n) => /reference design.*isn't used to confirm/.test(n)));
+  }
+});
+
 test("rule 14: graphics card power connectors", () => {
   expect(run({ gpu: P("gpu-short-8pin"), psu: P("psu-650-legacy") }).by["gpu-power-connectors"], "compatible");
   expect(run({ gpu: P("gpu-slot-powered"), psu: P("psu-650-legacy") }).by["gpu-power-connectors"], "compatible", { message: /needs no power cable/ });
   expect(run({ gpu: P("gpu-long-12v"), psu: P("psu-850-native") }).by["gpu-power-connectors"], "compatible", { message: /native 12V-2x6|provides/ });
   // Included adapter (card maker) needs 3 free 8-pin cables
   expect(run({ gpu: P("gpu-long-12v"), psu: P("psu-750-official-cable") }).by["gpu-power-connectors"], "compatible", { message: /included adapter/ });
-  expect(run({ gpu: P("gpu-long-12v"), psu: P("psu-650-legacy") }).by["gpu-power-connectors"], "incompatible", { message: /adapter needs 3 free 8-pin cables; 2 available/ });
+  expect(run({ gpu: P("gpu-long-12v"), psu: P("psu-650-legacy") }).by["gpu-power-connectors"], "incompatible", { message: /adapter needs 3 PCIe connectors in addition to the card's other inputs; 2 available/ });
   // Official PSU cable (sold separately), no adapter known
   expect(run({ gpu: P("gpu-12v-unknown-box"), psu: P("psu-750-official-cable") }).by["gpu-power-connectors"], "compatible", { message: /power supply maker's Synthetic 12V-2x6 modular cable \(600 W, sold separately\)/ });
   // Unknown box contents and no native/official solution → incompatible, with a note that box contents could change it
@@ -203,14 +213,50 @@ test("rule 14: graphics card power connectors", () => {
   expect(run({ gpu: P("gpu-long-12v"), psu: P("psu-1000-450cable") }).by["gpu-power-connectors"], "incompatible", { message: /requires a 12V-2x6 cable rated 600 W; the power supply's cable is rated 450 W/ });
   // Requirement unknown + 450 W cable → ambiguous
   expect(run({ gpu: P("gpu-12v-unknown-box"), psu: P("psu-1000-450cable") }).by["gpu-power-connectors"], "needs-verification", { reason: "ambiguous" });
-  expect(run({ gpu: P("gpu-no-guidance"), psu: P("psu-sfx-600") }).by["gpu-power-connectors"], "compatible");
-  expect(run({ gpu: P("gpu-no-guidance"), psu: U("psu", { wattage: 750, connectors: { eps8: 1, pcie8: 1, cable12v2x6: [] } }) }).by["gpu-power-connectors"], "incompatible", { label: "Incompatible · based on your entries" });
+  expect(run({ gpu: P("gpu-no-guidance"), psu: U("psu", { wattage: 750, pcieConnectors: 1, pcieCableRuns: [{ connectorsPerCable: 1, count: 1 }] }) }).by["gpu-power-connectors"], "incompatible", { label: "Incompatible · based on your entries" });
   expect(run({ gpu: P("gpu-long-12v"), psu: P("psu-unknown-connectors") }).by["gpu-power-connectors"], "needs-verification", { reason: "data-missing" });
+  // Modular PSUs: cables from other models are never counted.
+  assert.ok(run({ gpu: P("gpu-short-8pin"), psu: P("psu-850-native") }).by["gpu-power-connectors"].notes.some((n) => /other models or makers aren't interchangeable/.test(n)));
+});
+
+test("rule 14 (D3): physical connectors vs independent cable runs", () => {
+  const C = (gpu, psu) => run({ gpu: P(gpu), psu: typeof psu === "string" ? P(psu) : psu }).by["gpu-power-connectors"];
+  // Two separate cables for two inputs.
+  expect(C("gpu-no-guidance", "psu-650-legacy"), "compatible", { message: /provides/ });
+  // One daisy-chained cable, explicitly supported by the PSU maker → allowed, with a note.
+  const pig = C("gpu-no-guidance", "psu-sfx-600");
+  expect(pig, "compatible");
+  assert.ok(pig.notes.some((n) => /daisy-chained PCIe cable, which the power supply maker explicitly allows/.test(n)));
+  assert.ok(pig.evidence.some((e) => e.field === "pcieDaisyChain"));
+  // Four connectors on two daisy-chained cables, documentation silent → can't be confirmed.
+  expect(C("gpu-no-guidance", "psu-daisy-silent"), "compatible", { message: /provides/ }); // 2 inputs, 2 separate cables
+  const silent = C("gpu-long-12v", "psu-daisy-silent"); // adapter needs 3 inputs, only 2 cables
+  expect(silent, "needs-verification", { reason: "ambiguous", message: /only 2 separate cables.*Neither maker's documentation confirms/ });
+  // The card maker requires separate cables and the PSU has only one cable → incompatible.
+  expect(C("gpu-separate-cables", "psu-sfx-600"), "incompatible", { message: /card maker requires separate PCIe cables/ });
+  expect(C("gpu-separate-cables", "psu-850-native"), "compatible");
+  // Enough physical connectors but the cable layout is unknown → Needs Verification, never compatible.
+  const unknownRuns = U("psu", { wattage: 750, pcieConnectors: 2 });
+  expect(C("gpu-no-guidance", unknownRuns), "needs-verification", { reason: "ambiguous", message: /split across cables isn't recorded/ });
+  expect(C("gpu-short-8pin", unknownRuns), "compatible"); // a single input needs a single cable
+  // A native 12V-2x6 cable without a documented rating never confirms compatibility.
+  const unratedCable = U("psu", { wattage: 1000, cable12v2x6: [{ count: 1 }] });
+  expect(C("gpu-long-12v", unratedCable), "needs-verification", { reason: "ambiguous", message: /rating isn't documented.*requires a cable rated 600 W/ });
+  expect(C("gpu-12v-unknown-box", unratedCable), "needs-verification", { reason: "ambiguous" });
+  // A daisy-chain cable never counts as two independent cables.
+  const oneCable = U("psu", { wattage: 750, pcieConnectors: 2, pcieCableRuns: [{ connectorsPerCable: 2, count: 1 }] });
+  expect(C("gpu-no-guidance", oneCable), "needs-verification", { reason: "ambiguous" });
+  expect(C("gpu-separate-cables", oneCable), "incompatible");
 });
 
 test("rule 15: CPU power connectors", () => {
   expect(run({ motherboard: P("board-am5-msi"), psu: P("psu-850-native") }).by["cpu-power-connectors"], "compatible");
-  expect(run({ motherboard: P("board-am5-msi"), psu: P("psu-650-legacy") }).by["cpu-power-connectors"], "incompatible", { message: /doesn't state that the second connector is optional/ });
+  // D2: documented required → incompatible; documented optional → compatible; unclear → Needs Verification.
+  expect(run({ motherboard: P("board-am5-msi"), psu: P("psu-650-legacy") }).by["cpu-power-connectors"], "incompatible", { message: /states they must all be connected/ });
+  expect(run({ motherboard: P("board-am5-nolist"), psu: P("psu-650-legacy") }).by["cpu-power-connectors"], "needs-verification", { reason: "ambiguous", message: /doesn't make clear/ });
+  expect(run({ motherboard: P("board-am5-nolist"), psu: P("psu-850-native") }).by["cpu-power-connectors"], "compatible");
+  expect(run({ motherboard: P("board-am4-gb"), psu: U("psu", { epsConnectors: 0 }) }).by["cpu-power-connectors"], "incompatible", { message: /has none/ });
+  expect(run({ motherboard: U("motherboard", { cpuPowerConnectors: { eps8: 1, eps4: 1 } }), psu: P("psu-650-legacy") }).by["cpu-power-connectors"], "needs-verification", { reason: "ambiguous" });
   expect(run({ motherboard: P("board-am5-asus"), psu: P("psu-650-legacy") }).by["cpu-power-connectors"], "compatible", { message: /optional/ });
   expect(run({ motherboard: P("board-am5-msi"), psu: P("psu-750-official-cable") }).by["cpu-power-connectors"], "compatible", { message: /Synthetic EPS cable/ });
   expect(run({ motherboard: P("board-am5-msi"), psu: P("psu-unknown-connectors") }).by["cpu-power-connectors"], "needs-verification");

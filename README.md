@@ -19,7 +19,7 @@ public/                  The website: the only folder that is published
   assets/css/styles.css  Styles (no framework)
   assets/js/main.js      Homepage script (no dependencies, no network calls)
   assets/js/finder/      Compatibility engine (browser + Node; no DOM or network in the logic)
-  data/catalog/          Hardware catalog JSON (manufacturer-sourced; empty until stage 3)
+  data/catalog/          Hardware catalog JSON (manufacturer-sourced; see docs/catalog-source-report.md)
 
 tests/                   Node.js tests and synthetic fixtures (development only, never published)
 tools/                   Release checks, browser smoke test, local server (development only)
@@ -50,6 +50,7 @@ node --test "tests/**/*.test.js"       # unit tests (engine, rules, BIOS, schema
 node tools/release-check.js            # deployment and publishing rules
 node tools/browser-smoke.js            # browser, accessibility and header checks (uses local Chrome or Edge)
 node tools/schema-doc.js               # regenerate docs/data-schema.md after schema changes
+node tools/source-report.js            # regenerate the source tables in docs/catalog-source-report.md after data changes
 ```
 
 `browser-smoke.js` also accepts `--url <deployed site>` and `--compare <baseline screenshot folder>`.

@@ -1,5 +1,517 @@
 {
   "schemaVersion": 1,
   "kind": "memory",
-  "entries": []
+  "entries": [
+    {
+      "id": "gskill-f4-3600c16d-32gvkc",
+      "kind": "memory",
+      "manufacturer": "G.SKILL",
+      "model": "Ripjaws V F4-3600C16D-32GVKC",
+      "partNumbers": [
+        "F4-3600C16D-32GVKC"
+      ],
+      "revision": null,
+      "series": "Ripjaws V",
+      "specs": {
+        "type": {
+          "v": "DDR4",
+          "src": "s1"
+        },
+        "moduleType": {
+          "v": "UDIMM",
+          "src": "s1"
+        },
+        "ecc": {
+          "v": false,
+          "src": "s1"
+        },
+        "moduleCount": {
+          "v": 2,
+          "src": "s1"
+        },
+        "capacityPerModuleGB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "totalGB": {
+          "v": 32,
+          "src": "s1"
+        },
+        "ratedSpeedMTs": {
+          "v": 3600,
+          "src": "s1"
+        },
+        "profiles": {
+          "v": [
+            "XMP 2.0"
+          ],
+          "src": "s1"
+        },
+        "jedecSpeedMTs": {
+          "v": 2133,
+          "src": "s1"
+        },
+        "timings": {
+          "v": "16-19-19-39",
+          "src": "s1"
+        },
+        "voltage": {
+          "v": 1.35,
+          "src": "s1"
+        },
+        "heightMm": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "G.SKILL",
+          "title": "F4-3600C16D-32GVKC specification",
+          "url": "https://www.gskill.com/specification/165/184/1562831784/F4-3600C16D-32GVKC-Specification",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Tested speed \"Up to 3600* MT/s\" requires XMP; SPD default 2133 MT/s at 1.20V. Module height is not on the specification page."
+      }
+    },
+    {
+      "id": "gskill-f4-3200c16q-64gvk",
+      "kind": "memory",
+      "manufacturer": "G.SKILL",
+      "model": "Ripjaws V F4-3200C16Q-64GVK",
+      "partNumbers": [
+        "F4-3200C16Q-64GVK"
+      ],
+      "revision": null,
+      "series": "Ripjaws V",
+      "specs": {
+        "type": {
+          "v": "DDR4",
+          "src": "s1"
+        },
+        "moduleType": {
+          "v": "UDIMM",
+          "src": "s1"
+        },
+        "ecc": {
+          "v": false,
+          "src": "s1"
+        },
+        "moduleCount": {
+          "v": 4,
+          "src": "s1"
+        },
+        "capacityPerModuleGB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "totalGB": {
+          "v": 64,
+          "src": "s1"
+        },
+        "ratedSpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "profiles": {
+          "v": [
+            "XMP 2.0"
+          ],
+          "src": "s1"
+        },
+        "jedecSpeedMTs": {
+          "v": 2133,
+          "src": "s1"
+        },
+        "timings": {
+          "v": "16-18-18-38",
+          "src": "s1"
+        },
+        "voltage": {
+          "v": 1.35,
+          "src": "s1"
+        },
+        "heightMm": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "G.SKILL",
+          "title": "F4-3200C16Q-64GVK specification",
+          "url": "https://www.gskill.com/specification/165/184/1536139226/F4-3200C16Q-64GVK-Specification",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Four-module kit (\"Dual/Quad Channel Kit\"). SPD default 2133 MT/s at 1.20V. Module height is not on the specification page."
+      }
+    },
+    {
+      "id": "gskill-f5-6000j3038f16gx2-fx5",
+      "kind": "memory",
+      "manufacturer": "G.SKILL",
+      "model": "Flare X5 F5-6000J3038F16GX2-FX5",
+      "partNumbers": [
+        "F5-6000J3038F16GX2-FX5"
+      ],
+      "revision": null,
+      "series": "Flare X5",
+      "specs": {
+        "type": {
+          "v": "DDR5",
+          "src": "s1"
+        },
+        "moduleType": {
+          "v": "UDIMM",
+          "src": "s1"
+        },
+        "ecc": {
+          "v": false,
+          "src": "s1"
+        },
+        "moduleCount": {
+          "v": 2,
+          "src": "s1"
+        },
+        "capacityPerModuleGB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "totalGB": {
+          "v": 32,
+          "src": "s1"
+        },
+        "ratedSpeedMTs": {
+          "v": 6000,
+          "src": "s1"
+        },
+        "profiles": {
+          "v": [
+            "XMP 3.0",
+            "EXPO"
+          ],
+          "src": "s1"
+        },
+        "jedecSpeedMTs": {
+          "v": 4800,
+          "src": "s1"
+        },
+        "timings": {
+          "v": "30-38-38-96",
+          "src": "s1"
+        },
+        "voltage": {
+          "v": 1.35,
+          "src": "s1"
+        },
+        "heightMm": {
+          "v": 33,
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "G.SKILL",
+          "title": "F5-6000J3038F16GX2-FX5 specification",
+          "url": "https://www.gskill.com/specification/165/396/1673491242/F5-6000J3038F16GX2-FX5-Specification",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "SPD default 4800 MT/s at 1.10V. Height from the page's series description: \"a low-profile module height at 33mm\". The series comes in \"matte black or matte white\"; this part's colour is not stated."
+      }
+    },
+    {
+      "id": "gskill-f5-6000j3038f16gx2-tz5nr",
+      "kind": "memory",
+      "manufacturer": "G.SKILL",
+      "model": "Trident Z5 Neo RGB F5-6000J3038F16GX2-TZ5NR",
+      "partNumbers": [
+        "F5-6000J3038F16GX2-TZ5NR"
+      ],
+      "revision": null,
+      "series": "Trident Z5 Neo RGB",
+      "specs": {
+        "type": {
+          "v": "DDR5",
+          "src": "s1"
+        },
+        "moduleType": {
+          "v": "UDIMM",
+          "src": "s1"
+        },
+        "ecc": {
+          "v": false,
+          "src": "s1"
+        },
+        "moduleCount": {
+          "v": 2,
+          "src": "s1"
+        },
+        "capacityPerModuleGB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "totalGB": {
+          "v": 32,
+          "src": "s1"
+        },
+        "ratedSpeedMTs": {
+          "v": 6000,
+          "src": "s1"
+        },
+        "profiles": {
+          "v": [
+            "XMP 3.0",
+            "EXPO"
+          ],
+          "src": "s1"
+        },
+        "jedecSpeedMTs": {
+          "v": 4800,
+          "src": "s1"
+        },
+        "timings": {
+          "v": "30-38-38-96",
+          "src": "s1"
+        },
+        "voltage": {
+          "v": 1.35,
+          "src": "s1"
+        },
+        "heightMm": null
+      },
+      "appearance": {
+        "rgb": {
+          "v": true,
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "G.SKILL",
+          "title": "F5-6000J3038F16GX2-TZ5NR specification",
+          "url": "https://www.gskill.com/specification/165/390/1661410135/F5-6000J3038F16GX2-TZ5NR-Specification",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "SPD default 4800 MT/s at 1.10V. RGB lighting per the series description. Module height is not on the specification page."
+      }
+    },
+    {
+      "id": "gskill-f5-6000j3040g32gx2-tz5nr",
+      "kind": "memory",
+      "manufacturer": "G.SKILL",
+      "model": "Trident Z5 Neo RGB F5-6000J3040G32GX2-TZ5NR",
+      "partNumbers": [
+        "F5-6000J3040G32GX2-TZ5NR"
+      ],
+      "revision": null,
+      "series": "Trident Z5 Neo RGB",
+      "specs": {
+        "type": {
+          "v": "DDR5",
+          "src": "s1"
+        },
+        "moduleType": {
+          "v": "UDIMM",
+          "src": "s1"
+        },
+        "ecc": {
+          "v": false,
+          "src": "s1"
+        },
+        "moduleCount": {
+          "v": 2,
+          "src": "s1"
+        },
+        "capacityPerModuleGB": {
+          "v": 32,
+          "src": "s1"
+        },
+        "totalGB": {
+          "v": 64,
+          "src": "s1"
+        },
+        "ratedSpeedMTs": {
+          "v": 6000,
+          "src": "s1"
+        },
+        "profiles": {
+          "v": [
+            "XMP 3.0",
+            "EXPO"
+          ],
+          "src": "s1"
+        },
+        "jedecSpeedMTs": {
+          "v": 4800,
+          "src": "s1"
+        },
+        "timings": {
+          "v": "30-40-40-96",
+          "src": "s1"
+        },
+        "voltage": {
+          "v": 1.4,
+          "src": "s1"
+        },
+        "heightMm": null
+      },
+      "appearance": {
+        "rgb": {
+          "v": true,
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "G.SKILL",
+          "title": "F5-6000J3040G32GX2-TZ5NR specification",
+          "url": "https://www.gskill.com/specification/165/390/1665020865/F5-6000J3040G32GX2-TZ5NR-Specification",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "SPD default 4800 MT/s at 1.10V. RGB lighting per the series description. Module height is not on the specification page."
+      }
+    },
+    {
+      "id": "gskill-f5-6000j3036g32gx2-tz5nrw",
+      "kind": "memory",
+      "manufacturer": "G.SKILL",
+      "model": "Trident Z5 Neo RGB F5-6000J3036G32GX2-TZ5NRW",
+      "partNumbers": [
+        "F5-6000J3036G32GX2-TZ5NRW"
+      ],
+      "revision": null,
+      "series": "Trident Z5 Neo RGB",
+      "specs": {
+        "type": {
+          "v": "DDR5",
+          "src": "s1"
+        },
+        "moduleType": {
+          "v": "UDIMM",
+          "src": "s1"
+        },
+        "ecc": {
+          "v": false,
+          "src": "s1"
+        },
+        "moduleCount": {
+          "v": 2,
+          "src": "s1"
+        },
+        "capacityPerModuleGB": {
+          "v": 32,
+          "src": "s1"
+        },
+        "totalGB": {
+          "v": 64,
+          "src": "s1"
+        },
+        "ratedSpeedMTs": {
+          "v": 6000,
+          "src": "s1"
+        },
+        "profiles": {
+          "v": [
+            "XMP 3.0",
+            "EXPO"
+          ],
+          "src": "s1"
+        },
+        "jedecSpeedMTs": {
+          "v": 4800,
+          "src": "s1"
+        },
+        "timings": {
+          "v": "30-36-36-96",
+          "src": "s1"
+        },
+        "voltage": {
+          "v": 1.4,
+          "src": "s1"
+        },
+        "heightMm": null
+      },
+      "appearance": {
+        "finish": null,
+        "rgb": {
+          "v": true,
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "G.SKILL",
+          "title": "F5-6000J3036G32GX2-TZ5NRW specification",
+          "url": "https://www.gskill.com/specification/165/390/1692584825/F5-6000J3036G32GX2-TZ5NRW-Specification",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm",
+          "appearance.finish"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "SPD default 4800 MT/s at 1.10V. The series is described as \"a matte black or white body\"; the pages do not state this part's colour, so finish is unknown even though the part number ends in W."
+      }
+    }
+  ]
 }

@@ -48,7 +48,7 @@ Motherboard `cpuSupport`: `{ src, listCheckedOn, entries: [{ cpuId, minBios, not
 | `maxMemoryPerSlotGB` | Maximum per slot (GB) | integer 1–256 |  |
 | `eccSupport` | ECC support | "non-ecc-only" \| "ecc-unbuffered" |  |
 | `cpuPowerConnectors` | CPU power connectors | { eps8: integer 0–4, eps4: integer 0–4 } |  |
-| `secondaryEpsOptional` | Second CPU power connector optional (per manufacturer) | true \| false |  |
+| `secondaryCpuPower` | Second CPU power connector (per board maker) | "optional" \| "required" \| "not-applicable" |  |
 | `primaryPcieSlot` | Primary graphics slot | { gen: "3.0" \| "4.0" \| "5.0", lanes: 1 \| 4 \| 8 \| 16 } |  |
 | `biosFlashback` | BIOS update without CPU (Flashback) | true \| false |  |
 | `biosVendorScheme` | BIOS version format | "asus" \| "msi" \| "gigabyte" \| "asrock" |  |
@@ -71,6 +71,8 @@ Motherboard `cpuSupport`: `{ src, listCheckedOn, entries: [{ cpuId, minBios, not
 | `required12v2x6RatingW` | Required 12V-2x6 cable rating (W) | 150 \| 300 \| 450 \| 600 |  |
 | `boardPowerW` | Board power (W) | integer 10–1000 |  |
 | `psuGuidance` | Manufacturer PSU guidance | { watts: integer 200–2000, kind: "recommended" \| "minimum-required", wording: text, appliesTo: "this-model" } |  |
+| `pcieCableGuidance` | PCIe cable guidance (per card maker) | { position: "separate-cables-required" \| "daisy-chain-allowed", wording: text } |  |
+| `chipVendorPsuReference` | GPU chip vendor's reference PSU figure (informational) | { watts: integer 200–2000, wording: text } |  |
 | `pcieInterface` | PCIe interface | { gen: "3.0" \| "4.0" \| "5.0", lanes: 1 \| 4 \| 8 \| 16 } |  |
 | `coolerDesign` | Cooler design | text |  |
 | `fanCount` | Fans | integer 0–4 |  |
@@ -99,7 +101,11 @@ Motherboard `cpuSupport`: `{ src, listCheckedOn, entries: [{ cpuId, minBios, not
 | `wattage` | Wattage (W) | integer 200–3000 |  |
 | `formFactor` | Form factor | "ATX" \| "SFX" \| "SFX-L" |  |
 | `atxVersion` | ATX version | "2.x" \| "3.0" \| "3.1" |  |
-| `connectors` | Connectors | { eps8: integer 0–4, pcie8: integer 0–12, cable12v2x6: list of ({ count: integer 1–4, ratedW: 150 \| 300 \| 450 \| 600 }) } |  |
+| `epsConnectors` | CPU (EPS) connectors | integer 0–6 |  |
+| `pcieConnectors` | PCIe 8-pin (6+2) connectors | integer 0–16 |  |
+| `pcieCableRuns` | PCIe cable runs (connectors per cable × cables) | list of ({ connectorsPerCable: integer 1–3, count: integer 1–16 }) |  |
+| `pcieDaisyChain` | Daisy-chained PCIe cable guidance (per PSU maker) | { position: "supported" \| "separate-cables-recommended", wording: text } |  |
+| `cable12v2x6` | Native 12V-2x6 / 12VHPWR cables | list of ({ count: integer 1–4, ratedW?: 150 \| 300 \| 450 \| 600 }) |  |
 | `officialCables` | Official additional cables | list of ({ provides: "12V-2x6" \| "8-pin EPS", ratedW?: 150 \| 300 \| 450 \| 600, availability: "included" \| "sold-separately", name: text }) |  |
 | `modular` | Modular | "full" \| "semi" \| "none" |  |
 | `lengthMm` | Length (mm) | number 80–250 |  |

@@ -134,7 +134,7 @@ test("loadCatalog: same-site relative URLs only, validates file kinds", async ()
   const requested = [];
   const fakeFetch = async (url) => { requested.push(url); const name = url.split("/").pop(); return { ok: !!files[name], status: 200, json: async () => files[name] }; };
   const cat = await loadCatalog("/data/catalog/", fakeFetch);
-  assert.equal(cat.size, 27);
+  assert.equal(cat.size, 29);
   assert.ok(requested.every((u) => u.startsWith("/data/catalog/")));
   await assert.rejects(loadCatalog("https://elsewhere.example.net/", fakeFetch), /relative URL only/);
   files["gpus.json"] = { kind: "cpu", entries: [] };
@@ -153,7 +153,7 @@ test("engine modules are pure: no DOM, storage or network access", async () => {
 });
 
 // ── Invariants over many generated builds ──────────────────────────────────
-test("invariants hold across ~900 generated builds", () => {
+test("invariants hold across 1,400 generated builds", () => {
   const cases = [null, userCase, { maxGpuLengthMm: 250, maxGpuSlots: 2, supportedFormFactors: ["Mini-ITX"], maxCpuCoolerHeightMm: 60, psuFormFactors: ["SFX"] }, { supportedFormFactors: ["ATX"] }];
   const coolers = [null, userCooler, { boxed: true }, { sockets: ["AM4"] }];
   const bioses = [null, "F51", "F62", "3.30", "7Z99vAC", "1813", "garbage"];
@@ -200,7 +200,7 @@ test("invariants hold across ~900 generated builds", () => {
     }
     if (r.groups.some((g) => g.status === "incompatible")) assert.equal(r.verdict.status, "incompatible", `build ${i}`);
   }
-  assert.equal(n, 5 * 5 * 7 * 6);
+  assert.equal(n, 5 * 5 * 8 * 7);
   for (const [k, v] of Object.entries(seen)) assert.ok(v > 50, `the generated builds should exercise every status (${k}: ${v})`);
 });
 

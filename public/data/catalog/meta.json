@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "0.0.0",
-  "updated": null,
+  "catalogVersion": "0.1.0",
+  "updated": "2026-12-21",
   "notice": "Hardware data is transcribed from manufacturer sources listed with each entry. Source URLs are references for people to read; the site never requests them.",
   "manufacturerDomains": {
     "AMD": ["amd.com"],

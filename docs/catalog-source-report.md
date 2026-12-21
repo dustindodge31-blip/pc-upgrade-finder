@@ -1,0 +1,743 @@
+# Hardware catalog: source and validation report
+
+Stage 3 of Phase 2. Catalog version 0.1.0, researched and verified on 2026-12-21.
+
+**Status: awaiting approval.** The catalog must be approved before it is released. Nothing in this stage is pushed or deployed.
+
+## 1. Summary
+
+| Kind | Target | In catalog | Fully verified | Partial |
+|---|---|---|---|---|
+| Processors (AMD AM4/AM5) | about 8 | 8 (3 AM4, 5 AM5) | 7 | 1 |
+| Motherboards | 8 | 8 (3 AM4, 5 AM5) | 0 | 8 |
+| Graphics cards (exact models) | 10 | 10 (4 AMD-based, 6 NVIDIA-based) | 0 | 10 |
+| Memory kits | 6 | 6 (2 DDR4, 4 DDR5) | 1 | 5 |
+| Power supplies | 6 | **5** | 0 | 5 |
+
+"Partial" means at least one value is recorded as unknown because the manufacturer's documentation doesn't state it. No value was estimated, inferred from other models, or taken from retailers, reviews or third-party databases.
+
+The power supply target was missed on purpose. Three more candidates were researched, and each was rejected because the manufacturer's own documents disagree or are ambiguous about the cables (section 6).
+
+## 2. Method
+
+- **Sources.** Only official manufacturer product pages, support pages (CPU support lists), user manuals and datasheets were used, from the publishers and domains in `public/data/catalog/meta.json`.
+- **Retrieval.** Every source was retrieved on 2026-12-21. Pages were read as text and PDFs were converted with `pdftotext`. Every value was copied from the retrieved text, not from search-result summaries.
+- **Provenance.** Each value cites the exact source it came from, as `{ v, src }`. Each entry's `verification.notes` quotes the wording behind any value that needed interpretation.
+- **Unknowns.** A value is left out (`null`) when the source doesn't state it. A value is also left out when it would have to come from a different model, a series-wide statement that doesn't identify the part, or product photos.
+- **No circumvention.** Where a site refused automated requests, no attempt was made to get around its protection. Those manufacturers are left out (section 4).
+- **Validation.** `node tools/validate-data.js` checks the catalog against the schema, the approved domains, the date and re-verification rules, and internal consistency. `tests/catalog.test.js` runs real-hardware scenarios against it.
+
+### Approved domains (decision D4)
+
+No domains had to be added. Every source sits on a domain already approved for its publisher, or a subdomain of one:
+
+| Publisher | Hosts used |
+|---|---|
+| AMD | www.amd.com |
+| ASUS | www.asus.com, rog.asus.com, dlcdnets.asus.com (manual PDFs) |
+| NVIDIA | www.nvidia.com |
+| Sapphire | www.sapphiretech.com |
+| PowerColor | www.powercolor.com |
+| G.SKILL | www.gskill.com |
+| Corsair | www.corsair.com |
+| Seasonic | seasonic.com (product pages and datasheet PDFs) |
+
+## 3. Decisions D1–D3 as implemented
+
+### D1: power supply wattage
+
+- No system power estimate or headroom constant is calculated.
+- Only the card maker's own figure for the exact model (`psuGuidance`) can confirm or rule out wattage. The validator rejects a `psuGuidance` that cites another publisher.
+- A GPU chip vendor's reference-design figure (`chipVendorPsuReference`) is shown as reference only, and never confirms compatibility. It must cite AMD or NVIDIA.
+- Two ASUS GeForce cards carry NVIDIA's reference figure for comparison.
+
+### D2: additional CPU power connectors
+
+`motherboard.secondaryCpuPower` records what the board maker documents:
+
+| Value | When the power supply has fewer CPU cables than the board has connectors |
+|---|---|
+| `optional` | Compatible: one primary connector is enough |
+| `required` | Incompatible |
+| `null` (unclear or silent) | Needs Verification |
+| `not-applicable` | Single-connector boards |
+
+The three boards with two connectors take their wording from the ASUS manuals. For example: "Ensure to connect the 8-pin power plug, or connect both the 8-pin and 4-pin power plugs."
+
+### D3: PCIe power cables
+
+- **Separate counts.** A power supply records physical PCIe connectors (`pcieConnectors`) and independent cable runs (`pcieCableRuns`, connectors per cable × cables) separately. A daisy-chained cable never counts as two cables.
+- **When a daisy-chained cable is accepted.** Only when the power supply maker (`pcieDaisyChain`) or the card maker (`pcieCableGuidance`) explicitly allows it, and neither forbids or discourages it.
+- **Otherwise.** The result is Needs Verification. It becomes Incompatible only when the card maker requires separate cables that the power supply can't provide.
+- **Other cables.** Official extra cables must cite the power supply's own maker. Cables from other models or makers are never counted, and every result on a modular unit says so.
+
+### Further engine and schema changes in Stage 3
+
+- A native 12V-2x6 cable's `ratedW` may be left out when the maker doesn't document it. Such a cable never confirms compatibility: the result is Needs Verification.
+- The validator now warns when a model name repeats the manufacturer (labels read "manufacturer model").
+
+## 4. Documentation that could not be accessed
+
+| Manufacturer | What happened | Effect |
+|---|---|---|
+| MSI | Every page, including the support pages, returned HTTP 403 "Access Denied" (bot protection). Download links redirect. | No MSI boards or cards |
+| GIGABYTE | Product and spec pages returned HTTP 403. Guessed manual URLs on download.gigabyte.com returned 404. | No GIGABYTE boards or cards |
+| ASRock | www.asrock.com returns a bot-check page (Incapsula) instead of content. Manual PDFs on download.asrock.com are reachable, but the CPU support lists are not. | No ASRock boards: without the support list no BIOS minimums could be recorded |
+| ZOTAC | HTTP 468 (request blocked) | No ZOTAC cards |
+| be quiet! | Product pages load, but the specifications are rendered by scripts and aren't in the page. | No be quiet! power supplies |
+| AMD | Product pages for Ryzen 5 5600, 5600G, 5600GT, 5500, Ryzen 7 5700X and 5700X3D return 404. AMD's desktop listing no longer links them. | Those processors left out. No AM4 processor with integrated graphics is in the catalog. |
+
+Because of these gaps, **all eight motherboards are ASUS**. Only the ASUS BIOS version format is exercised by real data; the MSI, GIGABYTE and ASRock formats are covered by synthetic tests only.
+
+## 5. Questionable or conflicting specifications
+
+Each item records what was done and why.
+
+1. **ASUS "Validated since BIOS: all".** ASUS uses "all" even for processors released about two years after the board launched, such as Ryzen 9000 on the 2022 TUF GAMING B650-PLUS WIFI. That can't mean the board's first BIOS, so "all" is recorded as an unknown minimum. The BIOS check then returns Needs Verification, not Compatible. This affects 18 of the 34 support-list rows.
+2. **Ryzen 7 9800X3D listed twice by ASUS.** On the TUF GAMING B650-PLUS WIFI it appears as "all" and as "2613"; on the ROG STRIX B650E-I it appears as "all" and as "2611". The rows differ only in a core-count format ("8" vs "8.0"). The minimum is recorded as unknown on both boards. On the PRIME A620M-A and PRIME X870-P WIFI both rows agree, so the stated value is used.
+3. **Maximum memory: manual vs current spec page.** PRIME A620M-A: 128 GB in the manual, 192 GB on the spec page. TUF GAMING B650-PLUS WIFI: 128 GB vs 256 GB. The current spec page is recorded and the conflict is noted. Higher capacities were probably added by later BIOS updates, but neither document says so.
+4. **PRIME B450M-A II manual is out of date.** The manual (E17196) lists only 1st–3rd Gen Ryzen. The current spec page and CPU support list add Ryzen 5000, which is the entry's main upgrade scenario. The support list is used for processor support, and the manual for board details.
+5. **ROG STRIX B650E-I chipset.** The ROG spec page says "AMD B650"; the product name says B650E. The page's wording is recorded.
+6. **NVIDIA RTX 5090 adapter.** The spec table says "4x PCIe 8-pin cables (adapter in box)". The same page's preparation section says "3x PCIe 8-pin cables ... supports 3x or 4x". Four is recorded, which is the stricter figure.
+7. **NVIDIA RTX 5080 page.** The preparation section refers to an "RTX 5090 Power Connector Adapter" and its clearance text matches the 5090 page; it appears to be copied. The 5080 spec table is used.
+8. **NVIDIA "Required System Power".** NVIDIA footnotes these figures: "Minimum is based on a PC configured with a Ryzen 9 9950X processor ... Power requirements can be different depending on system configuration." Because the figure depends on the configuration, it is recorded as a recommendation. Below it, the result is Needs Verification, not Incompatible. **This interpretation needs approval.**
+9. **Sapphire dimension labels.** Sapphire publishes "320(L) X 120.25(W) X 61.6 (H) mm". The "H" value is recorded as thickness and "W" as height, because 61.6 mm matches the stated 3-slot width (3 × 20.32 mm). The same applies to all three Sapphire cards.
+10. **ASUS GPU adapters.** The TUF RTX 5070 Ti lists "1 x Adpater Cable (1 to 3)" [sic] and the Prime RTX 5070 lists "1 x Adapter Cable (1 to 2)", without naming connector types. Each card's only power input is "1 x 16-pin", so they are recorded as three- and two-PCIe-8-pin to 16-pin adapters. **This interpretation needs approval.** The alternative is to record box contents as unknown, which makes these cards Incompatible with power supplies that have no native 12V-2x6 cable.
+11. **Connector naming.** ASUS writes "16-pin", NVIDIA "PCIe Gen 5 cable", and Corsair's SF750 table "12VHPWR (12+4) pin" while its feature text says "12V-2x6". All are recorded as the 12V-2x6 connector family, and a native cable's rating is only used where it is stated.
+12. **Corsair RM1000x efficiency.** The spec table says Cybenetics Gold, but the marketing text mentions "Platinum/Titanium efficiency". The spec table is recorded; efficiency is informational only.
+13. **Corsair 12V-2x6 cable ratings.** The RM850x and SF750 pages don't state the rating of the included cable. The "600W 12V-2x6 cable" shown on the RM850x page is a separately sold accessory and isn't counted. Only the RM1000x states one ("rated for 600W").
+14. **Seasonic connector table.** The original FOCUS GX datasheet's PDF layout misaligns the table columns. It was read in raw text order, which pairs each model with its row: GX-650 "4 (2 cables)", GX-850 "6 (3 cables)".
+
+## 6. Rejected candidates
+
+| Candidate | Reason |
+|---|---|
+| Corsair RM750e (CP-9020295-NA) | Corsair's product page, RMe 2025 manual and RMe series guide give three different PCIe cable sets. |
+| Corsair RM750x 2024 (CP-9020285-NA) | The product page lists a "PCIe 12V-2x6 to Dual 8-Pin" cable that Corsair's RMx ATX 3.1 cable guide doesn't list. It isn't documented whether that cable and the native 12V-2x6 cable can be used together. |
+| Seasonic FOCUS GX ATX 3.1 (v5) | The datasheet lists cable counts but not connectors per cable, and doesn't make clear what its "12V-2x6 to 2 x 8P" cable is. |
+| be quiet! Pure Power 12 M | Specifications not readable (section 4). |
+| AMD Ryzen 5 5600 / 5600G / Ryzen 7 5700X3D | No AMD product page (section 4). The 5600X, 5800X3D and 5900X were used instead. |
+| G.SKILL F5-6000J3036G32GX2-TZ5NRW as a white kit | Included, but its finish is unknown: the page says the series comes in "matte black or white" and doesn't state this part's colour. |
+| MSI, GIGABYTE, ASRock and ZOTAC products | Documentation not accessible (section 4). |
+
+## 7. Missing data and coverage limits
+
+- **Motherboards.**
+  - Per-slot memory maximums aren't stated anywhere and are unknown on all boards.
+  - "Still receiving BIOS updates" is unknown on all boards (it would be a forecast). All boards therefore use the 6-month re-verification window.
+  - ECC support on the AM4 boards is described as "varies by CPU" and recorded as unknown.
+- **Processors.**
+  - Ryzen 5 8600G: launch month unknown (AMD gives only "Q1 2024"); boxed cooler not stated.
+  - The 7600's and 8600G's PCIe 4.0/5.0 and x8/x4 slot behaviour is described in the board notes only. The PCIe-link check is informational.
+- **Graphics cards.**
+  - NVIDIA and ASUS don't state the PCIe lane count, so the PCIe-link check doesn't run for those cards.
+  - Board power is unstated for PowerColor and ASUS cards, and thickness in mm for NVIDIA cards.
+  - No card in the catalog documents a requirement for separate PCIe cables (`pcieCableGuidance`). No power supply documents daisy-chain guidance (`pcieDaisyChain`). Those D3 paths are covered by synthetic tests only.
+- **Memory.** Module heights aren't on the G.SKILL specification pages, except the Flare X5 (33 mm, from the page's series description).
+- **Power supplies.**
+  - The Corsair RMx pages don't state the form factor.
+  - The SF750 page gives no dimensions.
+  - The original FOCUS GX datasheet doesn't state an ATX version.
+  - Official extra cables (`officialCables`) were not researched and are unknown for every unit.
+- **Appearance.** Finish is recorded only where the product name states it (two white graphics cards). No memory kit or power supply has a documented colour.
+
+## 8. Validation results (2026-12-21)
+
+| Check | Result |
+|---|---|
+| `node tools/validate-data.js` | 37 entries, 0 errors, 0 warnings |
+| `node --test "tests/**/*.test.js"` | all tests pass, including 13 real-catalog tests in `tests/catalog.test.js` |
+| `node tools/schema-doc.js --check` | up to date |
+| `node tools/source-report.js --check` | up to date |
+| `node tools/release-check.js` | passes |
+| `node tools/browser-smoke.js` | passes; the homepage is pixel-identical to the Phase 1 baseline |
+
+The real-hardware scenarios in `tests/catalog.test.js` include:
+
+- Ryzen 7 5800X3D on PRIME B450M-A II with BIOS 2409: "Incompatible · BIOS update required" (minimum 3211; the board has BIOS FlashBack).
+- AM4 to AM5 swaps, covering socket and DDR4/DDR5 conflicts.
+- A four-module DDR4 kit on a two-slot Mini-ITX board.
+- Display output with and without integrated graphics.
+- D2 on the three dual-connector ASUS boards.
+- D3 with the three-input PowerColor card on Seasonic's daisy-chained cables (compatible with 3 cables, Needs Verification with 2, Incompatible with 2 connectors).
+- 12V-2x6 cards against documented and undocumented cable ratings.
+- D1 with stated minimums (Sapphire, PowerColor), NVIDIA's configuration-dependent figures, and a partner card next to NVIDIA's reference figure.
+
+## 9. Re-verification
+
+| Entries | Re-verify by |
+|---|---|
+| Motherboards and their CPU support lists (6-month window) | 2027-06-21 |
+| All other entries (12-month window) | 2027-12-21 |
+
+The validator reports entries due within two months as warnings, and overdue entries as errors.
+
+## 10. Per-entry sources (generated)
+
+<!-- GENERATED:START (tools/source-report.js) -->
+
+Generated from `public/data/catalog/` (catalog version 0.1.0). Validation as of 2026-12-21: **37 entries, 0 errors, 0 warnings.**
+
+| Kind | Entries | Fully verified | Partial | Unknown values |
+|---|---|---|---|---|
+| Processors | 8 | 7 | 1 | 2 |
+| Motherboards | 8 | 0 | 8 | 27 |
+| Graphics cards | 10 | 0 | 10 | 59 |
+| Memory kits | 6 | 1 | 5 | 6 |
+| Power supplies | 5 | 0 | 5 | 15 |
+
+### Processors
+
+#### AMD Ryzen 5 5600X (`amd-ryzen-5-5600x`)
+
+Part numbers: `100-100000065BOX`, `100-000000065`, `100-100000065MPK`. 
+Status: **verified**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 5 5600X product specifications](https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600x.html) | manufacturer-spec | AMD | 2026-12-21 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: AMD lists "Discrete Graphics Card Required". Memory: "Up to 3200 MT/s".
+
+#### AMD Ryzen 7 5800X3D (`amd-ryzen-7-5800x3d`)
+
+Part numbers: `100-100000651POF`, `100-000000651`. 
+Status: **verified**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 7 5800X3D product specifications](https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800x3d.html) | manufacturer-spec | AMD | 2026-12-21 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: Max memory speed: DDR4-3200 with 2 modules (1R or 2R); 4×1R DDR4-2933; 4×2R DDR4-2667. Thermal solution: "Not Included".
+
+#### AMD Ryzen 9 5900X (`amd-ryzen-9-5900x`)
+
+Part numbers: `100-100000061WOF`, `100-000000061`. 
+Status: **verified**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 9 5900X product specifications](https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5900x.html) | manufacturer-spec | AMD | 2026-12-21 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: AMD lists "Discrete Graphics Card Required" and thermal solution "Not Included".
+
+#### AMD Ryzen 5 7600 (`amd-ryzen-5-7600`)
+
+Part numbers: `100-100001015BOX`, `100-000001015`. 
+Status: **verified**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 5 7600 product specifications](https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html) | manufacturer-spec | AMD | 2026-12-21 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: Max memory speed: DDR5-5200 with 2 modules; DDR5-3600 with 4 modules. Graphics: AMD Radeon Graphics.
+
+#### AMD Ryzen 7 7800X3D (`amd-ryzen-7-7800x3d`)
+
+Part numbers: `100-100000910WOF`, `100-000000910`. 
+Status: **verified**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 7 7800X3D product specifications](https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html) | manufacturer-spec | AMD | 2026-12-21 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: Max memory speed: DDR5-5200 with 2 modules; DDR5-3600 with 4 modules.
+
+#### AMD Ryzen 5 8600G (`amd-ryzen-5-8600g`)
+
+Part numbers: `100-100001237BOX`, `100-000001237`, `100-100001237MPK`. 
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 5 8600G product specifications](https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8600g.html) | manufacturer-spec | AMD | 2026-12-21 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration |
+
+Unknown: `boxedCooler`, `launchDate`.
+
+Notes: AMD gives the launch date only as "Q1 2024" (no month), and the page lists no thermal solution, so both are unknown. Graphics: AMD Radeon 760M. cTDP 45-65 W.
+
+#### AMD Ryzen 7 9700X (`amd-ryzen-7-9700x`)
+
+Part numbers: `100-100001404WOF`, `100-000001404`. 
+Status: **verified**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 7 9700X product specifications](https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700x.html) | manufacturer-spec | AMD | 2026-12-21 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: Max memory speed: DDR5-5600 with 2 modules; DDR5-3600 with 4 modules.
+
+#### AMD Ryzen 7 9800X3D (`amd-ryzen-7-9800x3d`)
+
+Part numbers: `100-100001084WOF`, `100-000001084`. 
+Status: **verified**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 7 9800X3D product specifications](https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html) | manufacturer-spec | AMD | 2026-12-21 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: Max memory speed: DDR5-5600 with 2 modules; DDR5-3600 with 4 modules. AMD recommends a liquid cooler.
+
+### Motherboards
+
+#### ASUS PRIME B450M-A II (`asus-prime-b450m-a-ii`)
+
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-06-21 (6-month window). CPU support list checked 2026-12-21; re-check by 2027-06-21.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS PRIME B450M-A II tech specs](https://www.asus.com/motherboards-components/motherboards/prime/prime-b450m-a-ii/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | chipset |
+| [PRIME B450M-A II user guide (E17196)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/PRIME_B450M-A_II/E17196_PRIME_B450M-A_II_UM_WEB.pdf) | manual-pdf | ASUS | 2026-12-21 | socket, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, cpuPowerConnectors, secondaryCpuPower, primaryPcieSlot, biosFlashback |
+| [ASUS PRIME B450M-A II CPU support list](https://www.asus.com/motherboards-components/motherboards/prime/prime-b450m-a-ii/helpdesk_cpu/?model2Name=PRIME-B450M-A-II) | cpu-support-list | ASUS | 2026-12-21 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-5600x` | 2409 |  |
+| `amd-ryzen-7-5800x3d` | 3211 |  |
+| `amd-ryzen-9-5900x` | 2409 |  |
+
+Notes: The manual (E17196) predates Ryzen 5000 support and lists only 1st-3rd Gen Ryzen; the current spec page and CPU support list add Ryzen 5000 Series. Manual: "mATX Form Factor", "Ensure to connect the 8-pin power plug.", "*ECC memory (ECC mode) support varies by CPU" (ECC recorded as unknown).
+
+#### ASUS TUF GAMING B550-PLUS (`asus-tuf-gaming-b550-plus`)
+
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-06-21 (6-month window). CPU support list checked 2026-12-21; re-check by 2027-06-21.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS TUF GAMING B550-PLUS tech specs](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | socket, chipset, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, primaryPcieSlot, biosFlashback |
+| [TUF GAMING B550-PLUS user guide (E16576)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_B550-PLUS/E16576_TUF_GAMING_B550-PLUS_UM_WEB.pdf) | manual-pdf | ASUS | 2026-12-21 | cpuPowerConnectors, secondaryCpuPower |
+| [ASUS TUF GAMING B550-PLUS CPU support list](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus/helpdesk_cpu/?model2Name=TUF-GAMING-B550-PLUS) | cpu-support-list | ASUS | 2026-12-21 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-5600x` | 1004 |  |
+| `amd-ryzen-7-5800x3d` | 2423 |  |
+| `amd-ryzen-9-5900x` | 1004 |  |
+
+Notes: Spec page: "ECC Memory (ECC mode) support varies by CPU" (ECC recorded as unknown). PCIe 4.0 x16 applies to Ryzen 5000/3000 processors. Manual: "Ensure to connect the 8-pin power plug."
+
+#### ASUS ROG STRIX B550-I GAMING (`asus-rog-strix-b550-i-gaming`)
+
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-06-21 (6-month window). CPU support list checked 2026-12-21; re-check by 2027-06-21.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS ROG STRIX B550-I GAMING tech specs](https://rog.asus.com/motherboards/rog-strix/rog-strix-b550-i-gaming-model/spec/) | manufacturer-spec | ASUS | 2026-12-21 | socket, chipset, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, cpuPowerConnectors, secondaryCpuPower, primaryPcieSlot, biosFlashback |
+| [ASUS ROG STRIX B550-I GAMING CPU support list](https://www.asus.com/supportonly/rog%20strix%20b550-i%20gaming/helpdesk_cpu/) | cpu-support-list | ASUS | 2026-12-21 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-5600x` | 1202 |  |
+| `amd-ryzen-7-5800x3d` | 2603 |  |
+| `amd-ryzen-9-5900x` | 1202 |  |
+
+Notes: Spec page: "ECC Memory (ECC mode) support varies by CPU" (ECC recorded as unknown). PCIe 4.0 x16 applies to Ryzen 5000/3000 processors; 3.0 with Ryzen 4000 G-Series.
+
+#### ASUS PRIME A620M-A (`asus-prime-a620m-a`)
+
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-06-21 (6-month window). CPU support list checked 2026-12-21; re-check by 2027-06-21.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS PRIME A620M-A tech specs](https://www.asus.com/motherboards-components/motherboards/prime/prime-a620m-a/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | socket, chipset, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, eccSupport, cpuPowerConnectors, primaryPcieSlot, biosFlashback |
+| [PRIME A620M-A user guide (E21802)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_A620M-A/E21802_PRIME_A620M-A_UM_WEB.pdf) | manual-pdf | ASUS | 2026-12-21 | secondaryCpuPower |
+| [ASUS PRIME A620M-A CPU support list](https://www.asus.com/motherboards-components/motherboards/prime/prime-a620m-a/helpdesk_cpu/?model2Name=PRIME-A620M-A) | cpu-support-list | ASUS | 2026-12-21 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-7600` | 0602 |  |
+| `amd-ryzen-5-8600g` | 1807 |  |
+| `amd-ryzen-7-7800x3d` | 0404 |  |
+| `amd-ryzen-7-9700x` | 2613 |  |
+| `amd-ryzen-7-9800x3d` | 2613 | ASUS lists the 9800X3D twice; both rows give 2613. |
+
+Notes: Maximum memory: the current spec page states 192 GB; the user guide (E21802) states 128 GB. The current spec page is recorded. Spec page: "ECC and Non-ECC, Un-buffered Memory". Manual: "Ensure to connect the 8-pin power plug." PCIe 4.0 x16 mode applies to Ryzen 9000/7000; x8/x4 with Ryzen 8000.
+
+#### ASUS TUF GAMING B650-PLUS WIFI (`asus-tuf-gaming-b650-plus-wifi`)
+
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-06-21 (6-month window). CPU support list checked 2026-12-21; re-check by 2027-06-21.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS TUF GAMING B650-PLUS WIFI tech specs](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650-plus-wifi/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | socket, chipset, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, eccSupport, cpuPowerConnectors, primaryPcieSlot, biosFlashback |
+| [TUF GAMING B650-PLUS WIFI user guide (E21902)](https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/TUF%20GAMING%20B650-PLUS%20WIFI/E21902_TUF_GAMING_B650-PLUS_WIFI_UM_V3_WEB.pdf) | manual-pdf | ASUS | 2026-12-21 | secondaryCpuPower |
+| [ASUS TUF GAMING B650-PLUS WIFI CPU support list](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650-plus-wifi/helpdesk_cpu/?model2Name=TUF-GAMING-B650-PLUS-WIFI) | cpu-support-list | ASUS | 2026-12-21 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-7600` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-5-8600g` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-7800x3d` | 1409 |  |
+| `amd-ryzen-7-9700x` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-9800x3d` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. ASUS lists the 9800X3D twice, once with "all" and once with BIOS 2613; the minimum is recorded as unknown. |
+
+Notes: Manual: "Ensure to connect the 8-pin power plug, or connect both the 8-pin and 4-pin power plugs." (the 4-pin connector is optional). Maximum memory: spec page 256 GB, user guide 128 GB; the current spec page is recorded. The primary slot is listed as "PCIe 4.0/3.0 x16" for Ryzen 9000/7000; with Ryzen 8000 it runs x8/x4.
+
+#### ASUS ROG STRIX B650E-I GAMING WIFI (`asus-rog-strix-b650e-i-gaming-wifi`)
+
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-06-21 (6-month window). CPU support list checked 2026-12-21; re-check by 2027-06-21.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS ROG STRIX B650E-I GAMING WIFI tech specs](https://rog.asus.com/motherboards/rog-strix/rog-strix-b650e-i-gaming-wifi-model/spec/) | manufacturer-spec | ASUS | 2026-12-21 | socket, chipset, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, eccSupport, cpuPowerConnectors, secondaryCpuPower, primaryPcieSlot, biosFlashback |
+| [ASUS ROG STRIX B650E-I GAMING WIFI CPU support list](https://www.asus.com/supportonly/rog%20strix%20b650e-i%20gaming%20wifi/helpdesk_cpu/) | cpu-support-list | ASUS | 2026-12-21 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-7600` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-5-8600g` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-7800x3d` | 1409 |  |
+| `amd-ryzen-7-9700x` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-9800x3d` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. ASUS lists the 9800X3D twice, once with "all" and once with BIOS 2611; the minimum is recorded as unknown. |
+
+Notes: The ROG spec page lists the chipset as "AMD B650" (the product name says B650E). PCIe 5.0 x16 applies to Ryzen 9000/7000.
+
+#### ASUS TUF GAMING B850-PLUS WIFI (`asus-tuf-gaming-b850-plus-wifi`)
+
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-06-21 (6-month window). CPU support list checked 2026-12-21; re-check by 2027-06-21.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS TUF GAMING B850-PLUS WIFI tech specs](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850-plus-wifi/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | socket, chipset, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, eccSupport, cpuPowerConnectors, primaryPcieSlot, biosFlashback |
+| [TUF GAMING B850-PLUS WIFI user guide (E25809)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/TUF_GAMING_B850-PLUS_WIFI/E25809_TUF_GAMING_B850-PLUS_WIFI_UM_V2_WEB.pdf) | manual-pdf | ASUS | 2026-12-21 | secondaryCpuPower |
+| [ASUS TUF GAMING B850-PLUS WIFI CPU support list](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850-plus-wifi/helpdesk_cpu/?model2Name=TUF-GAMING-B850-PLUS-WIFI) | cpu-support-list | ASUS | 2026-12-21 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-7600` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-5-8600g` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-7800x3d` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-9700x` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-9800x3d` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+
+Notes: Manual: "CAUTION! Ensure to connect the 8-pin power plug, or connect both the 8-pin power plugs." (the second connector is optional).
+
+#### ASUS PRIME X870-P WIFI (`asus-prime-x870-p-wifi`)
+
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-06-21 (6-month window). CPU support list checked 2026-12-21; re-check by 2027-06-21.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS PRIME X870-P WIFI tech specs](https://www.asus.com/motherboards-components/motherboards/prime/prime-x870-p-wifi/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | socket, chipset, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, eccSupport, cpuPowerConnectors, primaryPcieSlot, biosFlashback |
+| [PRIME X870-P WIFI user guide (E25813)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_X870-P_WIFI/E25813_PRIME_X870-P_WIFI_EM_V2_WEB.pdf) | manual-pdf | ASUS | 2026-12-21 | secondaryCpuPower |
+| [ASUS PRIME X870-P WIFI CPU support list](https://www.asus.com/motherboards-components/motherboards/prime/prime-x870-p-wifi/helpdesk_cpu/?model2Name=PRIME-X870-P-WIFI) | cpu-support-list | ASUS | 2026-12-21 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-7600` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-5-8600g` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-7800x3d` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-9700x` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
+| `amd-ryzen-7-9800x3d` | unknown | ASUS lists "Validated since BIOS: all". ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. ASUS lists the 9800X3D twice; both rows give "all". |
+
+Notes: Manual: "CAUTION! Ensure to connect the 8-pin power plug, or connect both the 8-pin power plugs." (the second connector is optional).
+
+### Graphics cards
+
+#### Sapphire PULSE AMD Radeon RX 9070 XT 16GB (`sapphire-pulse-rx-9070-xt`)
+
+Part numbers: `11348-03-20G`. 
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [PULSE AMD Radeon RX 9070 XT specifications](https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-xt-16g-gddr6) | manufacturer-spec | Sapphire | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, thicknessMm, slotWidth, powerConnectors, includedAdapters, boardPowerW, psuGuidance, pcieInterface, coolerDesign |
+
+Unknown: `required12v2x6RatingW`, `pcieCableGuidance`, `chipVendorPsuReference`, `fanCount`.
+
+Notes: Dimensions as published: "320(L)X 120.25(W)X 61.6 (H)mm". Sapphire's "H" value (61.6 mm) is recorded as thickness: it matches the stated 3-slot width, and the "W" value as height. Accessories bundled: L-Shape Support Bracket (no power adapter). Board power is "Typical Board Power". Fan count not stated.
+
+#### Sapphire PURE AMD Radeon RX 9070 XT OC 16GB (`sapphire-pure-rx-9070-xt-oc`)
+
+Part numbers: `11348-02-20G`. 
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [PURE AMD Radeon RX 9070 XT OC specifications](https://www.sapphiretech.com/en/consumer/pure-radeon-rx-9070-xt-16g-gddr6) | manufacturer-spec | Sapphire | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, thicknessMm, slotWidth, powerConnectors, includedAdapters, boardPowerW, psuGuidance, pcieInterface, coolerDesign, appearance.rgb |
+
+Unknown: `required12v2x6RatingW`, `pcieCableGuidance`, `chipVendorPsuReference`, `fanCount`, `appearance.finish`.
+
+Notes: Dimensions as published: "320(L)X 120.25(W)X 61.6 (H)mm" (H recorded as thickness, matching 3 slots). Accessories bundled: L-Shape Support Bracket, 3pin 5V ARGB Cable (no power adapter). RGB: ARGB LED SAPPHIRE logo. The page text does not state the colour, so finish is unknown.
+
+#### Sapphire PULSE AMD Radeon RX 9060 XT OC 16GB (`sapphire-pulse-rx-9060-xt-oc-16gb`)
+
+Part numbers: `11350-03-20G`. 
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [PULSE AMD Radeon RX 9060 XT OC 16GB specifications](https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9060-xt-16g-gddr6) | manufacturer-spec | Sapphire | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, thicknessMm, slotWidth, powerConnectors, boardPowerW, psuGuidance, pcieInterface, coolerDesign |
+
+Unknown: `includedAdapters`, `required12v2x6RatingW`, `pcieCableGuidance`, `chipVendorPsuReference`, `fanCount`.
+
+Notes: Dimensions as published: "240(L) X 111.25(W) X 46.08(H)mm" (H recorded as thickness, matching 2.3 slots). The page lists no bundled accessories, so box contents are unknown.
+
+#### PowerColor Red Devil Spectral White AMD Radeon RX 9070 XT 16GB GDDR6 (`powercolor-red-devil-spectral-white-rx-9070-xt`)
+
+Part numbers: `RX9070XT 16G-E/OC/WHITE`. 
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [Red Devil Spectral White AMD Radeon RX 9070 XT 16GB GDDR6 specifications](https://www.powercolor.com/product-detail231.htm) | manufacturer-spec | PowerColor | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, thicknessMm, slotWidth, powerConnectors, includedAdapters, psuGuidance, pcieInterface, appearance.finish, appearance.rgb |
+
+Unknown: `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `chipVendorPsuReference`, `coolerDesign`, `fanCount`.
+
+Notes: Board dimensions: "340mm*132mm*69mm" (352mm*149mm*69mm with bracket); the without-bracket figure is recorded. Extension power connector: "Three 8-pin PCI Express Power connectors". Accessories: graphics card keycap and graphics card holder (no power adapter). Board power is not stated. Finish is taken from the product name ("Spectral White").
+
+#### NVIDIA GeForce RTX 5090 Founders Edition (`nvidia-geforce-rtx-5090-founders-edition`)
+
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [GeForce RTX 5090 specifications](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/) | manufacturer-spec | NVIDIA | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, slotWidth, powerConnectors, includedAdapters, required12v2x6RatingW, boardPowerW, psuGuidance |
+
+Unknown: `thicknessMm`, `pcieCableGuidance`, `chipVendorPsuReference`, `pcieInterface`, `coolerDesign`, `fanCount`.
+
+Notes: Power connectors as published: "4x PCIe 8-pin cables (adapter in box) OR 1x 600 W PCIe Gen 5 cable". The same page's preparation section says "3x PCIe 8-pin cables ... Graphics card supports 3x or 4x PCIe 8-pin cables"; the spec table's four inputs are recorded. NVIDIA's "Required System Power" is footnoted as based on a Ryzen 9 9950X system and configuration-dependent, so it is recorded as a recommendation, not a minimum. Board power is NVIDIA's "Total Graphics Power". Thickness in mm and PCIe lane count are not stated.
+
+#### NVIDIA GeForce RTX 5080 Founders Edition (`nvidia-geforce-rtx-5080-founders-edition`)
+
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [GeForce RTX 5080 specifications](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/) | manufacturer-spec | NVIDIA | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, slotWidth, powerConnectors, includedAdapters, required12v2x6RatingW, boardPowerW, psuGuidance |
+
+Unknown: `thicknessMm`, `pcieCableGuidance`, `chipVendorPsuReference`, `pcieInterface`, `coolerDesign`, `fanCount`.
+
+Notes: Power connectors as published: "3x PCIe 8-pin cables (adapter in box) OR 1x 450 W or greater PCIe Gen 5 cable". The page's preparation section refers to an "RTX 5090 Power Connector Adapter", apparently copied from the RTX 5090 page; the spec table is recorded. Required System Power is recorded as a recommendation (see the footnote).
+
+#### NVIDIA GeForce RTX 5070 Founders Edition (`nvidia-geforce-rtx-5070-founders-edition`)
+
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [GeForce RTX 5070 Family specifications](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/) | manufacturer-spec | NVIDIA | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, slotWidth, powerConnectors, includedAdapters, required12v2x6RatingW, boardPowerW, psuGuidance |
+
+Unknown: `thicknessMm`, `pcieCableGuidance`, `chipVendorPsuReference`, `pcieInterface`, `coolerDesign`, `fanCount`.
+
+Notes: From the RTX 5070 column of the RTX 5070 Family table (the RTX 5070 Ti column has no Founders Edition). Power connectors as published: "2x PCIe 8-pin cables (adapter in box) OR 300 W or greater PCIe Gen 5 cable". NVIDIA describes the card's connection as a "PCIe Gen 5 cable"; it is recorded as the 12V-2x6 connector family.
+
+#### ASUS TUF Gaming GeForce RTX 5070 Ti 16GB GDDR7 OC Edition (`asus-tuf-gaming-geforce-rtx-5070-ti-oc`)
+
+Part numbers: `TUF-RTX5070TI-O16G-GAMING`. 
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [TUF-RTX5070TI-O16G-GAMING tech specs](https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5070ti-o16g-gaming/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, thicknessMm, slotWidth, powerConnectors, includedAdapters, psuGuidance, appearance.rgb |
+| [GeForce RTX 5070 Family specifications (NVIDIA reference figures)](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/) | manufacturer-spec | NVIDIA | 2026-12-21 | chipVendorPsuReference |
+
+Unknown: `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `pcieInterface`, `coolerDesign`, `fanCount`, `appearance.finish`.
+
+Notes: Power connectors: "1 x 16-pin" (recorded as 12V-2x6). Accessories include "1 x Adpater Cable (1 to 3)" [sic]; with a single 16-pin input this is recorded as a three-PCIe-8-pin to 16-pin adapter, though ASUS does not name the connector types. Board power and PCIe lane count are not stated. AURA SYNC: ARGB.
+
+#### ASUS Prime GeForce RTX 5070 12GB GDDR7 (`asus-prime-geforce-rtx-5070`)
+
+Part numbers: `PRIME-RTX5070-12G`. 
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [PRIME-RTX5070-12G tech specs](https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rtx5070-12g/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, thicknessMm, slotWidth, powerConnectors, includedAdapters, psuGuidance |
+| [GeForce RTX 5070 Family specifications (NVIDIA reference figures)](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/) | manufacturer-spec | NVIDIA | 2026-12-21 | chipVendorPsuReference |
+
+Unknown: `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `pcieInterface`, `coolerDesign`, `fanCount`.
+
+Notes: Power connectors: "1 x 16-pin" (recorded as 12V-2x6). Accessories include "1 x Adapter Cable (1 to 2)", recorded as a two-PCIe-8-pin to 16-pin adapter (ASUS does not name the connector types). Board power and PCIe lane count are not stated.
+
+#### ASUS Dual GeForce RTX 5060 White Edition 8GB GDDR7 (`asus-dual-geforce-rtx-5060-white`)
+
+Part numbers: `DUAL-RTX5060-8G-WHITE`. 
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [DUAL-RTX5060-8G-WHITE tech specs](https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx5060-8g-white/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | gpuChip, memoryGB, memoryType, lengthMm, heightMm, thicknessMm, slotWidth, powerConnectors, includedAdapters, psuGuidance, appearance.finish |
+
+Unknown: `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `chipVendorPsuReference`, `pcieInterface`, `coolerDesign`, `fanCount`, `appearance.rgb`.
+
+Notes: Accessories: Speedsetup Manual, Thank You Card (no power adapter). Board power and PCIe lane count are not stated. Finish is taken from the product name ("White Edition").
+
+### Memory kits
+
+#### G.SKILL Ripjaws V F4-3600C16D-32GVKC (`gskill-f4-3600c16d-32gvkc`)
+
+Part numbers: `F4-3600C16D-32GVKC`. 
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [F4-3600C16D-32GVKC specification](https://www.gskill.com/specification/165/184/1562831784/F4-3600C16D-32GVKC-Specification) | manufacturer-spec | G.SKILL | 2026-12-21 | type, moduleType, ecc, moduleCount, capacityPerModuleGB, totalGB, ratedSpeedMTs, profiles, jedecSpeedMTs, timings, voltage |
+
+Unknown: `heightMm`.
+
+Notes: Tested speed "Up to 3600* MT/s" requires XMP; SPD default 2133 MT/s at 1.20V. Module height is not on the specification page.
+
+#### G.SKILL Ripjaws V F4-3200C16Q-64GVK (`gskill-f4-3200c16q-64gvk`)
+
+Part numbers: `F4-3200C16Q-64GVK`. 
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [F4-3200C16Q-64GVK specification](https://www.gskill.com/specification/165/184/1536139226/F4-3200C16Q-64GVK-Specification) | manufacturer-spec | G.SKILL | 2026-12-21 | type, moduleType, ecc, moduleCount, capacityPerModuleGB, totalGB, ratedSpeedMTs, profiles, jedecSpeedMTs, timings, voltage |
+
+Unknown: `heightMm`.
+
+Notes: Four-module kit ("Dual/Quad Channel Kit"). SPD default 2133 MT/s at 1.20V. Module height is not on the specification page.
+
+#### G.SKILL Flare X5 F5-6000J3038F16GX2-FX5 (`gskill-f5-6000j3038f16gx2-fx5`)
+
+Part numbers: `F5-6000J3038F16GX2-FX5`. 
+Status: **verified**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [F5-6000J3038F16GX2-FX5 specification](https://www.gskill.com/specification/165/396/1673491242/F5-6000J3038F16GX2-FX5-Specification) | manufacturer-spec | G.SKILL | 2026-12-21 | type, moduleType, ecc, moduleCount, capacityPerModuleGB, totalGB, ratedSpeedMTs, profiles, jedecSpeedMTs, timings, voltage, heightMm |
+
+Unknown: none.
+
+Notes: SPD default 4800 MT/s at 1.10V. Height from the page's series description: "a low-profile module height at 33mm". The series comes in "matte black or matte white"; this part's colour is not stated.
+
+#### G.SKILL Trident Z5 Neo RGB F5-6000J3038F16GX2-TZ5NR (`gskill-f5-6000j3038f16gx2-tz5nr`)
+
+Part numbers: `F5-6000J3038F16GX2-TZ5NR`. 
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [F5-6000J3038F16GX2-TZ5NR specification](https://www.gskill.com/specification/165/390/1661410135/F5-6000J3038F16GX2-TZ5NR-Specification) | manufacturer-spec | G.SKILL | 2026-12-21 | type, moduleType, ecc, moduleCount, capacityPerModuleGB, totalGB, ratedSpeedMTs, profiles, jedecSpeedMTs, timings, voltage, appearance.rgb |
+
+Unknown: `heightMm`.
+
+Notes: SPD default 4800 MT/s at 1.10V. RGB lighting per the series description. Module height is not on the specification page.
+
+#### G.SKILL Trident Z5 Neo RGB F5-6000J3040G32GX2-TZ5NR (`gskill-f5-6000j3040g32gx2-tz5nr`)
+
+Part numbers: `F5-6000J3040G32GX2-TZ5NR`. 
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [F5-6000J3040G32GX2-TZ5NR specification](https://www.gskill.com/specification/165/390/1665020865/F5-6000J3040G32GX2-TZ5NR-Specification) | manufacturer-spec | G.SKILL | 2026-12-21 | type, moduleType, ecc, moduleCount, capacityPerModuleGB, totalGB, ratedSpeedMTs, profiles, jedecSpeedMTs, timings, voltage, appearance.rgb |
+
+Unknown: `heightMm`.
+
+Notes: SPD default 4800 MT/s at 1.10V. RGB lighting per the series description. Module height is not on the specification page.
+
+#### G.SKILL Trident Z5 Neo RGB F5-6000J3036G32GX2-TZ5NRW (`gskill-f5-6000j3036g32gx2-tz5nrw`)
+
+Part numbers: `F5-6000J3036G32GX2-TZ5NRW`. 
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [F5-6000J3036G32GX2-TZ5NRW specification](https://www.gskill.com/specification/165/390/1692584825/F5-6000J3036G32GX2-TZ5NRW-Specification) | manufacturer-spec | G.SKILL | 2026-12-21 | type, moduleType, ecc, moduleCount, capacityPerModuleGB, totalGB, ratedSpeedMTs, profiles, jedecSpeedMTs, timings, voltage, appearance.rgb |
+
+Unknown: `heightMm`, `appearance.finish`.
+
+Notes: SPD default 4800 MT/s at 1.10V. The series is described as "a matte black or white body"; the pages do not state this part's colour, so finish is unknown even though the part number ends in W.
+
+### Power supplies
+
+#### Corsair RMx Series RM850x (ATX 3.1) (`corsair-rm850x-2024`)
+
+Part numbers: `CP-9020270-NA`. 
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [RMx Series RM850x Fully Modular Power Supply](https://www.corsair.com/us/en/p/psu/cp-9020270-na/rmx-series-rm850x-fully-modular-power-supply-cp-9020270-na) | manufacturer-spec | Corsair | 2026-12-21 | wattage, atxVersion, epsConnectors, pcieConnectors, pcieCableRuns, cable12v2x6, modular, lengthMm, efficiencyRating |
+
+Unknown: `formFactor`, `pcieDaisyChain`, `officialCables`.
+
+Notes: Cable listing: 2x EPS/ATX 12V 8-pin (4+4), 1x PCIe 12V-2x6 (12+4), 3x PCIe 8-pin (6+2), each one connector per cable. The included 12V-2x6 cable's power rating is not stated (the 600 W cable shown on the page is sold separately), so it is recorded without a rating. Dimensions "160x150x86" (160 mm recorded as length). The page does not state the form factor. Official extra cables were not researched.
+
+#### Corsair RMx Series RM1000x (ATX 3.1) (`corsair-rm1000x-2024`)
+
+Part numbers: `CP-9020271-NA`. 
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [RMx Series RM1000x Fully Modular Power Supply](https://www.corsair.com/us/en/p/psu/cp-9020271-na/rmx-series-rm1000x-fully-modular-power-supply-cp-9020271-na) | manufacturer-spec | Corsair | 2026-12-21 | wattage, atxVersion, epsConnectors, pcieConnectors, pcieCableRuns, cable12v2x6, modular, lengthMm, efficiencyRating |
+
+Unknown: `formFactor`, `pcieDaisyChain`, `officialCables`.
+
+Notes: Cable listing: 2x EPS (4+4), 1x PCIe 12V-2x6 (12+4), 4x PCIe 8-pin (6+2), one connector per cable. FAQ: "The RM1000x includes a native 12V-2x6 (12+4-pin) cable rated for 600W". The page's marketing text also mentions "Platinum/Titanium efficiency", which contradicts the spec table's Cybenetics Gold; the spec table is recorded. Form factor not stated.
+
+#### Corsair SF Series SF750 (ATX 3.1) (`corsair-sf750-2024`)
+
+Part numbers: `CP-9020284-NA`. 
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [SF Series SF750 Fully Modular 80 PLUS Platinum SFX Power Supply](https://www.corsair.com/us/en/p/psu/cp-9020284-na/sf-series-sf750-fully-modular-80-plus-platinum-sfx-power-supply-cp-9020284-na) | manufacturer-spec | Corsair | 2026-12-21 | wattage, formFactor, atxVersion, epsConnectors, pcieConnectors, pcieCableRuns, cable12v2x6, modular, efficiencyRating |
+
+Unknown: `pcieDaisyChain`, `officialCables`, `lengthMm`.
+
+Notes: Cable listing: 2x EPS (4+4), 2x PCIe 8-pin (6+2), 1x "12VHPWR (12+4) pin", one connector per cable. The feature text calls it a "PCIe 5.1 12V-2x6 GPU cable"; its rating is not stated. Dimensions are not on the page.
+
+#### Seasonic FOCUS GX-650 (`seasonic-focus-gx-650`)
+
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [FOCUS GX datasheet (FOCUS-GX-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GX-FX.pdf) | datasheet | Seasonic | 2026-12-21 | wattage, epsConnectors, pcieConnectors, pcieCableRuns, cable12v2x6, lengthMm, efficiencyRating |
+| [FOCUS GX product page](https://seasonic.com/focus-gx/) | manufacturer-spec | Seasonic | 2026-12-21 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieDaisyChain`, `officialCables`.
+
+Notes: Datasheet connector table: EPS 12V/ATX 12V (8P/4P): 2; PCI-E (8P/6P): "4 (2 cables)", i.e. two cables with two connectors each; no 12V-2x6 cable listed. Dimensions: 140 mm (L) x 150 mm (W) x 86 mm (H). The datasheet does not state an ATX version, and neither it nor the multilingual manual says whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" from the product page.
+
+#### Seasonic FOCUS GX-850 (`seasonic-focus-gx-850`)
+
+Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [FOCUS GX datasheet (FOCUS-GX-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GX-FX.pdf) | datasheet | Seasonic | 2026-12-21 | wattage, epsConnectors, pcieConnectors, pcieCableRuns, cable12v2x6, lengthMm, efficiencyRating |
+| [FOCUS GX product page](https://seasonic.com/focus-gx/) | manufacturer-spec | Seasonic | 2026-12-21 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieDaisyChain`, `officialCables`.
+
+Notes: Datasheet connector table: EPS 12V/ATX 12V (8P/4P): 2; PCI-E (8P/6P): "6 (3 cables)", i.e. three cables with two connectors each; no 12V-2x6 cable listed. This is the original FOCUS GX, not the FOCUS GX ATX 3.1 models. No ATX version or daisy-chain guidance is stated.
+
+<!-- GENERATED:END -->

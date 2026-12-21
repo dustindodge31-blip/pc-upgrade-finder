@@ -1,6 +1,11 @@
 # PC Upgrade Finder: Phase 2 technical plan
 
-**Status:** revision 4, 2026-12-21. Approved. Stages 1 (Foundation) and 2 (Engine core) are complete on the local `phase-2-engine` branch. Stage 3 hasn't started. The PSU estimate methodology awaits approval: see [psu-estimate-proposal.md](psu-estimate-proposal.md).
+**Status:** revision 5, 2026-12-21. Approved. Stages 1 (Foundation), 2 (Engine core) and 3 (Catalog) are complete on the local `phase-2-engine` branch. The researched catalog **awaits your data review** before release: see [catalog-source-report.md](catalog-source-report.md). Power decisions D1–D3 from the stage 3 approval are implemented (section 5.1).
+
+**Changes in revision 5**
+
+- **Power (stage 3 decisions D1–D3):** no calculated estimates or headroom constants in V1. GPU chip vendor reference figures are informational only. The second CPU power connector follows the board maker's documentation (optional, required or unclear). PCIe power records physical connectors and independent cable runs separately, and a daisy-chained cable is accepted only when a maker explicitly allows it (section 5.1).
+- **Catalog:** 37 manufacturer-verified entries. Approved domains may be expanded under D4; none were needed.
 
 **Scope:** a working compatibility and upgrade recommendation engine for AMD AM4/AM5 systems. It runs entirely in the browser on local JSON data, is served from Cloudflare Pages as a static site, and uses no paid APIs, accounts, ads, tracking or external data services.
 
@@ -218,7 +223,9 @@ Each group uses the same rules, so a visitor can see "Core platform: Compatible 
 > **Authoritative reference:** [data-schema.md](data-schema.md), generated from `schema.js`. Stage 2 refined a few fields from the lists below:
 > - CPU power connectors are counts `{ eps8, eps4 }`.
 > - GPU PSU figures are `psuGuidance { watts, kind, wording, appliesTo }`, and `required12v2x6RatingW` was added.
-> - PSU connectors are `{ eps8, pcie8, cable12v2x6: [{ count, ratedW }] }`.
+> - PSU connectors are `epsConnectors`, `pcieConnectors`, `pcieCableRuns [{ connectorsPerCable, count }]`, `pcieDaisyChain` and `cable12v2x6 [{ count, ratedW? }]` (stage 3, D3).
+> - Boards record `secondaryCpuPower` (optional, required, not-applicable, or unknown; stage 3, D2).
+> - GPUs can carry `pcieCableGuidance` (D3) and an informational `chipVendorPsuReference` (D1).
 > - MSI boards carry `biosBoardCode`.
 > - Cases can give `maxGpuSlots`, and coolers can be `boxed`.
 
@@ -243,7 +250,7 @@ Each group uses the same rules, so a visitor can see "Core platform: Compatible 
 | memoryType, memoryModuleType | |
 | memorySlots, maxMemoryGB, maxMemoryPerSlotGB | |
 | eccSupport | |
-| cpuPowerConnectors | Plus `secondaryEpsOptional` when the manual states it |
+| cpuPowerConnectors | Plus `secondaryCpuPower` from the board manual (D2) |
 | primaryPcieSlot | |
 | biosFlashback | |
 | biosVendorScheme | Selects the BIOS parser |
@@ -282,7 +289,7 @@ Each group uses the same rules, so a visitor can see "Core platform: Compatible 
 | wattage | |
 | formFactor | |
 | atxVersion | |
-| connectors | `{ eps8, pcie8, "12V-2x6": [{ count, ratedW }] }` |
+| connectors | `epsConnectors`, `pcieConnectors`, `pcieCableRuns`, `pcieDaisyChain`, `cable12v2x6` (see 4.2 note) |
 | officialCables | Separately sold or included cables the PSU maker documents, for example a 12V-2x6 cable for older units |
 | modular, lengthMm | |
 | efficiencyRating | Informational only |
@@ -320,7 +327,7 @@ Each rule is a module: `{ id, title, critical, group, needs, evaluate(build, ctx
 | 12 | CPU cooler | Fit | yes | Socket support and height vs case. Missing → Not checked. |
 | 13 | PSU wattage | Power | yes | See section 5.1 |
 | 14 | GPU power connectors | Power | yes | See section 5.1 |
-| 15 | CPU power connectors | Power | yes | PSU EPS count ≥ board EPS connectors → Compatible. Fewer, and the board maker states the extra connector is optional → Compatible with a note. Fewer, and not stated → **Incompatible** unless an official PSU-maker cable is documented. |
+| 15 | CPU power connectors | Power | yes | See section 5.1 (D2) |
 | 16 | PSU/case form factor | Fit | no | When the case is entered |
 | 17 | PCIe link notice | Core | no | Informational only, never Incompatible |
 
@@ -338,15 +345,15 @@ The card maker's published PSU figure for the **exact card model** is the primar
 | The only figure is for a different model (for example the GPU vendor's reference card rather than this partner card) | Treated as no figure (next row) |
 | No applicable manufacturer figure | **Needs Verification**, with reference figures only (below). Never Compatible or Incompatible. |
 
-**Estimates (stage 2 status).** No estimate formula is implemented. When there's no applicable manufacturer figure, rule 13 returns Needs Verification and lists the published CPU TDP and card board power as separate reference values, explicitly not added together.
-
-The proposed methodology, [psu-estimate-proposal.md](psu-estimate-proposal.md), recommends no calculated estimate in the first release, so no constants. It would instead show a labeled GPU-vendor reference figure plus the published ratings side by side, always as Needs Verification. The Phase 1 40% rule is not reused, and the sum of TDP and board power is **not** treated as a proven minimum load or as measured consumption.
+**Estimates (decision D1, final).** V1 calculates no system power estimate and uses no headroom constants. When there's no applicable manufacturer figure, rule 13 returns Needs Verification and lists the published CPU TDP, card board power and, where recorded, the GPU chip vendor's reference-design figure (`chipVendorPsuReference`) as separate reference values. They are never added together and never establish compatibility for another maker's card. The validator requires `psuGuidance` to cite the card's own maker and `chipVendorPsuReference` to cite AMD or NVIDIA. The Phase 1 40% rule is not reused, and the sum of TDP and board power is **not** treated as a proven minimum load or as measured consumption.
 
 **When an electrical Incompatible is allowed.** Only on reliable, applicable manufacturer specifications:
 
 - a manufacturer-stated *minimum* PSU requirement for the exact model (rule 13);
 - missing required power connectors (rules 14 and 15);
-- a cable or connector rating the manufacturer documents as below what the card requires, for example a 12V-2x6 cable rated 450 W where the card maker requires 600 W (rule 14).
+- a cable or connector rating the manufacturer documents as below what the card requires, for example a 12V-2x6 cable rated 450 W where the card maker requires 600 W (rule 14);
+- the board maker's statement that both CPU power connectors must be connected (rule 15);
+- the card maker's requirement for separate PCIe cables that the PSU can't provide (rule 14).
 
 In every other case, insufficient evidence returns Needs Verification.
 
@@ -357,6 +364,28 @@ In every other case, insufficient evidence returns Needs Verification.
 | The PSU's native connectors meet the card's requirement (incl. 12V-2x6 cable rating ≥ what the card requires) | Compatible |
 | Not met natively, but an official solution is **verified**: the adapter is listed in the card maker's published box contents, or the PSU maker documents an official cable | Compatible, with the solution named and cited |
 | Not met, and no official solution verified | **Incompatible.** The message says to check the card's box contents or the PSU maker's cable options, which could change the result. |
+| A native 12V-2x6 cable whose rating the PSU maker doesn't document | Needs Verification (never confirms compatibility) |
+
+**PCIe cable runs (decision D3).** Physical PCIe connectors and independent cable runs are counted separately, and a daisy-chained cable (two connectors on one cable) is never two cables. The same logic covers the inputs of a card's included adapter. Only cables documented for this PSU model by its own maker are counted, and modular cables from other models or makers never are.
+
+| PCIe inputs needed (n ≥ 2) | Result |
+|---|---|
+| Fewer physical connectors than n | Incompatible |
+| At least n independent cables | Compatible |
+| Fewer than n cables, so a daisy-chained cable would be needed, and the PSU or card maker explicitly allows it (neither forbids or discourages it) | Compatible, with a note |
+| As above, but the card maker requires separate cables | Incompatible |
+| As above with no explicit permission, or the cable layout isn't documented | Needs Verification |
+
+**Rule 15: CPU power connectors (decision D2)**
+
+| Condition | Result |
+|---|---|
+| PSU CPU (EPS) cables ≥ board connectors | Compatible |
+| Fewer, but this PSU maker documents an official extra EPS cable | Compatible |
+| Fewer, and the board maker documents the extra connector as optional (one primary connector is enough) | Compatible, with a note |
+| Fewer, and the board maker states every connector is required | **Incompatible** |
+| Fewer, and the documentation is unclear or silent | Needs Verification |
+| No CPU cable at all | Incompatible |
 
 ---
 
@@ -491,7 +520,7 @@ All work happens on the local `phase-2-engine` branch, one commit or more per st
 |---|---|---|
 | **1. Foundation ✅ done** | Removed `interest-cohort` from `_headers`. Moved public files into `public/` with `git mv` (homepage unchanged). Added `release-check.js`, `browser-smoke.js`, `transition-mirror.js`, the local Cloudflare-like server, and tests. Rehearsed the migration locally. README updated. | Your review of the stage 1 report |
 | **2. Engine core ✅ done** | Data schema, validator, BIOS parsers, all 17 rules, verdict and group logic, tests with synthetic fixtures. The PSU estimate methodology is proposed in `docs/psu-estimate-proposal.md`; no estimate formula is implemented. | Your review of the stage 2 report and the PSU proposal |
-| **3. Catalog** | Research and populate the catalog; source and validation report; data change log | **Your data review: required before release** |
+| **3. Catalog ✅ done** | 37 manufacturer-verified entries (8 CPUs, 8 boards, 10 GPUs, 6 memory kits, 5 PSUs); D1–D3 implemented; real-hardware test scenarios; `docs/catalog-source-report.md` (generated source tables plus research findings) and `docs/data-changelog.md` | **Your data review: required before release** |
 | **4. Finder UI** | `/finder/` page: catalog parts and visitor entry, case and cooler forms, verdict, group summaries, evidence, Not-checked list, mobile and accessibility | Visual review |
 | **5. Recommendations** | Plans, co-replacements, priorities, appearance, scope, prices, explanations | Your review |
 | **6. Integration and release** | Label the homepage demos "Phase 1 concept demo"; point the Find My Upgrade buttons to `/finder/`; full test run. Then, only with your approval: merge, Cloudflare setting change, push, live verification (section 2.3). | **Final approval** |

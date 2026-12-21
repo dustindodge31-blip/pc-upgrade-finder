@@ -1,6 +1,6 @@
 # PSU estimate methodology: proposal for approval
 
-**Status:** proposal, 2026-12-21. **Not implemented.** Nothing in this document is in the engine yet.
+**Status:** decided at the stage 3 approval (decision D1), 2026-12-21. V1 calculates **no** system power estimate and uses no headroom constants. GPU vendor reference figures are shown for information only (`gpu.chipVendorPsuReference`) and never establish compatibility for a different manufacturer's card. Published ratings are listed side by side, never summed. See section 5.1 of [phase-2-technical-plan.md](phase-2-technical-plan.md). The rest of this document is kept as the record of the proposal.
 
 ## Where this applies
 

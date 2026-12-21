@@ -29,7 +29,7 @@ const expectError = (entry, re, opts) => {
 test("synthetic fixtures are schema-valid as fixtures", () => {
   const r = validateCatalog(syntheticCatalog, { today: FIXTURE_TODAY, allowSynthetic: true });
   assert.deepEqual(r.errors, []);
-  assert.equal(r.count, 27);
+  assert.equal(r.count, 29);
 });
 
 test("synthetic fixtures are rejected as catalog data", () => {
@@ -161,7 +161,10 @@ test("conflicting data within an entry", () => {
     ["cpu-am5-a", (e) => { e.specs.memoryTypes.v = ["DDR4", "DDR5"]; }, /AM5 processors do not use DDR4/],
     ["board-am5-msi", (e) => { e.specs.memoryType.v = "DDR4"; }, /AM5 boards use DDR5/],
     ["board-am4-gb", (e) => { e.specs.maxMemoryGB.v = 256; }, /maximum memory exceeds slots × per-slot maximum/],
-    ["board-am4-gb", (e) => { e.specs.secondaryEpsOptional = { v: true, src: "s1" }; e.verification.unknownFields = e.verification.unknownFields.filter((x) => x !== "specs.secondaryEpsOptional"); }, /only one CPU power connector/],
+    ["board-am4-gb", (e) => { e.specs.secondaryCpuPower = { v: "optional", src: "s1" }; }, /only one CPU power connector/],
+    ["board-am5-msi", (e) => { e.specs.secondaryCpuPower = { v: "not-applicable", src: "s1" }; }, /more than one CPU power connector/],
+    ["psu-850-native", (e) => { e.specs.pcieCableRuns = { v: [{ connectorsPerCable: 2, count: 1 }], src: "s1" }; }, /do not add up to pcieConnectors/],
+    ["psu-650-legacy", (e) => { e.specs.pcieDaisyChain = { v: { position: "supported", wording: "x" }, src: "s1" }; e.verification.unknownFields = e.verification.unknownFields.filter((x) => x !== "specs.pcieDaisyChain"); }, /no cable carries more than one connector/],
     ["ram-ddr4-2x16", (e) => { e.specs.totalGB.v = 64; }, /totalGB is not moduleCount × capacityPerModuleGB/],
     ["ram-ddr4-2x16", (e) => { e.specs.profiles.v = []; }, /no XMP\/EXPO profile/],
     ["ram-ddr5-2x16", (e) => { e.specs.ratedSpeedMTs.v = 3200; e.specs.jedecSpeedMTs.v = 3200; }, /DDR5 rated speed below 4000/],
@@ -176,6 +179,34 @@ test("conflicting data within an entry", () => {
     mutate(e);
     expectError(e, re);
   }
+});
+
+test("model names must not repeat the manufacturer (labels are \"manufacturer model\")", () => {
+  const e = realistic(f("cpu-am4-a"));
+  e.model = "AMD Ryzen 5 Test";
+  assert.match(validateEntry(e, { today: FIXTURE_TODAY, manufacturerDomains: DOMAINS }).warnings.join("\n"), /repeats the manufacturer name/);
+  e.model = "Ryzen 5 Test";
+  assert.deepEqual(validateEntry(e, { today: FIXTURE_TODAY, manufacturerDomains: DOMAINS }).warnings, []);
+});
+
+test("D1/D3: guidance and official cables must come from the part's own maker", () => {
+  const D = { ...DOMAINS, NVIDIA: ["nvidia.com"] };
+  const addSource = (e, publisher, host) => { e.sources.push({ id: "s9", type: "manufacturer-spec", publisher, title: "Other maker page", url: `https://${host}/x`, accessed: e.sources[0].accessed }); };
+  const gpu = realistic(f("gpu-long-12v"), { manufacturer: "MSI", host: "www.msi.com" });
+  assert.deepEqual(validateEntry(gpu, { today: FIXTURE_TODAY, manufacturerDomains: D }).errors, []);
+  addSource(gpu, "NVIDIA", "www.nvidia.com");
+  gpu.specs.psuGuidance.src = "s9";
+  assert.match(validateEntry(gpu, { today: FIXTURE_TODAY, manufacturerDomains: D }).errors.join("\n"), /psuGuidance must cite MSI's own documentation for this model \(cites NVIDIA\)/);
+  const card = realistic(f("gpu-separate-cables"), { manufacturer: "MSI", host: "www.msi.com" });
+  assert.match(validateEntry(card, { today: FIXTURE_TODAY, manufacturerDomains: D }).errors.join("\n"), /chipVendorPsuReference must cite the GPU chip vendor/);
+  addSource(card, "NVIDIA", "www.nvidia.com");
+  card.specs.chipVendorPsuReference.src = "s9";
+  assert.deepEqual(validateEntry(card, { today: FIXTURE_TODAY, manufacturerDomains: D }).errors, []);
+  const psu = realistic(f("psu-750-official-cable"), { manufacturer: "MSI", host: "www.msi.com" });
+  assert.deepEqual(validateEntry(psu, { today: FIXTURE_TODAY, manufacturerDomains: D }).errors, []);
+  addSource(psu, "AMD", "www.amd.com");
+  psu.specs.officialCables.src = "s9";
+  assert.match(validateEntry(psu, { today: FIXTURE_TODAY, manufacturerDomains: D }).errors.join("\n"), /officialCables must cite MSI's own documentation/);
 });
 
 test("conflicting data across entries and BIOS formats in support lists", () => {

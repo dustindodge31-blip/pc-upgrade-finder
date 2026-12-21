@@ -87,7 +87,9 @@ export const SPEC_FIELDS = {
     maxMemoryPerSlotGB: { type: T.int(1, 256), label: "Maximum per slot (GB)" },
     eccSupport: { type: T.enum(["non-ecc-only", "ecc-unbuffered"]), label: "ECC support" },
     cpuPowerConnectors: { type: T.obj({ eps8: T.int(0, 4), eps4: T.int(0, 4) }), label: "CPU power connectors" },
-    secondaryEpsOptional: { type: T.bool(), label: "Second CPU power connector optional (per manufacturer)" },
+    // D2: what the board maker documents about the second CPU power connector.
+    // null = the documentation is unclear or silent (the check returns Needs Verification).
+    secondaryCpuPower: { type: T.enum(["optional", "required", "not-applicable"]), label: "Second CPU power connector (per board maker)" },
     primaryPcieSlot: { type: pcieLink, label: "Primary graphics slot" },
     biosFlashback: { type: T.bool(), label: "BIOS update without CPU (Flashback)" },
     biosVendorScheme: { type: T.enum(["asus", "msi", "gigabyte", "asrock"]), label: "BIOS version format" },
@@ -110,6 +112,10 @@ export const SPEC_FIELDS = {
       type: T.obj({ watts: T.int(200, 2000), kind: T.enum(["recommended", "minimum-required"]), wording: T.str(300), appliesTo: T.enum(["this-model"]) }),
       label: "Manufacturer PSU guidance"
     },
+    // D3: the card maker's documented position on powering several PCIe inputs from one daisy-chained cable.
+    pcieCableGuidance: { type: T.obj({ position: T.enum(["separate-cables-required", "daisy-chain-allowed"]), wording: T.str(300) }), label: "PCIe cable guidance (per card maker)" },
+    // D1: the GPU chip vendor's reference-design figure. Informational only; never establishes compatibility.
+    chipVendorPsuReference: { type: T.obj({ watts: T.int(200, 2000), wording: T.str(300) }), label: "GPU chip vendor's reference PSU figure (informational)" },
     pcieInterface: { type: pcieLink, label: "PCIe interface" },
     coolerDesign: { type: T.str(60), label: "Cooler design" },
     fanCount: { type: T.int(0, 4), label: "Fans" }
@@ -132,10 +138,14 @@ export const SPEC_FIELDS = {
     wattage: { type: T.int(200, 3000), label: "Wattage (W)" },
     formFactor: { type: T.enum(PSU_FORM_FACTORS), label: "Form factor" },
     atxVersion: { type: T.enum(["2.x", "3.0", "3.1"]), label: "ATX version" },
-    connectors: {
-      type: T.obj({ eps8: T.int(0, 4), pcie8: T.int(0, 12), cable12v2x6: T.list(T.obj({ count: T.int(1, 4), ratedW: T.enum([150, 300, 450, 600]) })) }),
-      label: "Connectors"
-    },
+    // Physical CPU (EPS 8-pin / 4+4-pin) connectors.
+    epsConnectors: { type: T.int(0, 6), label: "CPU (EPS) connectors" },
+    // D3: physical PCIe 8-pin (6+2) connectors and the independent cable runs carrying them, recorded separately.
+    pcieConnectors: { type: T.int(0, 16), label: "PCIe 8-pin (6+2) connectors" },
+    pcieCableRuns: { type: T.list(T.obj({ connectorsPerCable: T.int(1, 3), count: T.int(1, 16) }), { min: 0 }), label: "PCIe cable runs (connectors per cable × cables)" },
+    pcieDaisyChain: { type: T.obj({ position: T.enum(["supported", "separate-cables-recommended"]), wording: T.str(300) }), label: "Daisy-chained PCIe cable guidance (per PSU maker)" },
+    // ratedW is left out when the maker doesn't document the cable's rating; such a cable never confirms compatibility.
+    cable12v2x6: { type: T.list(T.obj({ count: T.int(1, 4), ratedW: T.enum([150, 300, 450, 600]) }, { optional: ["ratedW"] })), label: "Native 12V-2x6 / 12VHPWR cables" },
     officialCables: {
       type: T.list(T.obj({ provides: T.enum(["12V-2x6", "8-pin EPS"]), ratedW: T.enum([150, 300, 450, 600]), availability: T.enum(["included", "sold-separately"]), name: T.str(120) }, { optional: ["ratedW"] })),
       label: "Official additional cables"
@@ -214,6 +224,8 @@ export function validateEntry(entry, options = {}) {
   if (typeof entry.id !== "string" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(entry.id)) err("id must be a lowercase slug");
   if (!KINDS.includes(entry.kind)) { err(`kind must be one of ${KINDS.join(", ")}`); return { errors, warnings }; }
   for (const k of ["manufacturer", "model"]) if (typeof entry[k] !== "string" || !entry[k].trim()) err(`${k} is required`);
+  if (typeof entry.model === "string" && typeof entry.manufacturer === "string" && entry.model.toLowerCase().startsWith(entry.manufacturer.toLowerCase() + " "))
+    warn(`model "${entry.model}" repeats the manufacturer name; parts are labelled "<manufacturer> <model>"`);
   if (!Array.isArray(entry.partNumbers) || entry.partNumbers.some((p) => typeof p !== "string" || !p.trim())) err("partNumbers must be a list of text (may be empty)");
   for (const k of ["revision", "series"]) if (entry[k] !== null && (typeof entry[k] !== "string" || !entry[k].trim())) err(`${k} must be text or null`);
   const allowedKeys = ["id", "kind", "manufacturer", "model", "partNumbers", "revision", "series", "specs", "appearance", "sources", "verification", "cpuSupport", "synthetic"];
@@ -384,7 +396,9 @@ export function validateEntry(entry, options = {}) {
       conflict("maximum memory exceeds slots × per-slot maximum");
     const cpc = v("cpuPowerConnectors");
     if (cpc && cpc.eps8 + cpc.eps4 === 0) conflict("a board must have at least one CPU power connector");
-    if (v("secondaryEpsOptional") !== undefined && cpc && cpc.eps8 + cpc.eps4 < 2) conflict("secondaryEpsOptional is set but the board has only one CPU power connector");
+    const sec = v("secondaryCpuPower");
+    if (sec !== undefined && cpc && cpc.eps8 + cpc.eps4 < 2 && sec !== "not-applicable") conflict(`secondaryCpuPower is "${sec}" but the board has only one CPU power connector`);
+    if (sec === "not-applicable" && cpc && cpc.eps8 + cpc.eps4 >= 2) conflict('secondaryCpuPower is "not-applicable" but the board has more than one CPU power connector');
     if (v("biosVendorScheme") === "msi" && !v("biosBoardCode")) warn("MSI boards need biosBoardCode for reliable BIOS comparisons");
   }
   if (entry.kind === "memory") {
@@ -403,10 +417,22 @@ export function validateEntry(entry, options = {}) {
     if (v("thicknessMm") !== undefined && v("slotWidth") !== undefined && Math.abs(v("thicknessMm") - v("slotWidth") * 20.32) > 20.32)
       conflict(`thickness ${v("thicknessMm")} mm differs from slot width ${v("slotWidth")} by more than one slot (20.32 mm per slot)`);
     if (v("psuGuidance") && v("boardPowerW") !== undefined && v("psuGuidance").watts < v("boardPowerW")) conflict("PSU guidance is below the card's own board power");
+    if (v("pcieCableGuidance") && !(pc && pc.some((c) => c.type !== "12V-2x6")) && !(v("includedAdapters") && v("includedAdapters").length)) conflict("pcieCableGuidance is set but the card has no PCIe 6/8-pin inputs or adapter");
+    // D1: guidance for "this-model" must come from the card's own maker; a chip vendor reference must come from the chip vendor.
+    const pubOf = (name) => { const c = specs[name]; const s = c && (entry.sources || []).find((x) => x.id === c.src); return s ? s.publisher : undefined; };
+    if (v("psuGuidance") && !options.allowSynthetic && pubOf("psuGuidance") !== entry.manufacturer) conflict(`psuGuidance must cite ${entry.manufacturer}'s own documentation for this model (cites ${pubOf("psuGuidance")})`);
+    if (v("chipVendorPsuReference") && !options.allowSynthetic && !["AMD", "NVIDIA"].includes(pubOf("chipVendorPsuReference"))) conflict("chipVendorPsuReference must cite the GPU chip vendor (AMD or NVIDIA)");
   }
   if (entry.kind === "psu") {
-    const c = v("connectors");
-    if (c && c.cable12v2x6.length && v("atxVersion") === "2.x") warn("native 12V-2x6 on an ATX 2.x unit is unusual; re-check the source");
+    if (v("cable12v2x6") && v("cable12v2x6").length && v("atxVersion") === "2.x") warn("native 12V-2x6 on an ATX 2.x unit is unusual; re-check the source");
+    const runs = v("pcieCableRuns");
+    if (runs && v("pcieConnectors") !== undefined && runs.reduce((n, r) => n + r.connectorsPerCable * r.count, 0) !== v("pcieConnectors"))
+      conflict("pcieCableRuns do not add up to pcieConnectors");
+    if (v("pcieDaisyChain") && runs && !runs.some((r) => r.connectorsPerCable > 1)) conflict("pcieDaisyChain is set but no cable carries more than one connector");
+    // D3: official extra cables must be documented by this PSU's own maker.
+    const oc = specs.officialCables;
+    const ocSrc = oc && (entry.sources || []).find((x) => x.id === oc.src);
+    if (oc && ocSrc && !options.allowSynthetic && ocSrc.publisher !== entry.manufacturer) conflict(`officialCables must cite ${entry.manufacturer}'s own documentation (cites ${ocSrc.publisher})`);
     if (v("formFactor") === "SFX" && v("lengthMm") !== undefined && v("lengthMm") > 100) conflict("SFX units are 100 mm long; use SFX-L for longer units");
   }
 
