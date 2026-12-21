@@ -1,6 +1,11 @@
 # PC Upgrade Finder: Phase 2 technical plan
 
-**Status:** revision 6, 2026-12-21. Approved. Stages 1–4 are complete on the local `phase-2-engine` branch. Catalog 0.1.1 is approved as the development dataset; it needs a review-ready report and approval before public release ([catalog-source-report.md](catalog-source-report.md)). Stage 4 (the finder page) awaits visual review.
+**Status:** revision 7, 2026-12-21. Approved. Stages 1–5 are complete on the local `phase-2-engine` branch. Catalog 0.1.1 is approved as the development dataset; it needs a review-ready report and approval before public release ([catalog-source-report.md](catalog-source-report.md)). Stage 5 (upgrade recommendations) awaits review.
+
+**Changes in revision 7**
+
+- **Stage 5:** upgrade plans on the finder page, from `recommend.js`. Section 7.1 records how section 7 was implemented, including one ordering interpretation for your review.
+- **Testing:** `tests/recommend.test.js`; the finder browser test covers the plans section.
 
 **Changes in revision 6**
 
@@ -439,6 +444,23 @@ In every other case, insufficient evidence returns Needs Verification.
 
 No MSRP data is stored or shown.
 
+### 7.1 As implemented (stage 5)
+
+`public/assets/js/finder/recommend.js` (pure) and `public/assets/js/finder/ui/plans.js` (page). Decisions made while implementing section 7:
+
+- **Which parts count as upgrades.** A swap is offered only if at least one published headline specification is higher than the current part's: processor cores, threads, max boost clock or L3 cache; graphics card video memory; memory kit capacity or rated speed; power supply wattage, PCIe or CPU power connectors. This is a filter, not a ranking. A catalog part with none of these values published isn't suggested, because there would be nothing to explain. When the visitor's own part has unknown values, the swap is allowed and the plan says the specs couldn't be compared.
+- **Drop-in candidates** stay on the current socket and memory type. Other sockets appear only as platform plans when the visitor allows a new platform.
+- **Platform plans.** For each processor on another socket, every catalog board for that socket is tried; the best resulting plan is shown and the other boards that also work are listed as alternatives. Memory is added whenever the memory check fails or no memory was entered. The board's installed BIOS version is treated as unknown, so the BIOS check stays Needs Verification with "ask the seller or plan to update".
+- **Co-replacements** (memory, power supply) are chosen from the catalog: the option with the fewest items to verify, then appearance (except for the performance priority), then a visitor-entered price, then name. Other working options are listed.
+- **Cooler.** The cooler isn't in the catalog. If the visitor's cooler (or a missing boxed cooler) conflicts with the new processor, the plan lists "A CPU cooler for the new processor" as an unpriced requirement. A platform plan without a cooler entered says the cooler's socket support wasn't checked.
+- **BIOS updates.** Kept only when the board has BIOS FlashBack, or when the current processor is on the board's support list and the installed BIOS already supports it (so it can run the update). The plan shows the steps and is labelled "Needs Verification · BIOS update required first", never Compatible.
+- **What feels slow** only chooses which parts are looked at when none are ticked: games → graphics card and processor; video, 3D or photo work → processor, memory and graphics card; many apps at once → memory and processor. It never orders plans.
+- **Ordering.** Steps 1–3, 5 and 6 are as listed above. Step 4 ("appearance, weighted by priority") is implemented by moving the appearance step: **appearance priority** puts it second (before items to verify); **balance** third (after items to verify, before co-replacements); **performance** fourth (as listed). The plan's label always shows its verification status, so a better-matching look never hides open items. *This interpretation needs your review.*
+- **Variety.** The best plan of each kind of change (processor, graphics card, memory, power supply, new platform) is taken first, then the rest in order, up to five. Fewer are shown when fewer pass, with a notice that nothing was invented to fill the list.
+- **Labels.** "Compatible on manufacturer data" only when the engine's verdict for the upgraded build is Compatible. Otherwise the engine's own label (including "provisionally compatible based on your entries"). Each plan separates items still to verify, checks not yet run because a part wasn't entered, and results based on the visitor's entries.
+- **Prices** are kept in the page's memory only, keyed by catalog part, shared by every plan with that part, and never stored or sent. Negative or non-numeric prices are ignored. A plan with any unpriced part (or a requirement outside the catalog) is "Not fully priced" and isn't compared with the budget.
+- **Appearance** uses only finishes and lighting the maker documents; undocumented values are reported as unknown, never assumed.
+
 ---
 
 ## 8. Catalog research and maintenance
@@ -528,7 +550,7 @@ All work happens on the local `phase-2-engine` branch, one commit or more per st
 | **2. Engine core ✅ done** | Data schema, validator, BIOS parsers, all 17 rules, verdict and group logic, tests with synthetic fixtures. The PSU estimate methodology is proposed in `docs/psu-estimate-proposal.md`; no estimate formula is implemented. | Your review of the stage 2 report and the PSU proposal |
 | **3. Catalog ✅ done** | 37 manufacturer-verified entries (8 CPUs, 8 boards, 10 GPUs, 6 memory kits, 5 PSUs); D1–D3 implemented; real-hardware test scenarios; `docs/catalog-source-report.md` (generated source tables plus research findings) and `docs/data-changelog.md` | **Your data review: required before release** |
 | **4. Finder UI ✅ done** | `/finder/` page: catalog choice or labelled manual entry for each part (essential fields first, more on request); optional case, cooler and BIOS version; live verdict, Core platform / Power / Physical fit summaries, plain-language reasons, evidence with manufacturer sources vs your entries, Not-checked list; catalog coverage stated; responsive (desktop two-column, tablet/mobile single column with a results bar) and accessible. Tests: `tests/ui.test.js`, `tools/finder-browser-test.js` | **Visual review** |
-| **5. Recommendations** | Plans, co-replacements, priorities, appearance, scope, prices, explanations | Your review |
+| **5. Recommendations ✅ done** | Upgrade plans section on `/finder/`: preferences (parts to upgrade, what feels slow, priority, appearance, drop-in or new platform, budget); up to five plans from the catalog with every co-replacement, full engine checks, reasons, items to verify, visitor-entered prices; technical details on request (section 7.1). Tests: `tests/recommend.test.js`, plans section in `tools/finder-browser-test.js` | Your review |
 | **6. Integration and release** | Label the homepage demos "Phase 1 concept demo"; point the Find My Upgrade buttons to `/finder/`; full test run. Then, only with your approval: merge, Cloudflare setting change, push, live verification (section 2.3). | **Final approval** |
 | Later | Shareable builds through URL parameters; evidence-based performance comparisons; more catalog entries | |
 

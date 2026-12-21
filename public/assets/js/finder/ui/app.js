@@ -9,6 +9,8 @@ import { collect, collectCooler, hasAnyValue } from "./fields.js";
 import { partCard, optionalForms, MANUAL, NO_GPU, PART_INFO } from "./parts.js";
 import { renderResults, hasAnyPart, pill } from "./results.js";
 import { countStatuses, countsText, formatDate } from "./format.js";
+import { recommend } from "../recommend.js";
+import { preferencesForm, renderPlans } from "./plans.js";
 
 const ROLES = ["cpu", "motherboard", "memory", "gpu", "psu"];
 const $ = (s) => document.querySelector(s);
@@ -64,6 +66,8 @@ async function start() {
   for (const kind of ROLES) cardsBox.append(cards[kind].root);
   const opt = optionalForms();
   $("#optional-body").append(...opt.node);
+  const prefs = preferencesForm();
+  $("#upgrade-prefs").replaceChildren(prefs.node);
   if (!loadError) renderCoverage(catalog);
   else $("#coverage-body").replaceChildren(el("p", { text: "The catalog couldn't be loaded." }));
 
@@ -122,6 +126,34 @@ async function start() {
       }, 700);
     }
     document.body.dataset.verdict = any ? report.verdict.status : "empty";
+    updatePlans(build);
+  }
+
+  // ---------- Upgrade plans ----------
+  // Prices are kept only in this page's memory, keyed by catalog id, and never stored or sent.
+  const prices = {};
+  const openPlans = new Set();
+  const plansBox = $("#upgrade-plans");
+  let lastBuild = null;
+  function updatePlans(build = lastBuild) {
+    lastBuild = build;
+    const active = document.activeElement;
+    const keep = active && plansBox.contains(active) && active.id ? { id: active.id, start: active.selectionStart, end: active.selectionEnd } : null;
+    const openPrices = new Set([...plansBox.querySelectorAll("details.plan-prices[open]")].map((d) => d.dataset.plan));
+    const result = recommend(build, catalog, { ...prefs.read(), prices });
+    renderPlans(plansBox, result, { catalog, prices, open: openPlans, onToggle: (id, isOpen) => (isOpen ? openPlans.add(id) : openPlans.delete(id)) });
+    for (const d of plansBox.querySelectorAll("details.plan-prices")) if (openPrices.has(d.dataset.plan)) d.open = true;
+    if (keep) {
+      const again = document.getElementById(keep.id);
+      if (again) {
+        const d = again.closest("details");
+        if (d) d.open = true;
+        again.focus({ preventScroll: true });
+        try { if (keep.start !== null) again.setSelectionRange(keep.start, keep.end); } catch { /* number inputs don't support selection */ }
+      }
+    }
+    plansBox.dataset.count = String(result.plans.length);
+    plansBox.dataset.status = result.status;
   }
 
   // ---------- Navigation helpers ----------
@@ -141,7 +173,22 @@ async function start() {
   }
 
   // ---------- Events ----------
-  let inputTimer = null;
+  let inputTimer = null, planTimer = null;
+  prefs.node.addEventListener("change", () => updatePlans());
+  prefs.node.addEventListener("input", (e) => {
+    if (e.target.type !== "number") return;
+    clearTimeout(planTimer);
+    planTimer = setTimeout(() => updatePlans(), 300);
+  });
+  plansBox.addEventListener("input", (e) => {
+    const id = e.target.dataset && e.target.dataset.priceFor;
+    if (!id) return;
+    const raw = e.target.value.trim();
+    const n = Number(raw);
+    if (raw !== "" && Number.isFinite(n) && n >= 0) prices[id] = n; else delete prices[id];
+    clearTimeout(planTimer);
+    planTimer = setTimeout(() => updatePlans(), 500);
+  });
   const form = $("#finder-form");
   form.addEventListener("submit", (e) => e.preventDefault());
   form.addEventListener("change", (e) => {
@@ -162,6 +209,9 @@ async function start() {
     opt.coolerCard.querySelector("input[name=cooler-mode]").checked = true;
     opt.coolerForm.node.hidden = true;
     openChecks.clear();
+    prefs.reset();
+    for (const k of Object.keys(prices)) delete prices[k];
+    openPlans.clear();
     update();
     cards.cpu.select.focus();
   });

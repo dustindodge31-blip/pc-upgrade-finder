@@ -3,6 +3,9 @@
 // real catalog and engine. Covers selection, manual entry, invalid input, missing information,
 // conflicts, live updates, accessibility, keyboard use, privacy, and desktop/tablet/mobile layouts.
 //
+// Also covers the upgrade plans section (Stage 5): preferences, drop-in and platform plans,
+// visitor-entered prices and budget, technical details, and their layouts.
+//
 // Usage: node tools/finder-browser-test.js [--dir public] [--out <screenshot dir>]
 // Exit code 0 when every check passes, 1 otherwise.
 
@@ -37,9 +40,9 @@ const HELPERS = `(() => {
     tick(name, v, on = true) { const e = document.querySelector('input[name="' + name + '"][value="' + v + '"]'); e.checked = on; e.dispatchEvent(new Event('change', { bubbles: true })); },
     radio(name, v) { const e = document.querySelector('input[name="' + name + '"][value="' + v + '"]'); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); },
     reset() { document.getElementById('reset-button').click(); },
-    check(id) { const e = document.querySelector('[data-check="' + id + '"]'); return e ? { status: e.dataset.status, label: e.querySelector('.pill').textContent.trim(), text: e.textContent } : null; },
+    check(id) { const e = document.querySelector('#results [data-check="' + id + '"]'); return e ? { status: e.dataset.status, label: e.querySelector('.pill').textContent.trim(), text: e.textContent } : null; },
     verdict() { const v = document.getElementById('verdict'); return v ? { status: v.dataset.status, label: document.getElementById('verdict-label').textContent } : null; },
-    group(id) { const g = document.querySelector('.group-summary[data-group="' + id + '"]'); return g ? { status: g.dataset.status, text: g.innerText } : null; }
+    group(id) { const g = document.querySelector('#results .group-summary[data-group="' + id + '"]'); return g ? { status: g.dataset.status, text: g.innerText } : null; }
   };
   return true;
 })()`;
@@ -346,7 +349,139 @@ try {
   const nav = await b.ev("({ open: getComputedStyle(document.getElementById('site-nav')).display, expanded: document.querySelector('.nav-toggle').getAttribute('aria-expanded') })");
   check(nav.open === "block" && nav.expanded === "true", "Mobile menu works on the finder page", nav);
 
-  // ---------- 9. Privacy and safety ----------
+
+  // ---------- 9. Upgrade plans ----------
+  const AM4 = `T.choose('choose-cpu', 'amd-ryzen-5-5600x'); T.choose('choose-motherboard', 'asus-prime-b450m-a-ii');
+    T.choose('choose-memory', 'gskill-f4-3600c16d-32gvkc'); T.choose('choose-gpu', 'sapphire-pulse-rx-9070-xt'); T.choose('choose-psu', 'corsair-rm850x-2024');`;
+  const planInfo = `(() => T.qa('#upgrade-plans .plan').map(p => ({
+    id: p.dataset.plan, kind: p.dataset.kind, status: p.dataset.status,
+    label: p.querySelector('.plan-status .pill').textContent.trim(),
+    title: p.querySelector('.plan-title').textContent,
+    roles: [...p.querySelectorAll('.plan-change')].map(c => c.dataset.role + (c.dataset.required === 'true' ? '*' : '')),
+    text: p.textContent
+  })))()`;
+  await b.viewport(1440, 900);
+  await load();
+  const fresh = await b.ev(`(() => ({
+    selects: T.qa('select[id^=choose-]').map(s => s.value),
+    targets: T.qa('input[name=upgrade-target]:checked').length, slow: T.qa('input[name=upgrade-slow]:checked').length,
+    priority: T.q('input[name=upgrade-priority]:checked').value, scope: T.q('input[name=upgrade-scope]:checked').value,
+    budget: T.q('#pref-budget').value, empty: T.q('#upgrade-plans .empty-state') && T.q('#upgrade-plans .empty-state').textContent,
+    status: T.q('#upgrade-plans').dataset.status, navLink: !!T.q('.site-nav a[href="#upgrades"]')
+  }))()`);
+  check(fresh.selects.every((v) => v === "") && fresh.targets === 0 && fresh.slow === 0 && fresh.budget === "", "New visitors start with no parts or upgrade choices preselected", fresh.selects);
+  check(fresh.priority === "balance" && fresh.scope === "drop-in", "Default preferences: balanced, keep my motherboard", fresh);
+  check(fresh.status === "need-parts" && /Add at least your processor and motherboard/.test(fresh.empty) && fresh.navLink, "Plans ask for the current PC first", fresh.status);
+
+  const dropIn = await b.ev(`(async () => { ${AM4} T.tick('upgrade-target', 'cpu'); return ${planInfo}; })()`);
+  check(dropIn.length >= 1 && dropIn.length <= 5, "Drop-in processor plans are shown (1 to 5)", dropIn.map((p) => p.title));
+  check(dropIn.every((p) => p.kind === "drop-in" && !p.roles.some((r) => r.startsWith("motherboard"))), "Keep my motherboard: no plan changes the motherboard", dropIn.map((p) => p.roles.join("+")));
+  check(dropIn.every((p) => /Why it's suggested/.test(p.text) && /Not fully priced/.test(p.text)), "Every plan says why, and is marked not fully priced without prices");
+  check(dropIn.every((p) => p.status !== "compatible" || !/Still to verify/.test(p.text)), "A plan with items to verify is never shown as compatible", dropIn.map((p) => p.label));
+  const notices = await b.ev("T.qa('#upgrade-plans .plan-notices li').map(l => l.textContent)");
+  check(notices.some((n) => /don't guarantee better real-world performance/.test(n)) && notices.some((n) => /small catalog/.test(n)), "Performance and catalog-size notices are shown", notices);
+  check(notices.some((n) => /Allow a new platform/.test(n)), "Explains how to include platform changes");
+
+  const platform = await b.ev(`(async () => { T.radio('upgrade-scope', 'platform'); return ${planInfo}; })()`);
+  const am5 = platform.filter((p) => p.kind === "platform");
+  check(am5.length >= 1, "Allow a new platform: AM5 plans appear", platform.map((p) => p.title));
+  check(am5.every((p) => ["cpu", "motherboard*", "memory*"].every((r) => p.roles.includes(r)) && /DDR4 memory can't be used/.test(p.text) && /F5-/.test(p.text)),
+    "AM4 → AM5 plans include the processor, an AM5 motherboard and DDR5 memory", am5.map((p) => p.roles.join("+")));
+  check(am5.every((p) => /BIOS version/.test(p.text) && /installed BIOS version can't be known/.test(p.text)), "A new board's unknown BIOS version is listed to verify");
+  check(am5.every((p) => /CPU cooler wasn't entered/.test(p.text)), "Platform plans say the cooler wasn't checked");
+  check(platform.every((p) => !/\bscore\b|\btier\b|\bfps\b|benchmark/i.test(p.text)), "No scores, tiers or benchmark figures in plans");
+  await b.ev("document.getElementById('upgrades').scrollIntoView(); 1");
+  await sleep(250);
+  await shot("plans-desktop-viewport", { full: false });
+
+  // Prices: entered per part, shared across plans, focus kept while typing.
+  const priced = await b.ev(`(async () => {
+    const card = T.qa('#upgrade-plans .plan').find(p => p.dataset.kind === 'platform');
+    const id = card.dataset.plan;
+    card.querySelector('details.plan-prices').open = true;
+    const inputs = [...card.querySelectorAll('input[data-price-for]')];
+    const ids = inputs.map(i => i.id);
+    const values = [180, 110, 95];
+    for (let i = 0; i < inputs.length; i++) { const e = document.getElementById(ids[i]); e.focus(); e.value = String(values[i] || 50); e.dispatchEvent(new Event('input', { bubbles: true })); await new Promise(x => setTimeout(x, 600)); }
+    const again = T.qa('#upgrade-plans .plan').find(p => p.dataset.plan === id);
+    const r = { n: inputs.length, focus: document.activeElement && document.activeElement.id === ids[ids.length - 1], open: again.querySelector('details.plan-prices').open,
+      total: again.querySelector('.plan-price-total') && again.querySelector('.plan-price-total').textContent };
+    T.type('pref-budget', '5000'); await new Promise(x => setTimeout(x, 450));
+    const b3 = T.qa('#upgrade-plans .plan').find(p => p.dataset.plan === id);
+    r.within = b3 && b3.querySelector('.plan-budget') && b3.querySelector('.plan-budget').textContent;
+    r.withinFirst = T.q('#upgrade-plans .plan[data-kind="platform"]').dataset.plan === id;
+    // Over budget: the plan is labelled, and ranks below plans that aren't over budget (so it may leave the top five).
+    T.type('pref-budget', '200'); await new Promise(x => setTimeout(x, 450));
+    const order = T.qa('#upgrade-plans .plan').map(p => p.dataset.plan);
+    const b2 = T.qa('#upgrade-plans .plan').find(p => p.dataset.plan === id);
+    r.over = b2 ? b2.querySelector('.plan-budget') && b2.querySelector('.plan-budget').textContent : 'moved out of the top five';
+    r.overLast = !b2 || order.indexOf(id) === order.length - 1;
+    r.notice = T.qa('#upgrade-plans .plan-notices li').some(l => /Budget only applies/.test(l.textContent));
+    return r;
+  })()`);
+  const expectedTotal = [180, 110, 95].slice(0, priced.n).reduce((a, c) => a + c, 0) + Math.max(0, priced.n - 3) * 50;
+  check(priced.total && priced.total.includes(String(expectedTotal)), "Entering every price shows the plan total (visitor prices only)", priced.total);
+  check(priced.focus && priced.open, "Typing a price keeps focus and the price fields open", priced);
+  check(/within your budget/.test(priced.within || "") && priced.withinFirst, "Within budget ranks first among plans of the same size (budget is the fifth ordering rule)", priced.within);
+  check((/over your budget/.test(priced.over || "") || priced.over === "moved out of the top five") && priced.overLast, "An over-budget plan is labelled and ranked below the others", priced.over);
+  check(priced.notice, "Unpriced plans are explained as outside the budget comparison");
+  await b.ev("(() => { const c = T.qa('#upgrade-plans .plan').find(p => p.dataset.kind === 'platform'); c.scrollIntoView(); return 1; })()");
+  await sleep(250);
+  await shot("plans-desktop-priced", { full: false });
+
+  // Technical details on request
+  const tech = await b.ev(`(() => {
+    const card = T.qa('#upgrade-plans .plan').find(p => p.dataset.kind === 'platform');
+    const d = card.querySelector('details.plan-tech');
+    const closed = !d.open; d.open = true;
+    return { closed, tables: d.querySelectorAll('table').length, nowCol: [...d.querySelectorAll('thead th')].some(t => t.textContent === 'Now'),
+      checks: d.querySelectorAll('.plan-checks .check').length, sources: [...d.querySelectorAll('a.source-link')].map(a => a.href), groups: d.querySelectorAll('.plan-groups .group-summary').length };
+  })()`);
+  check(tech.closed, "Technical details are closed until requested");
+  check(tech.tables >= 1 && tech.nowCol && tech.groups === 3 && tech.checks >= 10, "Technical details: spec comparison, Core/Power/Fit and every check", tech);
+  check(tech.sources.length >= 3 && tech.sources.every((u) => /^https:\/\//.test(u)), "Technical details link to the manufacturer sources", tech.sources.length);
+  await b.ev("(() => { const c = T.qa('#upgrade-plans .plan').find(p => p.dataset.kind === 'platform'); c.querySelector('details.plan-tech').scrollIntoView(); return 1; })()");
+  await sleep(250);
+  await shot("plans-desktop-technical", { full: false });
+
+  // Appearance preference: with no graphics card, every catalog card is a candidate.
+  const look = await b.ev(`(async () => {
+    T.choose('choose-gpu', '__none'); T.radio('upgrade-scope', 'drop-in');
+    T.tick('upgrade-target', 'cpu', false); T.tick('upgrade-target', 'gpu');
+    T.choose('pref-finish', 'white'); T.radio('upgrade-priority', 'appearance');
+    const plans = ${planInfo};
+    return { first: plans[0] && plans[0].text, n: plans.length, kinds: plans.map(p => p.roles.join('+')) };
+  })()`);
+  check(look.n >= 1 && /Matches your appearance preference/.test(look.first || "") && /white/.test(look.first || ""), "Appearance priority puts a documented white card first", look.kinds);
+  const slowRes = await b.ev(`(async () => { T.tick('upgrade-target', 'gpu', false); T.tick('upgrade-slow', 'games'); T.radio('upgrade-priority', 'performance'); const p = ${planInfo}; return p.map(x => x.roles[0]); })()`);
+  check(slowRes.length >= 1 && slowRes.every((r) => ["gpu", "cpu"].includes(r.replace("*", ""))), "'Games feel slow' looks at the graphics card and processor", slowRes);
+
+  // Start over clears preferences and prices
+  const cleared = await b.ev(`(() => { T.reset(); return { targets: T.qa('input[name=upgrade-target]:checked').length, slow: T.qa('input[name=upgrade-slow]:checked').length,
+    finish: T.q('#pref-finish').value, budget: T.q('#pref-budget').value, status: T.q('#upgrade-plans').dataset.status }; })()`);
+  check(cleared.targets === 0 && cleared.slow === 0 && cleared.finish === "" && cleared.budget === "" && cleared.status === "need-parts", "Start over clears the upgrade preferences too", cleared);
+
+  // Layouts
+  for (const [name, w, h] of [["tablet", 820, 1180], ["mobile", 390, 844]]) {
+    await b.viewport(w, h);
+    await load();
+    await b.ev(`(() => { ${AM4} T.tick('upgrade-target', 'cpu'); T.radio('upgrade-scope', 'platform'); return 1; })()`);
+    await settle();
+    const lay = await b.ev(`(() => ({ sw: document.documentElement.scrollWidth, cols: getComputedStyle(document.querySelector('.upgrade-layout')).gridTemplateColumns.split(' ').length, plans: T.qa('#upgrade-plans .plan').length }))()`);
+    check(lay.sw <= w && lay.cols === 1 && lay.plans >= 1, `${name}: plans in one column without horizontal overflow`, lay);
+    await b.ev("document.getElementById('upgrade-plans').scrollIntoView(); document.getElementById('mobile-bar').style.visibility = 'hidden'; 1");
+    await sleep(250);
+    await shot(`plans-${name}-viewport`, { full: false });
+    await b.ev("document.getElementById('mobile-bar').style.visibility = ''; 1");
+  }
+  await b.viewport(1440, 900);
+  await load();
+  await b.ev(`(() => { ${AM4} T.tick('upgrade-target', 'cpu'); T.radio('upgrade-scope', 'platform'); return 1; })()`);
+  await settle();
+  await b.ev("(() => { const r = document.getElementById('results'); r.style.position = 'static'; r.style.maxHeight = 'none'; r.style.overflow = 'visible'; document.querySelector('.upgrade-form').style.position = 'static'; return 1; })()");
+  await shot("plans-desktop-full", { full: true });
+
+  // ---------- 10. Privacy and safety ----------
   const origin = new URL(server.url).origin;
   const offsite = [...new Set(b.requests)].filter((u) => !u.startsWith(origin) && !/^(data|about|blob):/.test(u));
   check(offsite.length === 0, "No requests to other sites (manufacturer links are never fetched)", offsite.length ? offsite.join(", ") : `${b.requests.length} requests, all same-origin`);

@@ -6,7 +6,7 @@ and planning upgrades.
 > **Status:** the live homepage is a preview. Its interactive demos use fictional sample
 > parts or the visitor's own inputs, not real product, price or compatibility data.
 > Phase 2, the real compatibility engine, is in development: the compatibility finder page
-> (`public/finder/`) works locally but isn't released yet. See
+> (`public/finder/`), with upgrade plans, works locally but isn't released yet. See
 > [docs/phase-2-technical-plan.md](docs/phase-2-technical-plan.md).
 
 ## Repository layout
@@ -53,7 +53,7 @@ node tools/validate-data.js            # hardware catalog: schema, sources, date
 node --test "tests/**/*.test.js"       # unit tests (engine, rules, BIOS, schema, tooling)
 node tools/release-check.js            # deployment and publishing rules
 node tools/browser-smoke.js            # homepage browser, accessibility and header checks (uses local Chrome or Edge)
-node tools/finder-browser-test.js      # finder page: selection, manual entry, conflicts, accessibility, layouts
+node tools/finder-browser-test.js      # finder page: selection, manual entry, conflicts, upgrade plans, accessibility, layouts
 node tools/schema-doc.js               # regenerate docs/data-schema.md after schema changes
 node tools/source-report.js            # regenerate the source tables in docs/catalog-source-report.md after data changes
 ```
