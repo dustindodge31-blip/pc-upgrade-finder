@@ -1,0 +1,167 @@
+// Release and deployment validation for PC Upgrade Finder.
+// Development only. Not part of the website. No dependencies.
+//
+// Usage:
+//   node tools/release-check.js                 normal mode: only public/ holds site files
+//   node tools/release-check.js --transitional  transitional release: repository root must hold an
+//                                               exact mirror of public/ (see docs/phase-2-technical-plan.md, section 2)
+//   node tools/release-check.js --repo <dir>    check another checkout (used by the checker's own tests)
+//
+// Exit code 0 when every check passes, 1 otherwise.
+
+import { readFile, readdir, stat } from "node:fs/promises";
+import { join, relative, resolve, dirname, extname, posix, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const args = process.argv.slice(2);
+const TRANSITIONAL = args.includes("--transitional");
+const repoArg = args.indexOf("--repo");
+const REPO = resolve(repoArg !== -1 ? args[repoArg + 1] : join(dirname(fileURLToPath(import.meta.url)), ".."));
+const PUBLIC = join(REPO, "public");
+
+// Site files a stray root-level copy would expose under the old Cloudflare setting (output dir = repository root).
+const ROOT_SITE_ENTRIES = ["index.html", "404.html", "favicon.svg", "_headers", "assets", "finder", "data"];
+const REQUIRED_PUBLIC = ["index.html", "404.html", "_headers", "favicon.svg"];
+const FORBIDDEN_DIRS = new Set(["tests", "tools", "docs", "node_modules", ".git", ".github", "scratch"]);
+const FORBIDDEN_FILE = /(^\.|\.md$|\.test\.js$|\.log$|^package(-lock)?\.json$|^\.env)/i;
+
+const results = [];
+const pass = (name, detail = "") => results.push({ ok: true, name, detail });
+const fail = (name, detail) => results.push({ ok: false, name, detail });
+
+async function exists(p) { try { await stat(p); return true; } catch { return false; } }
+
+async function walk(dir, base = dir) {
+  const out = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...(await walk(full, base)));
+    else out.push(relative(base, full).split(sep).join("/"));
+  }
+  return out;
+}
+
+// ---------- 1. public/ exists with the required files ----------
+if (!(await exists(PUBLIC))) {
+  fail("public/ folder exists", "missing " + PUBLIC);
+  report();
+}
+const files = await walk(PUBLIC);
+const missing = REQUIRED_PUBLIC.filter((f) => !files.includes(f));
+missing.length ? fail("Required public files", "missing: " + missing.join(", ")) : pass("Required public files", REQUIRED_PUBLIC.join(", "));
+
+// ---------- 2. nothing development-only is published ----------
+const forbidden = files.filter((f) => {
+  const parts = f.split("/");
+  if (f === "_headers" || f === "_redirects") return false;
+  return parts.slice(0, -1).some((p) => FORBIDDEN_DIRS.has(p)) || FORBIDDEN_FILE.test(parts.at(-1));
+});
+forbidden.length ? fail("No development files in public/", forbidden.join(", ")) : pass("No development files in public/", files.length + " files scanned");
+
+// ---------- 3. every local reference resolves inside public/ ----------
+const textFiles = files.filter((f) => [".html", ".css", ".js", ".json", ".svg"].includes(extname(f)));
+const contents = Object.fromEntries(await Promise.all(textFiles.map(async (f) => [f, await readFile(join(PUBLIC, f), "utf8")])));
+
+function resolveRef(fromFile, ref) {
+  const clean = ref.split("#")[0].split("?")[0];
+  if (!clean) return null;
+  let target = clean.startsWith("/") ? clean.slice(1) : posix.normalize(posix.join(posix.dirname(fromFile), clean));
+  if (target.startsWith("..")) return { outside: true, target };
+  if (target === "" || target === "." || target.endsWith("/")) target = posix.join(target, "index.html");
+  return { target };
+}
+
+const broken = [];
+const external = [];
+for (const [f, text] of Object.entries(contents)) {
+  const refs = [];
+  if (f.endsWith(".html")) for (const m of text.matchAll(/\s(?:href|src)\s*=\s*"([^"]*)"/gi)) refs.push(m[1]);
+  if (f.endsWith(".css")) for (const m of text.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/gi)) refs.push(m[1]);
+  for (const ref of refs) {
+    if (/^(https?:)?\/\//i.test(ref)) { external.push(`${f}: ${ref}`); continue; }
+    if (/^(mailto:|tel:|data:|#)/i.test(ref)) continue;
+    const r = resolveRef(f, ref);
+    if (!r) continue;
+    if (r.outside || !files.includes(r.target)) broken.push(`${f} -> ${ref}`);
+  }
+  // Any other absolute URL in page code or styles is an external dependency.
+  if (/\.(html|css|js)$/.test(f)) {
+    for (const m of text.matchAll(/https?:\/\/[^\s"'<>)]+/gi)) {
+      if (!f.endsWith(".svg") && !/^http:\/\/www\.w3\.org\//.test(m[0])) external.push(`${f}: ${m[0]}`);
+    }
+  }
+}
+broken.length ? fail("Local references resolve inside public/", broken.join("; ")) : pass("Local references resolve inside public/");
+const uniqueExternal = [...new Set(external)];
+uniqueExternal.length ? fail("No external URLs in pages, scripts or styles", uniqueExternal.join("; ")) : pass("No external URLs in pages, scripts or styles");
+
+// ---------- 4. in-page anchors point at existing ids ----------
+const badAnchors = [];
+for (const [f, text] of Object.entries(contents)) {
+  if (!f.endsWith(".html")) continue;
+  const ids = new Set([...text.matchAll(/\sid\s*=\s*"([^"]+)"/gi)].map((m) => m[1]));
+  for (const m of text.matchAll(/\shref\s*=\s*"#([^"]+)"/gi)) if (!ids.has(m[1])) badAnchors.push(`${f}#${m[1]}`);
+}
+badAnchors.length ? fail("In-page anchors have targets", badAnchors.join(", ")) : pass("In-page anchors have targets");
+
+// ---------- 5. basic HTML document requirements ----------
+const htmlProblems = [];
+for (const [f, text] of Object.entries(contents)) {
+  if (!f.endsWith(".html")) continue;
+  if (!/^<!DOCTYPE html>/i.test(text.trimStart())) htmlProblems.push(f + ": doctype");
+  if (!/<html[^>]*\slang="[a-z-]+"/i.test(text)) htmlProblems.push(f + ": lang");
+  if (!/<meta charset="utf-8"/i.test(text)) htmlProblems.push(f + ": charset");
+  if (!/<meta name="viewport"/i.test(text)) htmlProblems.push(f + ": viewport");
+  if (!/<title>[^<]+<\/title>/i.test(text)) htmlProblems.push(f + ": title");
+  if (/\sstyle\s*=\s*"/i.test(text)) htmlProblems.push(f + ": inline style attribute (blocked by CSP)");
+  if (/<script(?![^>]*\ssrc=)[^>]*>/i.test(text)) htmlProblems.push(f + ": inline script (blocked by CSP)");
+}
+htmlProblems.length ? fail("HTML documents well-formed for the CSP", htmlProblems.join("; ")) : pass("HTML documents well-formed for the CSP");
+
+// ---------- 6. _headers ----------
+const headersText = await readFile(join(PUBLIC, "_headers"), "utf8").catch(() => "");
+const hp = [];
+if (/interest-cohort/i.test(headersText)) hp.push("contains obsolete interest-cohort");
+if (!/^\/\*\s*$/m.test(headersText)) hp.push("no /* rule");
+for (const h of ["Content-Security-Policy", "X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy"]) {
+  if (!new RegExp("^\\s+" + h + ":", "mi").test(headersText)) hp.push("missing " + h);
+}
+const csp = (headersText.match(/^\s+Content-Security-Policy:\s*(.+)$/mi) || [])[1] || "";
+if (/https?:|\*\.|'unsafe-inline'|'unsafe-eval'/i.test(csp)) hp.push("CSP allows external or unsafe sources: " + csp);
+hp.length ? fail("_headers security headers", hp.join("; ")) : pass("_headers security headers", "CSP self-only, interest-cohort absent");
+
+// ---------- 7. repository root vs. deployment mode ----------
+const rootSite = [];
+for (const e of ROOT_SITE_ENTRIES) if (await exists(join(REPO, e))) rootSite.push(e);
+
+if (!TRANSITIONAL) {
+  rootSite.length
+    ? fail("No site files at repository root", "found " + rootSite.join(", ") + " (run with --transitional only for the transitional release)")
+    : pass("No site files at repository root", "public/ is the only site source");
+} else {
+  // Root must be an exact mirror of public/ so the old setting (output dir = root) serves the same site.
+  const diffs = [];
+  for (const f of files) {
+    const a = await readFile(join(PUBLIC, f)).catch(() => null);
+    const b = await readFile(join(REPO, f)).catch(() => null);
+    if (!b) diffs.push("missing at root: " + f);
+    else if (!a.equals(b)) diffs.push("differs: " + f);
+  }
+  for (const e of rootSite) {
+    const p = join(REPO, e);
+    const isDir = (await stat(p)).isDirectory();
+    const list = isDir ? (await walk(p)).map((x) => e + "/" + x) : [e];
+    for (const x of list) if (!files.includes(x)) diffs.push("extra at root: " + x);
+  }
+  diffs.length ? fail("Transitional root mirror matches public/", diffs.join("; ")) : pass("Transitional root mirror matches public/", files.length + " files identical");
+}
+
+report();
+
+function report() {
+  const width = Math.max(...results.map((r) => r.name.length), 10);
+  for (const r of results) console.log(`${r.ok ? "PASS" : "FAIL"}  ${r.name.padEnd(width)}  ${r.detail}`);
+  const failed = results.filter((r) => !r.ok).length;
+  console.log(`\n${results.length - failed}/${results.length} checks passed${TRANSITIONAL ? " (transitional mode)" : ""}.`);
+  process.exit(failed ? 1 : 0);
+}

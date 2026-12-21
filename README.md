@@ -1,35 +1,61 @@
 # PC Upgrade Finder
 
-Static homepage for PC Upgrade Finder, a planned tool for checking CPU / GPU / RAM
-compatibility, power supply requirements and budget-aware upgrade paths.
+Static website for PC Upgrade Finder, a tool for checking PC hardware compatibility
+and planning upgrades.
 
-> **Status:** preview. The recommendation engine is not built yet. Every interactive
-> demo on the page uses fictional sample parts or the visitor's own inputs. None of it
-> is real product, price or compatibility data.
+> **Status:** the live homepage is a preview. Its interactive demos use fictional sample
+> parts or the visitor's own inputs, not real product, price or compatibility data.
+> Phase 2, the real compatibility engine, is in development. See
+> [docs/phase-2-technical-plan.md](docs/phase-2-technical-plan.md).
 
-## Structure
+## Repository layout
 
 ```
-index.html            Homepage
-404.html              Not-found page (served automatically by Cloudflare Pages)
-favicon.svg           Brand mark / favicon
-_headers              Cloudflare Pages security and cache headers
-assets/css/styles.css All styles (no framework)
-assets/js/main.js     Nav, tabs and demo logic (no dependencies, no network calls)
+public/                  The website: the only folder that is published
+  index.html             Homepage
+  404.html               Not-found page (served automatically by Cloudflare Pages)
+  favicon.svg            Brand mark / favicon
+  _headers               Cloudflare Pages security and cache headers
+  assets/css/styles.css  Styles (no framework)
+  assets/js/main.js      Homepage script (no dependencies, no network calls)
+
+tests/                   Node.js tests (development only, never published)
+tools/                   Release checks, browser smoke test, local server (development only)
+docs/                    Plans and data reports (development only)
 ```
 
-Plain HTML, CSS and JavaScript, with no build step, frameworks, external fonts, APIs or trackers.
+Plain HTML, CSS and JavaScript. No build step, frameworks, external fonts, APIs, ads or trackers.
+Visitors never need Node.js; it's used only for local development checks.
 
 ## Preview locally
 
-Any static file server works. From the repository root:
+Serve the `public/` folder. The bundled server applies `_headers` and the 404 page the way
+Cloudflare Pages does:
 
 ```sh
-python -m http.server 8080
-# then open http://localhost:8080
+node tools/lib/static-server.js public 8080
+# or, without header emulation:
+python -m http.server 8080 --directory public
 ```
+
+Then open http://localhost:8080.
+
+## Checks (Node.js 22 or later, no dependencies to install)
+
+```sh
+node tools/release-check.js            # deployment and publishing rules
+node --test "tests/**/*.test.js"       # unit tests
+node tools/browser-smoke.js            # browser, accessibility and header checks (uses local Chrome or Edge)
+```
+
+`browser-smoke.js` also accepts `--url <deployed site>` and `--compare <baseline screenshot folder>`.
 
 ## Deploy (Cloudflare Pages)
 
 - Build command: *(none)*
-- Build output directory: `/` (repository root)
+- Build output directory: **`public`** once the Phase 2 migration is complete. Until then the
+  production project still publishes the repository root.
+
+Don't change the Cloudflare setting on its own: follow the transitional migration in
+section 2.3 of the [technical plan](docs/phase-2-technical-plan.md), which keeps the site
+online under both settings.
