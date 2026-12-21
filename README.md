@@ -18,8 +18,10 @@ public/                  The website: the only folder that is published
   _headers               Cloudflare Pages security and cache headers
   assets/css/styles.css  Styles (no framework)
   assets/js/main.js      Homepage script (no dependencies, no network calls)
+  assets/js/finder/      Compatibility engine (browser + Node; no DOM or network in the logic)
+  data/catalog/          Hardware catalog JSON (manufacturer-sourced; empty until stage 3)
 
-tests/                   Node.js tests (development only, never published)
+tests/                   Node.js tests and synthetic fixtures (development only, never published)
 tools/                   Release checks, browser smoke test, local server (development only)
 docs/                    Plans and data reports (development only)
 ```
@@ -43,9 +45,11 @@ Then open http://localhost:8080.
 ## Checks (Node.js 22 or later, no dependencies to install)
 
 ```sh
+node tools/validate-data.js            # hardware catalog: schema, sources, dates, conflicts
+node --test "tests/**/*.test.js"       # unit tests (engine, rules, BIOS, schema, tooling)
 node tools/release-check.js            # deployment and publishing rules
-node --test "tests/**/*.test.js"       # unit tests
 node tools/browser-smoke.js            # browser, accessibility and header checks (uses local Chrome or Edge)
+node tools/schema-doc.js               # regenerate docs/data-schema.md after schema changes
 ```
 
 `browser-smoke.js` also accepts `--url <deployed site>` and `--compare <baseline screenshot folder>`.

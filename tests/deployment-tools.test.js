@@ -67,7 +67,7 @@ test("release check passes on a valid public/ site", async () => {
   try {
     const r = runCheck(repo);
     assert.equal(r.code, 0, r.out);
-    assert.match(r.out, /8\/8 checks passed/);
+    assert.match(r.out, /9\/9 checks passed/);
   } finally { await rm(repo, { recursive: true, force: true }); }
 });
 
@@ -134,6 +134,41 @@ test("transitional mode fails when the root copy differs, is missing a file, or 
     await rm(join(repo, "favicon.svg"));
     await writeFile(join(repo, "assets", "stale.js"), "");
   }, /FAIL\s+Transitional root mirror(?=.*differs: assets\/site\.css)(?=.*missing at root: favicon\.svg)(?=.*extra at root: assets\/stale\.js)/, ["--transitional"]));
+
+// ---------- data files: source URLs are references only ----------
+const catalogWith = (entries) => JSON.stringify({ schemaVersion: 1, kind: "cpu", entries });
+const sourced = (url, extra = {}) => ({ id: "amd-test", sources: [{ id: "s1", url }], ...extra });
+
+test("data files: https source references are allowed", async () => {
+  const repo = await fixture(async (r, pub) => {
+    await mkdir(join(pub, "data"), { recursive: true });
+    await writeFile(join(pub, "data", "cpus.json"), catalogWith([sourced("https://www.amd.com/en/products/x")]));
+  });
+  try {
+    const r = runCheck(repo);
+    assert.equal(r.code, 0, r.out);
+    assert.match(r.out, /1 files, 1 reference URLs/);
+  } finally { await rm(repo, { recursive: true, force: true }); }
+});
+
+test("data files: URLs outside source references fail", () =>
+  expectFailure(async (r, pub) => {
+    await mkdir(join(pub, "data"), { recursive: true });
+    await writeFile(join(pub, "data", "cpus.json"), catalogWith([sourced("https://www.amd.com/a", { image: "https://cdn.amd.com/x.png" })]));
+  }, /FAIL\s+Data files.*URL outside a source reference at \$\.entries\[0\]\.image/));
+
+test("data files: non-https, script URLs, invalid JSON and synthetic data fail", () =>
+  expectFailure(async (r, pub) => {
+    await mkdir(join(pub, "data"), { recursive: true });
+    await writeFile(join(pub, "data", "a.json"), catalogWith([sourced("http://www.amd.com/a")]));
+    await writeFile(join(pub, "data", "b.json"), catalogWith([sourced("javascript:alert(1)")]));
+    await writeFile(join(pub, "data", "c.json"), "{ not json");
+    await writeFile(join(pub, "data", "d.json"), catalogWith([sourced("https://example.invalid/x", { synthetic: true })]));
+  }, /FAIL\s+Data files(?=.*must use https)(?=.*b\.json: source reference must use https)(?=.*c\.json: invalid JSON)(?=.*synthetic test data)(?=.*placeholder or test domain)/));
+
+test("pages and scripts still may not contain external URLs", () =>
+  expectFailure((r, pub) => writeFile(join(pub, "assets", "x.js"), 'fetch("https://api.example.net/prices");'),
+    /FAIL\s+No external URLs.*assets\/x\.js: https:\/\/api\.example\.net/));
 
 // ---------- static server ----------
 test("parseHeadersFile reads path rules and headers", () => {

@@ -89,8 +89,10 @@ await new Promise((r, j) => { ws.addEventListener("open", r); ws.addEventListene
 let msgId = 0;
 const pending = new Map();
 const problems = [];
+const requests = [];
 ws.addEventListener("message", (e) => {
   const m = JSON.parse(e.data);
+  if (m.method === "Network.requestWillBeSent") requests.push(m.params.request.url);
   if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
   if (m.method === "Runtime.exceptionThrown") problems.push("exception: " + (m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text));
   if (m.method === "Runtime.consoleAPICalled" && ["error", "warning", "assert"].includes(m.params.type))
@@ -127,6 +129,7 @@ async function screenshot(name, full = true) {
 await send("Runtime.enable");
 await send("Log.enable");
 await send("Page.enable");
+await send("Network.enable");
 
 try {
   // ---------- 1. Layout + screenshots at each viewport (reduced motion for deterministic images) ----------
@@ -270,10 +273,33 @@ try {
   check(stops.length > 20, "Keyboard: page reachable by Tab", stops.length + " focus stops");
   check(noIndicator.length === 0, "Keyboard: every focus stop shows a focus indicator", noIndicator.join(", "));
 
-  // ---------- 5. Console must be clean across everything above ----------
+  // ---------- 5. Compatibility engine runs in the browser under the site's CSP ----------
+  await viewport(1280, 900);
+  await open("/");
+  const engine = await ev(`(async () => {
+    const [e, m, d] = await Promise.all([import('/assets/js/finder/engine.js'), import('/assets/js/finder/model.js'), import('/assets/js/finder/data.js')]);
+    const catalog = await d.loadCatalog();
+    const build = m.createBuild({
+      cpu: m.userPart('cpu', { socket: 'AM5', integratedGraphics: false }),
+      motherboard: m.userPart('motherboard', { socket: 'AM4' }),
+      gpu: m.noGpu()
+    });
+    const r = e.evaluateBuild(build);
+    return { catalogSize: catalog.size, checks: r.checks.length, socket: r.checks[0].label, display: r.checks.find(c => c.id === 'display-output').status, verdict: r.verdict.status, groups: r.groups.map(g => g.id).join(',') };
+  })()`);
+  check(engine.checks === 17 && engine.groups === "core,power,fit", "Engine loads in the browser (17 checks, 3 groups)", JSON.stringify(engine));
+  check(engine.socket === "Incompatible · based on your entries" && engine.display === "incompatible" && engine.verdict === "incompatible", "Engine evaluates a visitor-entered build in the browser", `${engine.socket}; verdict ${engine.verdict}`);
+  check(Number.isInteger(engine.catalogSize), "Catalog JSON loads from the same site", `${engine.catalogSize} entries`);
+
+  // ---------- 6. Every request stays on this site ----------
+  const origin = new URL(BASE).origin;
+  const offsite = [...new Set(requests)].filter((u) => !u.startsWith(origin) && !/^(data|about|blob):/.test(u));
+  check(offsite.length === 0, "No requests to other sites", offsite.length ? offsite.join(", ") : `${requests.length} requests, all same-origin`);
+
+  // ---------- 7. Console must be clean across everything above ----------
   check(problems.length === 0, "No console errors, warnings, CSP violations or exceptions", problems.join(" || "));
 
-  // ---------- 6. Optional pixel comparison with a baseline ----------
+  // ---------- 8. Optional pixel comparison with a baseline ----------
   if (COMPARE) {
     await viewport(800, 600);
     await send("Page.navigate", { url: "about:blank" });

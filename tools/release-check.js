@@ -130,7 +130,37 @@ const csp = (headersText.match(/^\s+Content-Security-Policy:\s*(.+)$/mi) || [])[
 if (/https?:|\*\.|'unsafe-inline'|'unsafe-eval'/i.test(csp)) hp.push("CSP allows external or unsafe sources: " + csp);
 hp.length ? fail("_headers security headers", hp.join("; ")) : pass("_headers security headers", "CSP self-only, interest-cohort absent");
 
-// ---------- 7. repository root vs. deployment mode ----------
+// ---------- 7. data files: valid JSON; URLs only as source references; no synthetic data ----------
+// Catalog entries cite manufacturer pages as reference information. Those URLs may only appear
+// as sources[n].url values (shown to people as links, never fetched), must use https, and may not
+// appear anywhere else in data files. Pages, scripts and styles may contain no external URLs at all (check 3).
+const dataProblems = [];
+let referenceUrls = 0;
+for (const f of files.filter((x) => x.endsWith(".json"))) {
+  let json;
+  try { json = JSON.parse(contents[f]); } catch (e) { dataProblems.push(`${f}: invalid JSON (${e.message})`); continue; }
+  const walkJson = (node, path) => {
+    if (typeof node === "string") {
+      if (/^[a-z][a-z0-9+.-]*:/i.test(node) && /^(https?|ftp|wss?|data|javascript):/i.test(node)) {
+        const isSourceRef = /\.sources\[\d+\]\.url$/.test(path);
+        if (!isSourceRef) dataProblems.push(`${f}: URL outside a source reference at ${path}`);
+        else if (!/^https:\/\//i.test(node)) dataProblems.push(`${f}: source reference must use https at ${path}`);
+        else referenceUrls++;
+      }
+      if (/example\.(invalid|com|org|net)\b/i.test(node)) dataProblems.push(`${f}: placeholder or test domain at ${path}`);
+    } else if (Array.isArray(node)) node.forEach((x, i) => walkJson(x, `${path}[${i}]`));
+    else if (node && typeof node === "object") for (const [k, v] of Object.entries(node)) {
+      if (k === "synthetic") dataProblems.push(`${f}: synthetic test data at ${path}.${k}`);
+      walkJson(v, `${path}.${k}`);
+    }
+  };
+  walkJson(json, "$");
+}
+dataProblems.length
+  ? fail("Data files: JSON valid, URLs only as source references", dataProblems.join("; "))
+  : pass("Data files: JSON valid, URLs only as source references", `${files.filter((x) => x.endsWith(".json")).length} files, ${referenceUrls} reference URLs`);
+
+// ---------- 8. repository root vs. deployment mode ----------
 const rootSite = [];
 for (const e of ROOT_SITE_ENTRIES) if (await exists(join(REPO, e))) rootSite.push(e);
 

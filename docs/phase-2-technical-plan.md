@@ -1,6 +1,6 @@
 # PC Upgrade Finder: Phase 2 technical plan
 
-**Status:** revision 3, 2026-12-21. Approved, with two corrections: the power calculations (section 5.1) and the Cloudflare migration (section 2.3). Stage 1 (Foundation) is complete on the local `phase-2-engine` branch. Stage 2 hasn't started.
+**Status:** revision 4, 2026-12-21. Approved. Stages 1 (Foundation) and 2 (Engine core) are complete on the local `phase-2-engine` branch. Stage 3 hasn't started. The PSU estimate methodology awaits approval: see [psu-estimate-proposal.md](psu-estimate-proposal.md).
 
 **Scope:** a working compatibility and upgrade recommendation engine for AMD AM4/AM5 systems. It runs entirely in the browser on local JSON data, is served from Cloudflare Pages as a static site, and uses no paid APIs, accounts, ads, tracking or external data services.
 
@@ -215,6 +215,13 @@ Each group uses the same rules, so a visitor can see "Core platform: Compatible 
 
 ### 4.2 Kind-specific fields
 
+> **Authoritative reference:** [data-schema.md](data-schema.md), generated from `schema.js`. Stage 2 refined a few fields from the lists below:
+> - CPU power connectors are counts `{ eps8, eps4 }`.
+> - GPU PSU figures are `psuGuidance { watts, kind, wording, appliesTo }`, and `required12v2x6RatingW` was added.
+> - PSU connectors are `{ eps8, pcie8, cable12v2x6: [{ count, ratedW }] }`.
+> - MSI boards carry `biosBoardCode`.
+> - Cases can give `maxGpuSlots`, and coolers can be `boxed`.
+
 **CPU**
 
 | Field | Notes |
@@ -329,15 +336,11 @@ The card maker's published PSU figure for the **exact card model** is the primar
 | PSU wattage < a figure the maker publishes as **recommended** | **Needs Verification**. Shows the gap and says the figure is the manufacturer's recommendation for a typical system, not a measured requirement. |
 | PSU wattage < a figure the card or PSU maker explicitly publishes as a **minimum requirement** for this exact model | **Incompatible**, quoting the manufacturer's wording |
 | The only figure is for a different model (for example the GPU vendor's reference card rather than this partner card) | Treated as no figure (next row) |
-| No applicable manufacturer figure | **Needs Verification**, with a labeled estimate (below). An estimate never produces Compatible or Incompatible. |
+| No applicable manufacturer figure | **Needs Verification**, with reference figures only (below). Never Compatible or Incompatible. |
 
-**Estimates.** When there's no applicable figure, the page shows an **estimate**, never a requirement:
+**Estimates (stage 2 status).** No estimate formula is implemented. When there's no applicable manufacturer figure, rule 13 returns Needs Verification and lists the published CPU TDP and card board power as separate reference values, explicitly not added together.
 
-- the CPU's published default TDP (AMD), plus
-- the card's published board power (card maker), plus
-- a stated allowance for the rest of the system.
-
-Every input and assumption is listed on the page, including that TDP and board power aren't measurements of actual draw and that transient spikes aren't modeled. The allowance and any headroom factor are declared constants in one file and come to you for approval in stage 2. The Phase 1 40% rule is not reused, and the sum of TDP and board power is **not** treated as a proven minimum load.
+The proposed methodology, [psu-estimate-proposal.md](psu-estimate-proposal.md), recommends no calculated estimate in the first release, so no constants. It would instead show a labeled GPU-vendor reference figure plus the published ratings side by side, always as Needs Verification. The Phase 1 40% rule is not reused, and the sum of TDP and board power is **not** treated as a proven minimum load or as measured consumption.
 
 **When an electrical Incompatible is allowed.** Only on reliable, applicable manufacturer specifications:
 
@@ -476,7 +479,7 @@ No MSRP data is stored or shown.
   - `_headers` has no `interest-cohort` entry.
 - **`tools/browser-smoke.js`:** headless Chrome, as in Phase 1. It covers console errors, layout at 390, 820 and 1440 px, keyboard flow, labels and screenshots, for both `/` and `/finder/`.
 
-**Run with:** `node tools/validate-data.js && node --test "tests/**/*.test.js" && node tools/release-check.js && node tools/browser-smoke.js` (`validate-data.js` arrives in stage 2).
+**Run with:** `node tools/validate-data.js && node --test "tests/**/*.test.js" && node tools/release-check.js && node tools/browser-smoke.js`.
 
 ---
 
@@ -487,7 +490,7 @@ All work happens on the local `phase-2-engine` branch, one commit or more per st
 | Stage | Contents | Review gate |
 |---|---|---|
 | **1. Foundation ✅ done** | Removed `interest-cohort` from `_headers`. Moved public files into `public/` with `git mv` (homepage unchanged). Added `release-check.js`, `browser-smoke.js`, `transition-mirror.js`, the local Cloudflare-like server, and tests. Rehearsed the migration locally. README updated. | Your review of the stage 1 report |
-| **2. Engine core** | Data schema, validator, BIOS parsers, all 17 rules, verdict and group logic, tests with fixtures. Proposed constants for the labeled PSU estimate (section 5.1). | Your review of rule behavior and the estimate constants |
+| **2. Engine core ✅ done** | Data schema, validator, BIOS parsers, all 17 rules, verdict and group logic, tests with synthetic fixtures. The PSU estimate methodology is proposed in `docs/psu-estimate-proposal.md`; no estimate formula is implemented. | Your review of the stage 2 report and the PSU proposal |
 | **3. Catalog** | Research and populate the catalog; source and validation report; data change log | **Your data review: required before release** |
 | **4. Finder UI** | `/finder/` page: catalog parts and visitor entry, case and cooler forms, verdict, group summaries, evidence, Not-checked list, mobile and accessibility | Visual review |
 | **5. Recommendations** | Plans, co-replacements, priorities, appearance, scope, prices, explanations | Your review |
