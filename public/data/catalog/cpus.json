@@ -1,6 +1,701 @@
 {
-  "withdrawn": true,
-  "kind": "withdrawn",
-  "notice": "The PC Upgrade Finder catalog is temporarily unavailable. This file contains no hardware data.",
-  "entries": []
+  "schemaVersion": 1,
+  "kind": "cpu",
+  "entries": [
+    {
+      "id": "amd-ryzen-5-5600x",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 5 5600X",
+      "partNumbers": [
+        "100-100000065BOX",
+        "100-000000065",
+        "100-100000065MPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 5000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 6,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 12,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.7,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.6,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 32,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "AMD Wraith Stealth",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2020-11",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 5 5600X product specifications",
+          "url": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600x.html",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD lists \"Discrete Graphics Card Required\". Memory: \"Up to 3200 MT/s\"."
+      }
+    },
+    {
+      "id": "amd-ryzen-7-5800x3d",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 7 5800X3D",
+      "partNumbers": [
+        "100-100000651POF",
+        "100-000000651"
+      ],
+      "revision": null,
+      "series": "Ryzen 5000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 8,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 16,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.4,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.5,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 96,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 105,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "none",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2022-04",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 7 5800X3D product specifications",
+          "url": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800x3d.html",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Max memory speed: DDR4-3200 with 2 modules (1R or 2R); 4×1R DDR4-2933; 4×2R DDR4-2667. Thermal solution: \"Not Included\"."
+      }
+    },
+    {
+      "id": "amd-ryzen-9-5900x",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 9 5900X",
+      "partNumbers": [
+        "100-100000061WOF",
+        "100-000000061"
+      ],
+      "revision": null,
+      "series": "Ryzen 5000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 12,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 24,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.7,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.8,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 64,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 105,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "none",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2020-11",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 9 5900X product specifications",
+          "url": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5900x.html",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD lists \"Discrete Graphics Card Required\" and thermal solution \"Not Included\"."
+      }
+    },
+    {
+      "id": "amd-ryzen-5-7600",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 5 7600",
+      "partNumbers": [
+        "100-100001015BOX",
+        "100-000001015"
+      ],
+      "revision": null,
+      "series": "Ryzen 7000",
+      "specs": {
+        "socket": {
+          "v": "AM5",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR5"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 5200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 6,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 12,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.8,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 5.1,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 32,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": true,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "5.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "AMD Wraith Stealth",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2023-01",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 5 7600 product specifications",
+          "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Max memory speed: DDR5-5200 with 2 modules; DDR5-3600 with 4 modules. Graphics: AMD Radeon Graphics."
+      }
+    },
+    {
+      "id": "amd-ryzen-7-7800x3d",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 7 7800X3D",
+      "partNumbers": [
+        "100-100000910WOF",
+        "100-000000910"
+      ],
+      "revision": null,
+      "series": "Ryzen 7000",
+      "specs": {
+        "socket": {
+          "v": "AM5",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR5"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 5200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 8,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 16,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 4.2,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 5,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 96,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 120,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": true,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "5.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "none",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2023-04",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 7 7800X3D product specifications",
+          "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Max memory speed: DDR5-5200 with 2 modules; DDR5-3600 with 4 modules."
+      }
+    },
+    {
+      "id": "amd-ryzen-5-8600g",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 5 8600G",
+      "partNumbers": [
+        "100-100001237BOX",
+        "100-000001237",
+        "100-100001237MPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 8000",
+      "specs": {
+        "socket": {
+          "v": "AM5",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR5"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 5200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 6,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 12,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 4.3,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 5,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": true,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": null,
+        "launchDate": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 5 8600G product specifications",
+          "url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8600g.html",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.boxedCooler",
+          "specs.launchDate"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD gives the launch date only as \"Q1 2024\" (no month), and the page lists no thermal solution, so both are unknown. Graphics: AMD Radeon 760M. cTDP 45-65 W."
+      }
+    },
+    {
+      "id": "amd-ryzen-7-9700x",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 7 9700X",
+      "partNumbers": [
+        "100-100001404WOF",
+        "100-000001404"
+      ],
+      "revision": null,
+      "series": "Ryzen 9000",
+      "specs": {
+        "socket": {
+          "v": "AM5",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR5"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 5600,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 8,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 16,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.8,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 5.5,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 32,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": true,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "5.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "none",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2024-08",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 7 9700X product specifications",
+          "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700x.html",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Max memory speed: DDR5-5600 with 2 modules; DDR5-3600 with 4 modules."
+      }
+    },
+    {
+      "id": "amd-ryzen-7-9800x3d",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 7 9800X3D",
+      "partNumbers": [
+        "100-100001084WOF",
+        "100-000001084"
+      ],
+      "revision": null,
+      "series": "Ryzen 9000",
+      "specs": {
+        "socket": {
+          "v": "AM5",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR5"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 5600,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 8,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 16,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 4.7,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 5.2,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 96,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 120,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": true,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "5.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "none",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2024-11",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 7 9800X3D product specifications",
+          "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Max memory speed: DDR5-5600 with 2 modules; DDR5-3600 with 4 modules. AMD recommends a liquid cooler."
+      }
+    }
+  ]
 }

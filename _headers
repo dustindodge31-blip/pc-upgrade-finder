@@ -1,6 +1,4 @@
-# PC Upgrade Finder emergency fallback. Cloudflare Pages response headers (https://developers.cloudflare.com/pages/configuration/headers/)
-# Security headers are the release's. Only the Phase 1 assets are cached for an hour; placeholders keep
-# Cloudflare's default (revalidate every time), so restoring the release takes effect in browsers at once.
+# Cloudflare Pages response headers (https://developers.cloudflare.com/pages/configuration/headers/)
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -8,8 +6,5 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'
 
-/assets/css/styles.css
-  Cache-Control: public, max-age=3600
-
-/assets/js/main.js
+/assets/*
   Cache-Control: public, max-age=3600
