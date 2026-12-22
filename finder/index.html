@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compatibility Finder | PC Upgrade Finder</title>
+  <meta name="description" content="Check whether your processor, motherboard, memory, graphics card and power supply work together, using manufacturer specifications. Runs entirely in your browser.">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/finder.css">
+  <script src="../assets/js/main.js" defer></script>
+  <script type="module" src="../assets/js/finder/ui/app.js"></script>
+</head>
+<body class="finder-page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="PC Upgrade Finder home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3ab7ff"/>
+              <stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 6 54 18.5v27L32 58 10 45.5v-27Z" fill="none" stroke="url(#brandGrad)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M21 36l11-11 11 11" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 26v16" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">PC Upgrade <strong>Finder</strong></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="#upgrades">Upgrade plans</a></li>
+          <li><a href="#guide">How results work</a></li>
+          <li><a href="#coverage">Catalog coverage</a></li>
+          <li><a class="btn btn-primary btn-sm" href="#parts" aria-current="page">Compatibility finder</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="finder-hero" aria-labelledby="finder-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container">
+        <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Compatibility finder · early release</p>
+        <h1 id="finder-title" class="finder-title">Check what works <span class="text-gradient">with your PC.</span></h1>
+        <p class="finder-lede">
+          Choose the parts you have or plan to buy. Each check compares the manufacturers' published
+          specifications and tells you what's confirmed, what conflicts, and what you still need to verify.
+        </p>
+        <ul class="finder-promises" aria-label="About this tool">
+          <li><strong>Private:</strong> everything runs in your browser. Nothing you enter is sent or stored.</li>
+          <li><strong>Evidence-based:</strong> every result shows the specifications it used and where they came from.</li>
+          <li><strong>No guessing:</strong> when information is missing, the result says so.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container finder-layout">
+      <section class="finder-inputs" id="parts" aria-labelledby="parts-title">
+        <div class="panel-head">
+          <h2 id="parts-title" class="panel-title">Your parts</h2>
+          <p class="panel-lede">Start with the processor and motherboard, then add the rest. Results update as you go.</p>
+        </div>
+        <p class="notice coverage-notice" id="coverage-notice" role="note">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+          <span id="coverage-notice-text">The parts catalog is still small. If a part isn't listed, choose <strong>"isn't listed"</strong> and enter its details.</span>
+        </p>
+
+        <form id="finder-form" class="finder-form" novalidate>
+          <div id="part-cards" class="part-cards">
+            <p class="loading" id="parts-loading">Loading the parts catalog…</p>
+          </div>
+
+          <details class="optional-details card" id="optional-details">
+            <summary>
+              <span class="optional-title">Optional: case, CPU cooler and BIOS version</span>
+              <span class="optional-sub">Needed for the physical fit and BIOS checks</span>
+            </summary>
+            <div class="optional-body" id="optional-body"></div>
+          </details>
+
+          <div class="form-actions">
+            <button class="btn btn-ghost" type="button" id="reset-button">Start over</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="finder-results" id="results" aria-labelledby="results-title" tabindex="-1">
+        <div class="panel-head">
+          <h2 id="results-title" class="panel-title">Results</h2>
+        </div>
+        <div id="results-body" class="results-body">
+          <p class="loading">Loading…</p>
+        </div>
+        <noscript>
+          <p class="notice">The compatibility finder needs JavaScript. It runs entirely in your browser and sends nothing anywhere.</p>
+        </noscript>
+      </section>
+    </div>
+
+    <section class="section upgrades" id="upgrades" aria-labelledby="upgrades-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">Upgrade plans</p>
+          <h2 id="upgrades-title" class="section-title">Find an upgrade that fits</h2>
+          <p class="section-lede">
+            Based on the parts you entered above. Each plan lists every part you'd need, runs every check on the
+            upgraded PC, and says what still needs verifying. Prices are only the ones you enter.
+          </p>
+        </header>
+        <div class="upgrade-layout">
+          <div class="upgrade-prefs" id="upgrade-prefs"></div>
+          <div class="upgrade-plans" id="upgrade-plans" aria-live="off">
+            <p class="loading">Loading…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="guide" aria-labelledby="guide-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">How results work</p>
+          <h2 id="guide-title" class="section-title">Reading your results</h2>
+          <p class="section-lede">Every check gives one of four results. A part is never called compatible unless the evidence shows it.</p>
+        </header>
+        <div class="guide-grid">
+          <article class="guide-item card">
+            <span class="pill pill--compatible"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Compatible</span>
+            <p>The manufacturers' specifications show these parts work together for this check.</p>
+          </article>
+          <article class="guide-item card">
+            <span class="pill pill--incompatible"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7L7 17"/></svg>Incompatible</span>
+            <p>A documented conflict, such as a different CPU socket. "BIOS update required" means the parts can work together after updating the motherboard's BIOS.</p>
+          </article>
+          <article class="guide-item card">
+            <span class="pill pill--needs-verification"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7v6M12 16.5v.01"/></svg>Needs Verification</span>
+            <p>Something needed isn't published, isn't entered, or can't be compared reliably. The result says what to check.</p>
+          </article>
+          <article class="guide-item card">
+            <span class="pill pill--not-checked"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 12h10"/></svg>Not checked</span>
+            <p>A part this check needs hasn't been added yet.</p>
+          </article>
+        </div>
+        <div class="guide-columns">
+          <div class="guide-text">
+            <h3>Manufacturer data and your entries</h3>
+            <p>
+              Parts chosen from the catalog use specifications copied from the manufacturer's own pages and manuals.
+              Each value links to its source and shows the date it was checked. Details you type in yourself are
+              labelled <strong>"based on your entries"</strong>. The overall result stays <strong>Needs Verification</strong>
+              while any important check relies on them, so confirm those details before you buy.
+            </p>
+            <h3>What this tool doesn't do</h3>
+            <p>
+              It doesn't estimate your system's total power draw, rank or benchmark performance, show live prices,
+              or check storage, fans and front-panel connectors. Those are listed with every result. Prices in
+              upgrade plans are only the ones you type in. Manufacturers can update or correct their pages, so
+              each value shows the date it was checked. Product names are used only to identify parts.
+              PC Upgrade Finder isn't affiliated with any manufacturer or retailer.
+            </p>
+          </div>
+          <div class="guide-text">
+            <h3>A few terms</h3>
+            <dl class="terms">
+              <dt>Socket</dt><dd>The processor's connector on the motherboard. A processor only fits a board with the same socket (AM4 or AM5).</dd>
+              <dt>BIOS</dt><dd>The motherboard's built-in software. Newer processors often need a newer BIOS version.</dd>
+              <dt>PCIe power connector</dt><dd>The 6-pin or 8-pin (6+2) plug from the power supply that feeds a graphics card.</dd>
+              <dt>12V-2x6 (16-pin)</dt><dd>A single high-power graphics card connector, also known as 12VHPWR.</dd>
+              <dt>Daisy-chained cable</dt><dd>One power supply cable with two or more plugs on it. It isn't the same as separate cables.</dd>
+              <dt>CPU (EPS) power</dt><dd>The 8-pin or 4+4-pin power cable for the processor, near the top of the motherboard.</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="coverage" aria-labelledby="coverage-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">Catalog coverage</p>
+          <h2 id="coverage-title" class="section-title">What's in the catalog</h2>
+          <p class="section-lede">The catalog is small and growing. Every entry was checked against the manufacturer's own documentation.</p>
+        </header>
+        <div class="coverage card" id="coverage-body">
+          <p class="loading">Loading…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mobile-bar" id="mobile-bar" hidden>
+    <span class="mobile-bar-status" id="mobile-bar-status"></span>
+    <a class="btn btn-primary btn-sm" href="#results">See results</a>
+  </div>
+  <div class="visually-hidden" id="announcer" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand brand-sm" href="../" aria-label="PC Upgrade Finder home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M32 6 54 18.5v27L32 58 10 45.5v-27Z" fill="none" stroke="url(#brandGrad)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M21 36l11-11 11 11" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 26v16" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">PC Upgrade <strong>Finder</strong></span>
+      </a>
+      <p class="footer-note">
+        Early release. Results use manufacturers' published specifications and your own entries; always verify before you buy.
+        Not affiliated with any hardware manufacturer or retailer.
+      </p>
+      <p class="footer-copy">&copy; <span id="year">2026</span> PC Upgrade Finder</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1230 @@
+{
+  "schemaVersion": 1,
+  "kind": "motherboard",
+  "entries": [
+    {
+      "id": "asus-prime-b450m-a-ii",
+      "kind": "motherboard",
+      "manufacturer": "ASUS",
+      "model": "PRIME B450M-A II",
+      "partNumbers": [],
+      "revision": null,
+      "series": "ASUS",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s2"
+        },
+        "chipset": {
+          "v": "B450",
+          "src": "s1"
+        },
+        "formFactor": {
+          "v": "Micro-ATX",
+          "src": "s2"
+        },
+        "memoryType": {
+          "v": "DDR4",
+          "src": "s2"
+        },
+        "memoryModuleType": {
+          "v": "UDIMM",
+          "src": "s2"
+        },
+        "memorySlots": {
+          "v": 4,
+          "src": "s2"
+        },
+        "maxMemoryGB": {
+          "v": 128,
+          "src": "s2"
+        },
+        "maxMemoryPerSlotGB": null,
+        "eccSupport": null,
+        "cpuPowerConnectors": {
+          "v": {
+            "eps8": 1,
+            "eps4": 0
+          },
+          "src": "s2"
+        },
+        "secondaryCpuPower": {
+          "v": "not-applicable",
+          "src": "s2"
+        },
+        "primaryPcieSlot": {
+          "v": {
+            "gen": "3.0",
+            "lanes": 16
+          },
+          "src": "s2"
+        },
+        "biosFlashback": {
+          "v": true,
+          "src": "s2"
+        },
+        "biosVendorScheme": {
+          "v": "asus",
+          "src": "s3"
+        },
+        "biosBoardCode": null,
+        "stillReceivingBiosUpdates": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "ASUS",
+          "title": "ASUS PRIME B450M-A II tech specs",
+          "url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b450m-a-ii/techspec/",
+          "accessed": "2026-12-21"
+        },
+        {
+          "id": "s2",
+          "type": "manual-pdf",
+          "publisher": "ASUS",
+          "title": "PRIME B450M-A II user guide (E17196)",
+          "url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/PRIME_B450M-A_II/E17196_PRIME_B450M-A_II_UM_WEB.pdf",
+          "accessed": "2026-12-21"
+        },
+        {
+          "id": "s3",
+          "type": "cpu-support-list",
+          "publisher": "ASUS",
+          "title": "ASUS PRIME B450M-A II CPU support list",
+          "url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b450m-a-ii/helpdesk_cpu/?model2Name=PRIME-B450M-A-II",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "cpuSupport": {
+        "src": "s3",
+        "listCheckedOn": "2026-12-21",
+        "entries": [
+          {
+            "cpuId": "amd-ryzen-5-5600x",
+            "minBios": "2409",
+            "listedAs": [
+              "2409"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5800x3d",
+            "minBios": "3211",
+            "listedAs": [
+              "3211"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-9-5900x",
+            "minBios": "2409",
+            "listedAs": [
+              "2409"
+            ],
+            "notes": null
+          }
+        ]
+      },
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.maxMemoryPerSlotGB",
+          "specs.eccSupport",
+          "specs.biosBoardCode",
+          "specs.stillReceivingBiosUpdates"
+        ],
+        "reverifyWindowMonths": 6,
+        "flags": [],
+        "notes": "The manual (E17196) predates Ryzen 5000 support and lists only 1st-3rd Gen Ryzen; the current spec page and CPU support list add Ryzen 5000 Series. Manual: \"mATX Form Factor\", \"Ensure to connect the 8-pin power plug.\", \"*ECC memory (ECC mode) support varies by CPU\" (ECC recorded as unknown)."
+      }
+    },
+    {
+      "id": "asus-tuf-gaming-b550-plus",
+      "kind": "motherboard",
+      "manufacturer": "ASUS",
+      "model": "TUF GAMING B550-PLUS",
+      "partNumbers": [],
+      "revision": null,
+      "series": "ASUS",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "chipset": {
+          "v": "AMD B550",
+          "src": "s1"
+        },
+        "formFactor": {
+          "v": "ATX",
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "DDR4",
+          "src": "s1"
+        },
+        "memoryModuleType": {
+          "v": "UDIMM",
+          "src": "s1"
+        },
+        "memorySlots": {
+          "v": 4,
+          "src": "s1"
+        },
+        "maxMemoryGB": {
+          "v": 128,
+          "src": "s1"
+        },
+        "maxMemoryPerSlotGB": null,
+        "eccSupport": null,
+        "cpuPowerConnectors": {
+          "v": {
+            "eps8": 1,
+            "eps4": 0
+          },
+          "src": "s2"
+        },
+        "secondaryCpuPower": {
+          "v": "not-applicable",
+          "src": "s2"
+        },
+        "primaryPcieSlot": {
+          "v": {
+            "gen": "4.0",
+            "lanes": 16
+          },
+          "src": "s1"
+        },
+        "biosFlashback": {
+          "v": true,
+          "src": "s1"
+        },
+        "biosVendorScheme": {
+          "v": "asus",
+          "src": "s3"
+        },
+        "biosBoardCode": null,
+        "stillReceivingBiosUpdates": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "ASUS",
+          "title": "ASUS TUF GAMING B550-PLUS tech specs",
+          "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus/techspec/",
+          "accessed": "2026-12-21"
+        },
+        {
+          "id": "s2",
+          "type": "manual-pdf",
+          "publisher": "ASUS",
+          "title": "TUF GAMING B550-PLUS user guide (E16576)",
+          "url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_B550-PLUS/E16576_TUF_GAMING_B550-PLUS_UM_WEB.pdf",
+          "accessed": "2026-12-21"
+        },
+        {
+          "id": "s3",
+          "type": "cpu-support-list",
+          "publisher": "ASUS",
+          "title": "ASUS TUF GAMING B550-PLUS CPU support list",
+          "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus/helpdesk_cpu/?model2Name=TUF-GAMING-B550-PLUS",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "cpuSupport": {
+        "src": "s3",
+        "listCheckedOn": "2026-12-21",
+        "entries": [
+          {
+            "cpuId": "amd-ryzen-5-5600x",
+            "minBios": "1004",
+            "listedAs": [
+              "1004"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5800x3d",
+            "minBios": "2423",
+            "listedAs": [
+              "2423"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-9-5900x",
+            "minBios": "1004",
+            "listedAs": [
+              "1004"
+            ],
+            "notes": null
+          }
+        ]
+      },
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.maxMemoryPerSlotGB",
+          "specs.eccSupport",
+          "specs.biosBoardCode",
+          "specs.stillReceivingBiosUpdates"
+        ],
+        "reverifyWindowMonths": 6,
+        "flags": [],
+        "notes": "Spec page: \"ECC Memory (ECC mode) support varies by CPU\" (ECC recorded as unknown). PCIe 4.0 x16 applies to Ryzen 5000/3000 processors. Manual: \"Ensure to connect the 8-pin power plug.\""
+      }
+    },
+    {
+      "id": "asus-rog-strix-b550-i-gaming",
+      "kind": "motherboard",
+      "manufacturer": "ASUS",
+      "model": "ROG STRIX B550-I GAMING",
+      "partNumbers": [],
+      "revision": null,
+      "series": "ROG Strix",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "chipset": {
+          "v": "AMD B550",
+          "src": "s1"
+        },
+        "formFactor": {
+          "v": "Mini-ITX",
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "DDR4",
+          "src": "s1"
+        },
+        "memoryModuleType": {
+          "v": "UDIMM",
+          "src": "s1"
+        },
+        "memorySlots": {
+          "v": 2,
+          "src": "s1"
+        },
+        "maxMemoryGB": {
+          "v": 64,
+          "src": "s1"
+        },
+        "maxMemoryPerSlotGB": null,
+        "eccSupport": null,
+        "cpuPowerConnectors": {
+          "v": {
+            "eps8": 1,
+            "eps4": 0
+          },
+          "src": "s1"
+        },
+        "secondaryCpuPower": {
+          "v": "not-applicable",
+          "src": "s1"
+        },
+        "primaryPcieSlot": {
+          "v": {
+            "gen": "4.0",
+            "lanes": 16
+          },
+          "src": "s1"
+        },
+        "biosFlashback": {
+          "v": true,
+          "src": "s1"
+        },
+        "biosVendorScheme": {
+          "v": "asus",
+          "src": "s3"
+        },
+        "biosBoardCode": null,
+        "stillReceivingBiosUpdates": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "ASUS",
+          "title": "ASUS ROG STRIX B550-I GAMING tech specs",
+          "url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b550-i-gaming-model/spec/",
+          "accessed": "2026-12-21"
+        },
+        {
+          "id": "s3",
+          "type": "cpu-support-list",
+          "publisher": "ASUS",
+          "title": "ASUS ROG STRIX B550-I GAMING CPU support list",
+          "url": "https://www.asus.com/supportonly/rog%20strix%20b550-i%20gaming/helpdesk_cpu/",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "cpuSupport": {
+        "src": "s3",
+        "listCheckedOn": "2026-12-21",
+        "entries": [
+          {
+            "cpuId": "amd-ryzen-5-5600x",
+            "minBios": "1202",
+            "listedAs": [
+              "1202"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5800x3d",
+            "minBios": "2603",
+            "listedAs": [
+              "2603"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-9-5900x",
+            "minBios": "1202",
+            "listedAs": [
+              "1202"
+            ],
+            "notes": null
+          }
+        ]
+      },
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.maxMemoryPerSlotGB",
+          "specs.eccSupport",
+          "specs.biosBoardCode",
+          "specs.stillReceivingBiosUpdates"
+        ],
+        "reverifyWindowMonths": 6,
+        "flags": [],
+        "notes": "Spec page: \"ECC Memory (ECC mode) support varies by CPU\" (ECC recorded as unknown). PCIe 4.0 x16 applies to Ryzen 5000/3000 processors; 3.0 with Ryzen 4000 G-Series."
+      }
+    },
+    {
+      "id": "asus-prime-a620m-a",
+      "kind": "motherboard",
+      "manufacturer": "ASUS",
+      "model": "PRIME A620M-A",
+      "partNumbers": [],
+      "revision": null,
+      "series": "ASUS",
+      "specs": {
+        "socket": {
+          "v": "AM5",
+          "src": "s1"
+        },
+        "chipset": {
+          "v": "AMD A620",
+          "src": "s1"
+        },
+        "formFactor": {
+          "v": "Micro-ATX",
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "DDR5",
+          "src": "s1"
+        },
+        "memoryModuleType": {
+          "v": "UDIMM",
+          "src": "s1"
+        },
+        "memorySlots": {
+          "v": 4,
+          "src": "s1"
+        },
+        "maxMemoryGB": {
+          "v": 192,
+          "src": "s1"
+        },
+        "maxMemoryPerSlotGB": null,
+        "eccSupport": {
+          "v": "ecc-unbuffered",
+          "src": "s1"
+        },
+        "cpuPowerConnectors": {
+          "v": {
+            "eps8": 1,
+            "eps4": 0
+          },
+          "src": "s1"
+        },
+        "secondaryCpuPower": {
+          "v": "not-applicable",
+          "src": "s2"
+        },
+        "primaryPcieSlot": {
+          "v": {
+            "gen": "4.0",
+            "lanes": 16
+          },
+          "src": "s1"
+        },
+        "biosFlashback": {
+          "v": true,
+          "src": "s1"
+        },
+        "biosVendorScheme": {
+          "v": "asus",
+          "src": "s3"
+        },
+        "biosBoardCode": null,
+        "stillReceivingBiosUpdates": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "ASUS",
+          "title": "ASUS PRIME A620M-A tech specs",
+          "url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-a620m-a/techspec/",
+          "accessed": "2026-12-21"
+        },
+        {
+          "id": "s2",
+          "type": "manual-pdf",
+          "publisher": "ASUS",
+          "title": "PRIME A620M-A user guide (E21802)",
+          "url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_A620M-A/E21802_PRIME_A620M-A_UM_WEB.pdf",
+          "accessed": "2026-12-21"
+        },
+        {
+          "id": "s3",
+          "type": "cpu-support-list",
+          "publisher": "ASUS",
+          "title": "ASUS PRIME A620M-A CPU support list",
+          "url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-a620m-a/helpdesk_cpu/?model2Name=PRIME-A620M-A",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "cpuSupport": {
+        "src": "s3",
+        "listCheckedOn": "2026-12-21",
+        "entries": [
+          {
+            "cpuId": "amd-ryzen-5-7600",
+            "minBios": "0602",
+            "listedAs": [
+              "0602"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-8600g",
+            "minBios": "1807",
+            "listedAs": [
+              "1807"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-7800x3d",
+            "minBios": "0404",
+            "listedAs": [
+              "0404"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-9700x",
+            "minBios": "2613",
+            "listedAs": [
+              "2613"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-9800x3d",
+            "minBios": "2613",
+            "listedAs": [
+              "2613",
+              "2613"
+            ],
+            "notes": "ASUS lists this processor 2 times; every row gives 2613."
+          }
+        ]
+      },
+      "documentConflicts": [
+        {
+          "field": "maxMemoryGB",
+          "value": 128,
+          "src": "s2",
+          "statement": "The user guide (E21802) gives 128 GB as the maximum memory; the current spec page gives 192 GB."
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.maxMemoryPerSlotGB",
+          "specs.biosBoardCode",
+          "specs.stillReceivingBiosUpdates"
+        ],
+        "reverifyWindowMonths": 6,
+        "flags": [],
+        "notes": "Maximum memory: the current spec page states 192 GB; the user guide (E21802) states 128 GB. Both values are recorded (catalog 0.1.3): totals above 128 GB return Needs Verification while the two documents disagree. Spec page: \"ECC and Non-ECC, Un-buffered Memory\". Manual: \"Ensure to connect the 8-pin power plug.\" PCIe 4.0 x16 mode applies to Ryzen 9000/7000; x8/x4 with Ryzen 8000."
+      }
+    },
+    {
+      "id": "asus-tuf-gaming-b650-plus-wifi",
+      "kind": "motherboard",
+      "manufacturer": "ASUS",
+      "model": "TUF GAMING B650-PLUS WIFI",
+      "partNumbers": [],
+      "revision": null,
+      "series": "ASUS",
+      "specs": {
+        "socket": {
+          "v": "AM5",
+          "src": "s1"
+        },
+        "chipset": {
+          "v": "AMD B650",
+          "src": "s1"
+        },
+        "formFactor": {
+          "v": "ATX",
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "DDR5",
+          "src": "s1"
+        },
+        "memoryModuleType": {
+          "v": "UDIMM",
+          "src": "s1"
+        },
+        "memorySlots": {
+          "v": 4,
+          "src": "s1"
+        },
+        "maxMemoryGB": {
+          "v": 256,
+          "src": "s1"
+        },
+        "maxMemoryPerSlotGB": null,
+        "eccSupport": {
+          "v": "ecc-unbuffered",
+          "src": "s1"
+        },
+        "cpuPowerConnectors": {
+          "v": {
+            "eps8": 1,
+            "eps4": 1
+          },
+          "src": "s1"
+        },
+        "secondaryCpuPower": {
+          "v": "optional",
+          "src": "s2"
+        },
+        "primaryPcieSlot": {
+          "v": {
+            "gen": "4.0",
+            "lanes": 16
+          },
+          "src": "s1"
+        },
+        "biosFlashback": {
+          "v": true,
+          "src": "s1"
+        },
+        "biosVendorScheme": {
+          "v": "asus",
+          "src": "s3"
+        },
+        "biosBoardCode": null,
+        "stillReceivingBiosUpdates": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "ASUS",
+          "title": "ASUS TUF GAMING B650-PLUS WIFI tech specs",
+          "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650-plus-wifi/techspec/",
+          "accessed": "2026-12-21"
+        },
+        {
+          "id": "s2",
+          "type": "manual-pdf",
+          "publisher": "ASUS",
+          "title": "TUF GAMING B650-PLUS WIFI user guide (E21902)",
+          "url": "https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/TUF%20GAMING%20B650-PLUS%20WIFI/E21902_TUF_GAMING_B650-PLUS_WIFI_UM_V3_WEB.pdf",
+          "accessed": "2026-12-21"
+        },
+        {
+          "id": "s3",
+          "type": "cpu-support-list",
+          "publisher": "ASUS",
+          "title": "ASUS TUF GAMING B650-PLUS WIFI CPU support list",
+          "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650-plus-wifi/helpdesk_cpu/?model2Name=TUF-GAMING-B650-PLUS-WIFI",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "cpuSupport": {
+        "src": "s3",
+        "listCheckedOn": "2026-12-21",
+        "entries": [
+          {
+            "cpuId": "amd-ryzen-5-7600",
+            "minBios": null,
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+          },
+          {
+            "cpuId": "amd-ryzen-5-8600g",
+            "minBios": null,
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+          },
+          {
+            "cpuId": "amd-ryzen-7-7800x3d",
+            "minBios": "1409",
+            "listedAs": [
+              "1409"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-9700x",
+            "minBios": null,
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+          },
+          {
+            "cpuId": "amd-ryzen-7-9800x3d",
+            "minBios": null,
+            "listedAs": [
+              "all",
+              "2613"
+            ],
+            "minBiosIssue": "conflicting-rows",
+            "notes": "ASUS lists this processor 2 times with different \"Validated since BIOS\" values (\"all\" and 2613). The rows can't be reconciled from the page, so the minimum version is recorded as unknown and no conclusive BIOS result is given."
+          }
+        ]
+      },
+      "documentConflicts": [
+        {
+          "field": "maxMemoryGB",
+          "value": 128,
+          "src": "s2",
+          "statement": "The user guide (E21902) gives 128 GB as the maximum memory; the current spec page gives 256 GB."
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.maxMemoryPerSlotGB",
+          "specs.biosBoardCode",
+          "specs.stillReceivingBiosUpdates"
+        ],
+        "reverifyWindowMonths": 6,
+        "flags": [],
+        "notes": "Manual: \"Ensure to connect the 8-pin power plug, or connect both the 8-pin and 4-pin power plugs.\" (the 4-pin connector is optional). Maximum memory: spec page 256 GB, user guide 128 GB. Both values are recorded (catalog 0.1.3): totals above 128 GB return Needs Verification while the two documents disagree. The primary slot is listed as \"PCIe 4.0/3.0 x16\" for Ryzen 9000/7000; with Ryzen 8000 it runs x8/x4."
+      }
+    },
+    {
+      "id": "asus-rog-strix-b650e-i-gaming-wifi",
+      "kind": "motherboard",
+      "manufacturer": "ASUS",
+      "model": "ROG STRIX B650E-I GAMING WIFI",
+      "partNumbers": [],
+      "revision": null,
+      "series": "ROG Strix",
+      "specs": {
+        "socket": {
+          "v": "AM5",
+          "src": "s1"
+        },
+        "chipset": {
+          "v": "AMD B650",
+          "src": "s1"
+        },
+        "formFactor": {
+          "v": "Mini-ITX",
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "DDR5",
+          "src": "s1"
+        },
+        "memoryModuleType": {
+          "v": "UDIMM",
+          "src": "s1"
+        },
+        "memorySlots": {
+          "v": 2,
+          "src": "s1"
+        },
+        "maxMemoryGB": {
+          "v": 96,
+          "src": "s1"
+        },
+        "maxMemoryPerSlotGB": null,
+        "eccSupport": {
+          "v": "ecc-unbuffered",
+          "src": "s1"
+        },
+        "cpuPowerConnectors": {
+          "v": {
+            "eps8": 1,
+            "eps4": 0
+          },
+          "src": "s1"
+        },
+        "secondaryCpuPower": {
+          "v": "not-applicable",
+          "src": "s1"
+        },
+        "primaryPcieSlot": {
+          "v": {
+            "gen": "5.0",
+            "lanes": 16
+          },
+          "src": "s1"
+        },
+        "biosFlashback": {
+          "v": true,
+          "src": "s1"
+        },
+        "biosVendorScheme": {
+          "v": "asus",
+          "src": "s3"
+        },
+        "biosBoardCode": null,
+        "stillReceivingBiosUpdates": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "ASUS",
+          "title": "ASUS ROG STRIX B650E-I GAMING WIFI tech specs",
+          "url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b650e-i-gaming-wifi-model/spec/",
+          "accessed": "2026-12-21"
+        },
+        {
+          "id": "s3",
+          "type": "cpu-support-list",
+          "publisher": "ASUS",
+          "title": "ASUS ROG STRIX B650E-I GAMING WIFI CPU support list",
+          "url": "https://www.asus.com/supportonly/rog%20strix%20b650e-i%20gaming%20wifi/helpdesk_cpu/",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "cpuSupport": {
+        "src": "s3",
+        "listCheckedOn": "2026-12-21",
+        "entries": [
+          {
+            "cpuId": "amd-ryzen-5-7600",
+            "minBios": null,
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+          },
+          {
+            "cpuId": "amd-ryzen-5-8600g",
+            "minBios": null,
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+          },
+          {
+            "cpuId": "amd-ryzen-7-7800x3d",
+            "minBios": "1409",
+            "listedAs": [
+              "1409"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-9700x",
+            "minBios": null,
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+          },
+          {
+            "cpuId": "amd-ryzen-7-9800x3d",
+            "minBios": null,
+            "listedAs": [
+              "all",
+              "2611"
+            ],
+            "minBiosIssue": "conflicting-rows",
+            "notes": "ASUS lists this processor 2 times with different \"Validated since BIOS\" values (\"all\" and 2611). The rows can't be reconciled from the page, so the minimum version is recorded as unknown and no conclusive BIOS result is given."
+          }
+        ]
+      },
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.maxMemoryPerSlotGB",
+          "specs.biosBoardCode",
+          "specs.stillReceivingBiosUpdates"
+        ],
+        "reverifyWindowMonths": 6,
+        "flags": [],
+        "notes": "The ROG spec page lists the chipset as \"AMD B650\" (the product name says B650E). PCIe 5.0 x16 applies to Ryzen 9000/7000."
+      }
+    },
+    {
+      "id": "asus-tuf-gaming-b850-plus-wifi",
+      "kind": "motherboard",
+      "manufacturer": "ASUS",
+      "model": "TUF GAMING B850-PLUS WIFI",
+      "partNumbers": [],
+      "revision": null,
+      "series": "ASUS",
+      "specs": {
+        "socket": {
+          "v": "AM5",
+          "src": "s1"
+        },
+        "chipset": {
+          "v": "AMD B850",
+          "src": "s1"
+        },
+        "formFactor": {
+          "v": "ATX",
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "DDR5",
+          "src": "s1"
+        },
+        "memoryModuleType": {
+          "v": "UDIMM",
+          "src": "s1"
+        },
+        "memorySlots": {
+          "v": 4,
+          "src": "s1"
+        },
+        "maxMemoryGB": {
+          "v": 256,
+          "src": "s1"
+        },
+        "maxMemoryPerSlotGB": null,
+        "eccSupport": {
+          "v": "ecc-unbuffered",
+          "src": "s1"
+        },
+        "cpuPowerConnectors": {
+          "v": {
+            "eps8": 2,
+            "eps4": 0
+          },
+          "src": "s1"
+        },
+        "secondaryCpuPower": {
+          "v": "optional",
+          "src": "s2"
+        },
+        "primaryPcieSlot": {
+          "v": {
+            "gen": "5.0",
+            "lanes": 16
+          },
+          "src": "s1"
+        },
+        "biosFlashback": {
+          "v": true,
+          "src": "s1"
+        },
+        "biosVendorScheme": {
+          "v": "asus",
+          "src": "s3"
+        },
+        "biosBoardCode": null,
+        "stillReceivingBiosUpdates": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "ASUS",
+          "title": "ASUS TUF GAMING B850-PLUS WIFI tech specs",
+          "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850-plus-wifi/techspec/",
+          "accessed": "2026-12-21"
+        },
+        {
+          "id": "s2",
+          "type": "manual-pdf",
+          "publisher": "ASUS",
+          "title": "TUF GAMING B850-PLUS WIFI user guide (E25809)",
+          "url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/TUF_GAMING_B850-PLUS_WIFI/E25809_TUF_GAMING_B850-PLUS_WIFI_UM_V2_WEB.pdf",
+          "accessed": "2026-12-21"
+        },
+        {
+          "id": "s3",
+          "type": "cpu-support-list",
+          "publisher": "ASUS",
+          "title": "ASUS TUF GAMING B850-PLUS WIFI CPU support list",
+          "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850-plus-wifi/helpdesk_cpu/?model2Name=TUF-GAMING-B850-PLUS-WIFI",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "cpuSupport": {
+        "src": "s3",
+        "listCheckedOn": "2026-12-21",
+        "entries": [
+          {
+            "cpuId": "amd-ryzen-5-7600",
+            "minBios": null,
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+          },
+          {
+            "cpuId": "amd-ryzen-5-8600g",
+            "minBios": null,
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+          },
+          {
+            "cpuId": "amd-ryzen-7-7800x3d",
+            "minBios": null,
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+          },
+          {
+            "cpuId": "amd-ryzen-7-9700x",
+            "minBios": null,
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+          },
+          {
+            "cpuId": "amd-ryzen-7-9800x3d",
+            "minBios": null,
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+          }
+        ]
+      },
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.maxMemoryPerSlotGB",
+          "specs.biosBoardCode",
+          "specs.stillReceivingBiosUpdates"
+        ],
+        "reverifyWindowMonths": 6,
+        "flags": [],
+        "notes": "Manual: \"CAUTION! Ensure to connect the 8-pin power plug, or connect both the 8-pin power plugs.\" (the second connector is optional)."
+      }
+    },
+    {
+      "id": "asus-prime-x870-p-wifi",
+      "kind": "motherboard",
+      "manufacturer": "ASUS",
+      "model": "PRIME X870-P WIFI",
+      "partNumbers": [],
+      "revision": null,
+      "series": "ASUS",
+      "specs": {
+        "socket": {
+          "v": "AM5",
+          "src": "s1"
+        },
+        "chipset": {
+          "v": "AMD X870",
+          "src": "s1"
+        },
+        "formFactor": {
+          "v": "ATX",
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "DDR5",
+          "src": "s1"
+        },
+        "memoryModuleType": {
+          "v": "UDIMM",
+          "src": "s1"
+        },
+        "memorySlots": {
+          "v": 4,
+          "src": "s1"
+        },
+        "maxMemoryGB": {
+          "v": 256,
+          "src": "s1"
+        },
+        "maxMemoryPerSlotGB": null,
+        "eccSupport": {
+          "v": "ecc-unbuffered",
+          "src": "s1"
+        },
+        "cpuPowerConnectors": {
+          "v": {
+            "eps8": 2,
+            "eps4": 0
+          },
+          "src": "s1"
+        },
+        "secondaryCpuPower": {
+          "v": "optional",
+          "src": "s2"
+        },
+        "primaryPcieSlot": {
+          "v": {
+            "gen": "5.0",
+            "lanes": 16
+          },
+          "src": "s1"
+        },
+        "biosFlashback": {
+          "v": true,
+          "src": "s1"
+        },
+        "biosVendorScheme": {
+          "v": "asus",
+          "src": "s3"
+        },
+        "biosBoardCode": null,
+        "stillReceivingBiosUpdates": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "ASUS",
+          "title": "ASUS PRIME X870-P WIFI tech specs",
+          "url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-x870-p-wifi/techspec/",
+          "accessed": "2026-12-21"
+        },
+        {
+          "id": "s2",
+          "type": "manual-pdf",
+          "publisher": "ASUS",
+          "title": "PRIME X870-P WIFI user guide (E25813)",
+          "url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_X870-P_WIFI/E25813_PRIME_X870-P_WIFI_EM_V2_WEB.pdf",
+          "accessed": "2026-12-21"
+        },
+        {
+          "id": "s3",
+          "type": "cpu-support-list",
+          "publisher": "ASUS",
+          "title": "ASUS PRIME X870-P WIFI CPU support list",
+          "url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-x870-p-wifi/helpdesk_cpu/?model2Name=PRIME-X870-P-WIFI",
+          "accessed": "2026-12-21"
+        }
+      ],
+      "cpuSupport": {
+        "src": "s3",
+        "listCheckedOn": "2026-12-21",
+        "entries": [
+          {
+            "cpuId": "amd-ryzen-5-7600",
+            "minBios": null,
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+          },
+          {
+            "cpuId": "amd-ryzen-5-8600g",
+            "minBios": null,
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+          },
+          {
+            "cpuId": "amd-ryzen-7-7800x3d",
+            "minBios": null,
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+          },
+          {
+            "cpuId": "amd-ryzen-7-9700x",
+            "minBios": null,
+            "listedAs": [
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown."
+          },
+          {
+            "cpuId": "amd-ryzen-7-9800x3d",
+            "minBios": null,
+            "listedAs": [
+              "all",
+              "all"
+            ],
+            "minBiosIssue": "unclear-value",
+            "notes": "ASUS shows \"all\" in the \"Validated since BIOS\" column for this processor. ASUS does not define \"all\", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. ASUS lists this processor 2 times; every row gives \"all\"."
+          }
+        ]
+      },
+      "verification": {
+        "verifiedOn": "2026-12-21",
+        "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.maxMemoryPerSlotGB",
+          "specs.biosBoardCode",
+          "specs.stillReceivingBiosUpdates"
+        ],
+        "reverifyWindowMonths": 6,
+        "flags": [],
+        "notes": "Manual: \"CAUTION! Ensure to connect the 8-pin power plug, or connect both the 8-pin power plugs.\" (the second connector is optional)."
+      }
+    }
+  ]
+}
