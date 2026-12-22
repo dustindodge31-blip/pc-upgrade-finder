@@ -16,7 +16,7 @@
 // Exit code 0 when every step passes, 1 otherwise.
 
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, rm } from "node:fs/promises";
 import { join, resolve, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -29,6 +29,7 @@ const REF = opt("--ref", "HEAD");
 const PREVIOUS = opt("--previous", "origin/main");
 const WORK = resolve(opt("--work", await mkdtemp(join(tmpdir(), "puf-rehearsal-"))));
 const KEEP = args.includes("--keep");
+await mkdir(WORK, { recursive: true });
 
 const results = [];
 const check = (ok, name, detail = "") => { results.push({ ok: !!ok, name, detail: String(detail) }); console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? "  " + String(detail).split("\n")[0] : ""}`); };
