@@ -69,8 +69,10 @@ async function status(path) { const r = await fetch(new URL(path, BASE), { redir
   } else {
     // Old setting: Cloudflare serves the whole repository, as the live site does today (technical plan 2.3).
     // The transitional commit must still serve the same site from its root mirror.
-    const root = await (await status("/index.html")).text();
-    const pub = await status("/public/index.html");
+    const root = await (await status("/")).text();
+    // Cloudflare Pages redirects /x/index.html to /x/ (308), so a redirect to /public/ is followed once.
+    let pub = await status("/public/index.html");
+    if ([301, 308].includes(pub.status) && /\/public\/$/.test(pub.headers.get("location") || "")) pub = await status("/public/");
     check(pub.status === 200 && (await pub.text()) === root, "Old setting: root mirror serves the same homepage as public/", pub.status);
     const readme = await status("/README.md");
     check(readme.status === 200, "Old setting: repository files reachable, as on today's live site (expected until the setting changes)", readme.status);

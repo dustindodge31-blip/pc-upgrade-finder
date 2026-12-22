@@ -6,6 +6,7 @@ import { mkdtemp, mkdir, writeFile, rm, cp } from "node:fs/promises";
 import { join, dirname, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { startServer, parseHeadersFile } from "../tools/lib/static-server.js";
 
@@ -72,8 +73,11 @@ test("release check passes on a valid public/ site", async () => {
 });
 
 test("release check passes on the real repository", () => {
-  const out = execFileSync(process.execPath, [CHECK], { encoding: "utf8" });
-  assert.match(out, /checks passed/);
+  // Between the transitional commit and the cleanup (release checklist sections 2-6) the root mirror
+  // is present on purpose, and only transitional mode applies.
+  const mirrored = existsSync(join(REPO, "index.html"));
+  const out = execFileSync(process.execPath, mirrored ? [CHECK, "--transitional"] : [CHECK], { encoding: "utf8" });
+  assert.match(out, mirrored ? /checks passed \(transitional mode\)/ : /checks passed/);
 });
 
 test("fails when _headers still contains interest-cohort", () =>
