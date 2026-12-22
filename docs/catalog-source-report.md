@@ -2,7 +2,7 @@
 
 Stage 3 of Phase 2, with the follow-ups from the Stage 3 and Stage 5 reviews. Catalog version 0.1.2, researched and verified on 2026-12-21.
 
-**Status: approved as the initial development dataset (2026-12-21). Not yet approved for public release.** Before release, a review-ready report with exact model names, source URLs, unresolved issues and verification status is required. Nothing has been pushed or deployed.
+**Status: approved as the initial development dataset (2026-12-21). Not yet approved for public release.** The review-ready report with exact model names, source URLs, unresolved issues and verification status is [publication-review.md](publication-review.md) (Stage 6A). Nothing has been pushed or deployed.
 
 ### Decisions from the Stage 3 review
 
@@ -170,7 +170,7 @@ Each item records what was done and why.
 | `node tools/schema-doc.js --check` | up to date |
 | `node tools/source-report.js --check` | up to date |
 | `node tools/release-check.js` | passes |
-| `node tools/browser-smoke.js` | passes; the homepage is pixel-identical to the Phase 1 baseline |
+| `node tools/browser-smoke.js` | passes (Stage 6A changed the homepage text by design; see the release checklist for the new comparison baseline) |
 
 The real-hardware scenarios in `tests/catalog.test.js` include:
 

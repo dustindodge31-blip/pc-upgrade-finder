@@ -5,10 +5,14 @@
 // Usage:
 //   node tools/browser-smoke.js [--dir public] [--out <screenshot dir>] [--compare <baseline screenshot dir>]
 //   node tools/browser-smoke.js --url https://example.pages.dev/  (test a deployed site instead of a folder)
+//   node tools/browser-smoke.js --dir <repo copy> --setting old     (transitional release under the old setting)
 //
 // --dir      folder served as the Cloudflare "build output directory" (default: public)
 // --out      where screenshots are written (default: a temp folder, printed at the end)
 // --compare  pixel-compare each screenshot with a same-named PNG in this folder (deltas <= 2 levels ignored as render noise)
+// --setting  which Cloudflare "Build output directory" is being tested: "new" (public, the default) expects
+//            development paths to return 404; "old" (repository root, transitional release only) expects
+//            them to be reachable, as they are on the live site today, and the root mirror to be served.
 // Chrome path: set CHROME_PATH to override auto-detection.
 // Exit code 0 when every check passes, 1 otherwise.
 
@@ -27,6 +31,8 @@ const DIR = resolve(REPO, opt("--dir", "public"));
 const REMOTE = opt("--url", null);
 const OUT = resolve(opt("--out", join(tmpdir(), "puf-smoke-" + Date.now())));
 const COMPARE = opt("--compare", null);
+const SETTING = opt("--setting", "new");
+if (!["old", "new"].includes(SETTING)) { console.error('--setting must be "old" or "new"'); process.exit(1); }
 const VIEWPORTS = [["desktop", 1440, 900], ["tablet", 820, 1180], ["mobile", 390, 844]];
 
 const results = [];
@@ -55,9 +61,19 @@ async function status(path) { const r = await fetch(new URL(path, BASE), { redir
   check(finder.status === 200 && /default-src 'self'/.test(finder.headers.get("content-security-policy") || ""), "Finder page responds 200 with the same security headers", finder.status);
   const finderNoSlash = await status("/finder");
   check([301, 308].includes(finderNoSlash.status) && /\/finder\/$/.test(finderNoSlash.headers.get("location") || ""), "/finder redirects to /finder/", finderNoSlash.status);
-  for (const p of ["/tests/", "/tools/release-check.js", "/docs/phase-2-technical-plan.md", "/README.md", "/public/index.html"]) {
-    const r = await status(p);
-    check(r.status === 404, `Development path not served: ${p}`, r.status);
+  if (SETTING === "new") {
+    for (const p of ["/tests/", "/tools/release-check.js", "/docs/phase-2-technical-plan.md", "/README.md", "/public/index.html"]) {
+      const r = await status(p);
+      check(r.status === 404, `Development path not served: ${p}`, r.status);
+    }
+  } else {
+    // Old setting: Cloudflare serves the whole repository, as the live site does today (technical plan 2.3).
+    // The transitional commit must still serve the same site from its root mirror.
+    const root = await (await status("/index.html")).text();
+    const pub = await status("/public/index.html");
+    check(pub.status === 200 && (await pub.text()) === root, "Old setting: root mirror serves the same homepage as public/", pub.status);
+    const readme = await status("/README.md");
+    check(readme.status === 200, "Old setting: repository files reachable, as on today's live site (expected until the setting changes)", readme.status);
   }
 }
 
@@ -121,6 +137,30 @@ try {
   check(behaviour.tabArrow && behaviour.tabHome, "Tabs: arrow and Home keys move focus and selection");
   check(behaviour.findInvalid, "Find form: out-of-range budget rejected");
   check(behaviour.findValid, "Find form: brief shown and focused");
+
+  // ---------- 2b. Integration with the compatibility finder (Stage 6) ----------
+  const integ = await ev(`(() => {
+    const all = (s) => [...document.querySelectorAll(s)];
+    const abs = (a) => new URL(a.getAttribute('href'), location.href).pathname;
+    const finds = all('a').filter(a => /Find My Upgrade/.test(a.textContent));
+    return {
+      finds: finds.map(abs),
+      openFinder: all('a').filter(a => /Open the compatibility finder/.test(a.textContent)).map(abs),
+      demoBadges: all('#features .badge-demo').map(b => b.textContent.trim()),
+      kicker: document.querySelector('#features .kicker').textContent,
+      featuresLink: abs(document.querySelector('#features .section-lede a')),
+      formLabel: document.querySelector('#find-form .find-demo-label').textContent,
+      formButton: document.querySelector('#find-form button[type=submit]').textContent.trim(),
+      limits: document.querySelector('#limits-note').textContent,
+      text: document.body.innerText
+    };
+  })()`);
+  check(integ.finds.length === 3 && integ.finds.every((p) => p === "/finder/"), "Every Find My Upgrade button opens /finder/", integ.finds.join(", "));
+  check(integ.openFinder.length >= 1 && integ.openFinder.every((p) => p === "/finder/") && integ.featuresLink === "/finder/", "Finder links from the Find section and the demos", integ.openFinder.join(", "));
+  check(integ.demoBadges.length === 3 && integ.demoBadges.every((t) => t === "Concept demo") && /concept demos/i.test(integ.kicker), "Phase 1 demos labelled as concept demos", integ.demoBadges.join(", "));
+  check(/concept demo/i.test(integ.formLabel) && integ.formButton === "Preview my brief", "Upgrade brief labelled as a concept demo", integ.formButton);
+  check(["ASUS motherboards only", "manufacturers' pages", "provisional", "no live prices", "no performance benchmarks", "Nothing you enter is sent or stored"].every((t) => integ.limits.includes(t)), "Limitations notice: catalog, manufacturer data, provisional results, prices, benchmarks, privacy");
+  check(!/isn't live yet|When the engine launches|engine in development|estimate total system draw|ordered by impact/i.test(integ.text), "No outdated Phase 1 claims (engine not live, power estimates, impact ranking)");
 
   // ---------- 3. Mobile navigation ----------
   await viewport(390, 844);

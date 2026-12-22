@@ -1,6 +1,14 @@
 # PC Upgrade Finder: Phase 2 technical plan
 
-**Status:** revision 8, 2026-12-21. Approved. Stages 1–5 and the Stage 5.1 corrections are complete on the local `phase-2-engine` branch. Catalog 0.1.2 is the development dataset; it needs a review-ready report and approval before public release ([catalog-source-report.md](catalog-source-report.md)). Stage 5.1 awaits review.
+**Status:** revision 9, 2026-12-21. Approved. Stages 1–5, the Stage 5.1 corrections and Stage 6A (integration and local release preparation) are complete on the local `phase-2-engine` branch. Nothing has been pushed, merged or deployed. Catalog 0.1.2 is the development dataset; its publication review is in [publication-review.md](publication-review.md) and needs your approval. The release steps are in [release-checklist.md](release-checklist.md).
+
+**Changes in revision 9 (Stage 6A)**
+
+- **Integration:** the homepage's Find My Upgrade buttons open `/finder/`. The Phase 1 demos and the upgrade brief are labelled "Concept demo". Homepage text that described the engine as unreleased, or promised power estimates and impact ordering, now matches what the finder does, and the homepage states the catalog, data, pricing and benchmark limits.
+- **Testing:** `tests/release-audit.test.js` sweeps the real catalog for overstated compatibility or performance. `tools/journey-test.js` runs the whole visitor journey with real clicks on three viewports. `browser-smoke.js --setting old` tests the old Cloudflare setting. `tools/release-rehearsal.js` rehearses the transitional structure, rollback target and cleanup in a throwaway clone. The finder and journey tests accept `--url`.
+- **Release:** `docs/release-checklist.md` gives the exact migration and rollback steps (expanding section 2.3). `docs/publication-review.md` reviews the 37 entries for disclosure.
+- **Fix:** leaving the budget or a price field no longer re-renders the plans a second time, which could swallow the next click.
+- **Baseline:** the homepage now differs from the Phase 1 screenshots by design. Release verification compares production with screenshots made from the release commit itself (checklist section 4), not with the Phase 1 baseline.
 
 **Changes in revision 8 (Stage 5.1, from the Stage 5 review)**
 
@@ -562,7 +570,8 @@ All work happens on the local `phase-2-engine` branch, one commit or more per st
 | **3. Catalog ✅ done** | 37 manufacturer-verified entries (8 CPUs, 8 boards, 10 GPUs, 6 memory kits, 5 PSUs); D1–D3 implemented; real-hardware test scenarios; `docs/catalog-source-report.md` (generated source tables plus research findings) and `docs/data-changelog.md` | **Your data review: required before release** |
 | **4. Finder UI ✅ done** | `/finder/` page: catalog choice or labelled manual entry for each part (essential fields first, more on request); optional case, cooler and BIOS version; live verdict, Core platform / Power / Physical fit summaries, plain-language reasons, evidence with manufacturer sources vs your entries, Not-checked list; catalog coverage stated; responsive (desktop two-column, tablet/mobile single column with a results bar) and accessible. Tests: `tests/ui.test.js`, `tools/finder-browser-test.js` | **Visual review** |
 | **5. Recommendations ✅ done** | Upgrade plans section on `/finder/`: preferences (parts to upgrade, what feels slow, priority, appearance, drop-in or new platform, budget); up to five plans from the catalog with every co-replacement, full engine checks, reasons, items to verify, visitor-entered prices; technical details on request (section 7.1). Tests: `tests/recommend.test.js`, plans section in `tools/finder-browser-test.js` | Your review |
-| **6. Integration and release** | Label the homepage demos "Phase 1 concept demo"; point the Find My Upgrade buttons to `/finder/`; full test run. Then, only with your approval: merge, Cloudflare setting change, push, live verification (section 2.3). | **Final approval** |
+| **6A. Integration and local release preparation ✅ done** | Homepage demos labelled "Concept demo"; Find My Upgrade buttons open `/finder/`; limits stated; release audit, journey test and rehearsal; publication review; release checklist. | Your visual approval of the finished site |
+| **6B. Release** | Only with your approval, step by step: staging, merge, Cloudflare setting change, push, live verification ([release-checklist.md](release-checklist.md)). | **Final approval** |
 | Later | Shareable builds through URL parameters; evidence-based performance comparisons; more catalog entries | |
 
 The site stays ad-free throughout, and there are no paid APIs at any stage.

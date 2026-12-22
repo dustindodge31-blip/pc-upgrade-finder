@@ -3,11 +3,12 @@
 Static website for PC Upgrade Finder, a tool for checking PC hardware compatibility
 and planning upgrades.
 
-> **Status:** the live homepage is a preview. Its interactive demos use fictional sample
-> parts or the visitor's own inputs, not real product, price or compatibility data.
-> Phase 2, the real compatibility engine, is in development: the compatibility finder page
-> (`public/finder/`), with upgrade plans, works locally but isn't released yet. See
-> [docs/phase-2-technical-plan.md](docs/phase-2-technical-plan.md).
+> **Status:** the live site is still the Phase 1 preview. Phase 2 (the compatibility finder at
+> `public/finder/`, with upgrade plans, linked from the homepage) is complete on the
+> `phase-2-engine` branch and waiting for release approval. The homepage's interactive demos are
+> labelled concept demos: they use fictional sample parts, not real product, price or
+> compatibility data. See [docs/phase-2-technical-plan.md](docs/phase-2-technical-plan.md) and
+> [docs/release-checklist.md](docs/release-checklist.md).
 
 ## Repository layout
 
@@ -54,11 +55,15 @@ node --test "tests/**/*.test.js"       # unit tests (engine, rules, BIOS, schema
 node tools/release-check.js            # deployment and publishing rules
 node tools/browser-smoke.js            # homepage browser, accessibility and header checks (uses local Chrome or Edge)
 node tools/finder-browser-test.js      # finder page: selection, manual entry, conflicts, upgrade plans, accessibility, layouts
+node tools/journey-test.js             # full visitor journey with real clicks on desktop, tablet and mobile
+node tools/release-rehearsal.js        # migration rehearsal in a throwaway clone (both Cloudflare settings, rollback, cleanup)
+node tools/publication-review.js       # regenerate the per-entry tables in docs/publication-review.md
 node tools/schema-doc.js               # regenerate docs/data-schema.md after schema changes
 node tools/source-report.js            # regenerate the source tables in docs/catalog-source-report.md after data changes
 ```
 
-`browser-smoke.js` also accepts `--url <deployed site>` and `--compare <baseline screenshot folder>`.
+`browser-smoke.js`, `finder-browser-test.js` and `journey-test.js` accept `--url <deployed site>`. `browser-smoke.js` also accepts
+`--compare <baseline screenshot folder>` and `--setting old` (the transitional release under the old Cloudflare setting).
 Both browser tools accept `--out <folder>` for their screenshots.
 
 ## Deploy (Cloudflare Pages)
@@ -67,6 +72,6 @@ Both browser tools accept `--out <folder>` for their screenshots.
 - Build output directory: **`public`** once the Phase 2 migration is complete. Until then the
   production project still publishes the repository root.
 
-Don't change the Cloudflare setting on its own: follow the transitional migration in
-section 2.3 of the [technical plan](docs/phase-2-technical-plan.md), which keeps the site
-online under both settings.
+Don't change the Cloudflare setting on its own: follow the transitional migration in the
+[release checklist](docs/release-checklist.md), which keeps the site online under both
+settings and gives the rollback for every step.

@@ -134,9 +134,14 @@ async function start() {
   const prices = {};
   const openPlans = new Set();
   const plansBox = $("#upgrade-plans");
-  let lastBuild = null;
+  let lastBuild = null, lastKey = null;
   function updatePlans(build = lastBuild) {
-    lastBuild = build;
+    // Skip when nothing changed. Leaving a number field fires "change" after its debounced update has
+    // already run; re-rendering then would replace the plan cards under the visitor's pointer and
+    // swallow their click (for example on "Technical details").
+    const key = JSON.stringify([prefs.read(), prices]);
+    if (build === lastBuild && key === lastKey) return;
+    lastBuild = build; lastKey = key;
     const active = document.activeElement;
     const keep = active && plansBox.contains(active) && active.id ? { id: active.id, start: active.selectionStart, end: active.selectionEnd } : null;
     const openPrices = new Set([...plansBox.querySelectorAll("details.plan-prices[open]")].map((d) => d.dataset.plan));

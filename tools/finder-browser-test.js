@@ -6,7 +6,7 @@
 // Also covers the upgrade plans section (Stage 5): preferences, drop-in and platform plans,
 // visitor-entered prices and budget, technical details, and their layouts.
 //
-// Usage: node tools/finder-browser-test.js [--dir public] [--out <screenshot dir>]
+// Usage: node tools/finder-browser-test.js [--dir public | --url https://site/] [--out <screenshot dir>]
 // Exit code 0 when every check passes, 1 otherwise.
 
 import { mkdir, mkdtemp } from "node:fs/promises";
@@ -26,8 +26,9 @@ await mkdir(OUT, { recursive: true });
 const results = [];
 const check = (ok, name, detail = "") => results.push({ ok: !!ok, name, detail: typeof detail === "string" ? detail : JSON.stringify(detail) });
 
-const server = await startServer(DIR);
-const URL_ = server.url + "finder/";
+const REMOTE = opt("--url", null);
+const server = REMOTE ? null : await startServer(DIR);
+const URL_ = new URL("finder/", REMOTE || server.url).href;
 const b = await launchBrowser();
 
 // In-page helpers (installed after each navigation).
@@ -507,7 +508,7 @@ try {
   await shot("plans-desktop-full", { full: true });
 
   // ---------- 10. Privacy and safety ----------
-  const origin = new URL(server.url).origin;
+  const origin = new URL(URL_).origin;
   const offsite = [...new Set(b.requests)].filter((u) => !u.startsWith(origin) && !/^(data|about|blob):/.test(u));
   check(offsite.length === 0, "No requests to other sites (manufacturer links are never fetched)", offsite.length ? offsite.join(", ") : `${b.requests.length} requests, all same-origin`);
   const storage = await b.ev("({ cookies: document.cookie, local: localStorage.length, session: sessionStorage.length })");
@@ -523,7 +524,7 @@ try {
   check(false, "Test run completed", err.stack || err.message);
 } finally {
   await b.close();
-  await server.close();
+  if (server) await server.close();
 }
 
 const width = Math.max(...results.map((r) => r.name.length));

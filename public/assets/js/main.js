@@ -324,7 +324,7 @@
 
       findResult.textContent = "";
       var h = el("h3", null, "Your upgrade brief ");
-      h.appendChild(el("span", "badge badge-demo", "Preview"));
+      h.appendChild(el("span", "badge badge-demo", "Concept demo"));
       findResult.appendChild(h);
 
       var dl = el("dl");
@@ -340,9 +340,11 @@
       findResult.appendChild(dl);
 
       findResult.appendChild(el("p", null,
-        "The recommendation engine isn't live yet, so there are no results to show. " +
-        "When it launches, a brief like this will be matched against your current parts to build a compatible upgrade plan. " +
-        "Nothing was sent or saved."));
+        "This brief is a concept demo and doesn't check any parts. " +
+        "To check your PC and see upgrade plans, use the compatibility finder. Nothing was sent or saved."));
+      var go = el("a", "btn btn-primary btn-sm", "Open the compatibility finder");
+      go.href = "finder/";
+      findResult.appendChild(go);
 
       findResult.hidden = false;
       findResult.focus();
