@@ -898,9 +898,6 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   stroke-linecap: round;
 }
 .notice strong { color: var(--text); }
-.find-open { margin-top: 6px; }
-.find-demo-label { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--muted); font-size: 0.92rem; }
-.brief .btn { margin-top: 12px; }
 
 .find-form { position: relative; display: grid; gap: 20px; align-content: start; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1002,7 +999,6 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   line-height: 1;
   margin-bottom: 10px;
 }
-.notfound-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
 
 /* ==========================================================================
    Responsive

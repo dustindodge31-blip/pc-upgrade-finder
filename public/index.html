@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PC Upgrade Finder | Plan your next PC upgrade with confidence</title>
-  <meta name="description" content="Check whether your processor, motherboard, memory, graphics card and power supply work together, using manufacturers' published specifications, and see upgrade plans. Early release with a small parts catalog. Runs in your browser.">
+  <meta name="description" content="PC Upgrade Finder is a planned tool for checking CPU, GPU and RAM compatibility, power supply needs and upgrade budgets. Preview build: the recommendation engine is in development.">
   <meta name="theme-color" content="#0b0d12">
   <meta name="color-scheme" content="dark">
   <meta property="og:title" content="PC Upgrade Finder">
-  <meta property="og:description" content="Check what fits your PC using manufacturers' published specifications, then plan the upgrade. Early release with a small parts catalog.">
+  <meta property="og:description" content="Plan your next PC upgrade with confidence. Compatibility, power and budget planning, coming soon.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -43,9 +43,9 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <ul>
           <li><a href="#how">How it works</a></li>
-          <li><a href="#features">Concept demos</a></li>
+          <li><a href="#features">Features</a></li>
           <li><a href="#status">Project status</a></li>
-          <li><a class="btn btn-primary btn-sm" href="finder/">Find My Upgrade</a></li>
+          <li><a class="btn btn-primary btn-sm" href="#find">Find My Upgrade</a></li>
         </ul>
       </nav>
     </div>
@@ -58,28 +58,27 @@
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Early release: small parts catalog</p>
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Preview build: engine in development</p>
           <h1 id="hero-title" class="hero-title">
             Your next upgrade,
             <span class="text-gradient">engineered to fit.</span>
           </h1>
           <p class="hero-lede">
-            PC Upgrade Finder checks what fits your current rig, from CPU sockets and
-            memory types to graphics card clearance and power connectors, using the
-            manufacturers' published specifications. Then it suggests upgrade plans
-            and tells you what still needs checking.
+            PC Upgrade Finder is being built to check what fits your current rig,
+            from CPU sockets and memory types to GPU clearance and power headroom,
+            and then map out upgrades that make sense for your budget.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="finder/">
+            <a class="btn btn-primary btn-lg" href="#find">
               Find My Upgrade
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
             <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
           </div>
-          <ul class="hero-points" aria-label="What the finder checks">
+          <ul class="hero-points" aria-label="What the finder will check">
             <li>CPU, GPU &amp; RAM compatibility</li>
-            <li>Power supply checks</li>
-            <li>Upgrade plans</li>
+            <li>Power supply sizing</li>
+            <li>Budget-aware planning</li>
           </ul>
         </div>
 
@@ -108,10 +107,10 @@
               <li><span class="check-ico" aria-hidden="true"></span>Socket &amp; chipset match</li>
               <li><span class="check-ico" aria-hidden="true"></span>Memory type &amp; speed</li>
               <li><span class="check-ico" aria-hidden="true"></span>GPU length &amp; slot width</li>
-              <li><span class="check-ico" aria-hidden="true"></span>Power connectors</li>
+              <li><span class="check-ico" aria-hidden="true"></span>Power headroom</li>
             </ul>
             <figcaption id="scan-caption" class="scan-caption">
-              Illustration of the checks the finder runs. Not a real scan.
+              Illustration of the checks the finder is designed to run. Not a real scan.
             </figcaption>
           </figure>
         </div>
@@ -124,7 +123,7 @@
         <header class="section-head">
           <p class="kicker">How it works</p>
           <h2 id="how-title" class="section-title">From the rig you have to the upgrade you need</h2>
-          <p class="section-lede">Each step gives you a clear answer, not just a list of parts, and says what it couldn't confirm.</p>
+          <p class="section-lede">Here's the planned flow. Each step is designed to give you a clear answer, not just a list of parts.</p>
         </header>
 
         <ol class="steps">
@@ -134,7 +133,7 @@
               <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
             </div>
             <h3>Describe your build</h3>
-            <p>Choose your current processor, motherboard, memory, graphics card and power supply from the catalog, or type in the details of parts that aren't listed.</p>
+            <p>Enter your current CPU, motherboard, memory, graphics card, case and power supply, or as much of it as you know.</p>
           </li>
           <li class="step card">
             <span class="step-num" aria-hidden="true">02</span>
@@ -142,23 +141,23 @@
               <svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>
             </div>
             <h3>Check compatibility</h3>
-            <p>The finder checks sockets, BIOS support, memory standards, physical clearances and connectors against the manufacturers' specifications.</p>
+            <p>The finder will check sockets, chipsets, memory standards, physical clearances and connectors against your setup.</p>
           </li>
           <li class="step card">
             <span class="step-num" aria-hidden="true">03</span>
             <div class="step-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
             </div>
-            <h3>Check the power</h3>
-            <p>It compares your power supply with the graphics card maker's recommendation and checks the connectors. It doesn't estimate total power draw.</p>
+            <h3>Size the power</h3>
+            <p>It will estimate total system draw and tell you whether your power supply has enough headroom for the upgrade.</p>
           </li>
           <li class="step card">
             <span class="step-num" aria-hidden="true">04</span>
             <div class="step-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
             </div>
-            <h3>Plan the upgrade</h3>
-            <p>Pick what to upgrade and enter any prices you've seen. You get up to five plans, each with the extra parts it needs and what to verify. No performance rankings.</p>
+            <h3>Plan within budget</h3>
+            <p>Set a budget and a goal, and get an upgrade path ordered by impact, so you know what to buy first.</p>
           </li>
         </ol>
       </div>
@@ -168,17 +167,16 @@
     <section class="section section-alt" id="features" aria-labelledby="features-title">
       <div class="container">
         <header class="section-head">
-          <p class="kicker">Phase 1 concept demos</p>
+          <p class="kicker">Feature previews</p>
           <h2 id="features-title" class="section-title">Try the concepts behind the finder</h2>
           <p class="section-lede">
-            These interactive <strong>concept demos</strong> came first, to show how the finder would work. They use
+            These are interactive <strong>demos</strong> to show how the finder will work. They use
             fictional sample parts and your own inputs, not real product data, prices or compatibility results.
-            For real checks, use the <a href="finder/">compatibility finder</a>.
           </p>
         </header>
 
         <div class="feature-tabs" data-tabs>
-          <div class="tab-list" role="tablist" aria-label="Concept demos">
+          <div class="tab-list" role="tablist" aria-label="Feature previews">
             <button class="tab" role="tab" id="tab-compat" aria-controls="panel-compat" aria-selected="true">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
               CPU / GPU / RAM compatibility
@@ -197,7 +195,7 @@
           <div class="tab-panel card" role="tabpanel" id="panel-compat" aria-labelledby="tab-compat" tabindex="0">
             <div class="panel-grid">
               <div class="panel-intro">
-                <span class="badge badge-demo">Concept demo</span>
+                <span class="badge badge-demo">Demo</span>
                 <h3>Compatibility check</h3>
                 <p>Mix and match <strong>fictional</strong> sample parts to see the kind of checks the finder will run: socket, memory standard and GPU clearance.</p>
                 <p class="fine-print">Sample parts are invented for this demo. They don't represent real products, and the results below aren't real compatibility data.</p>
@@ -255,7 +253,7 @@
           <div class="tab-panel card" role="tabpanel" id="panel-power" aria-labelledby="tab-power" tabindex="0" hidden>
             <div class="panel-grid">
               <div class="panel-intro">
-                <span class="badge badge-demo">Concept demo</span>
+                <span class="badge badge-demo">Demo</span>
                 <h3>Power supply sizing</h3>
                 <p>Enter rough power figures for your parts. The demo adds them up and applies a simple headroom rule to show how the finder will reason about power.</p>
                 <p class="fine-print">Demo rule: total estimated draw + 40% headroom, rounded up to the next 50&nbsp;W. The finder's real method isn't final, and this isn't a power recommendation. Check your parts' official specifications.</p>
@@ -319,7 +317,7 @@
           <div class="tab-panel card" role="tabpanel" id="panel-budget" aria-labelledby="tab-budget" tabindex="0" hidden>
             <div class="panel-grid">
               <div class="panel-intro">
-                <span class="badge badge-demo">Concept demo</span>
+                <span class="badge badge-demo">Demo</span>
                 <h3>Budget planner</h3>
                 <p>Set a budget and choose how much each part matters to you. The demo splits <em>your</em> budget by <em>your</em> priorities, the way the planner will frame options.</p>
                 <p class="fine-print">This demo only divides the number you enter by the weights you set. It doesn't use prices or products, and it isn't a recommendation.</p>
@@ -374,23 +372,18 @@
         <div class="find card card-glow">
           <div class="find-copy">
             <p class="kicker">Find My Upgrade</p>
-            <h2 id="find-title" class="section-title">Check your PC, then plan the upgrade</h2>
+            <h2 id="find-title" class="section-title">Start your upgrade brief</h2>
             <p class="section-lede">
-              The compatibility finder checks your current parts against the manufacturers' published
-              specifications, then suggests upgrade plans and lists everything you'd still need to verify.
+              Tell us what you want from your PC. When the engine launches, this brief is what it will
+              turn into a compatible, budget-aware upgrade plan.
             </p>
-            <a class="btn btn-primary btn-lg find-open" href="finder/">
-              Open the compatibility finder
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <p class="notice" role="note" id="limits-note">
+            <p class="notice" role="note">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
-              <span><strong>Early release.</strong> The catalog is small: AMD Ryzen processors and ASUS motherboards only, plus a few memory kits, graphics cards and power supplies. Specifications come from manufacturers' pages, which can change or be incomplete. Results that rely on details you type in are provisional. There are no live prices and no performance benchmarks. Nothing you enter is sent or stored.</span>
+              <span><strong>Preview only.</strong> The recommendation engine isn't live yet. Nothing you enter here is sent or stored. It stays in your browser.</span>
             </p>
           </div>
 
-          <form class="find-form" id="find-form" novalidate aria-describedby="find-demo-note">
-            <p class="find-demo-label" id="find-demo-note"><span class="badge badge-demo">Concept demo</span> The original upgrade brief from Phase 1. It doesn't check any parts.</p>
+          <form class="find-form" id="find-form" novalidate>
             <fieldset class="chips">
               <legend>What do you mainly use your PC for?</legend>
               <label class="chip"><input type="radio" name="use" value="Gaming" checked> <span>Gaming</span></label>
@@ -424,8 +417,8 @@
               </div>
             </div>
 
-            <button class="btn btn-ghost btn-lg btn-block" type="submit">
-              Preview my brief
+            <button class="btn btn-primary btn-lg btn-block" type="submit">
+              Find My Upgrade
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
 
@@ -441,23 +434,23 @@
         <header class="section-head">
           <p class="kicker">Project status</p>
           <h2 id="status-title" class="section-title">Built in the open, labeled honestly</h2>
-          <p class="section-lede">PC Upgrade Finder is early. Here's what's real today, what's a demo, and what's still to come.</p>
+          <p class="section-lede">PC Upgrade Finder is early. Here's what's real today and what's still to come.</p>
         </header>
         <div class="status-grid">
           <article class="status card">
             <span class="badge badge-live">Live now</span>
-            <h3>Compatibility finder and upgrade plans</h3>
-            <p>Real checks against manufacturers' published specifications for a small catalog of parts, and upgrade plans priced only with numbers you enter.</p>
+            <h3>This preview site</h3>
+            <p>The homepage, the planned flow, and demos that show how the finder will work.</p>
           </article>
           <article class="status card">
-            <span class="badge badge-demo">Concept demo</span>
-            <h3>The demos on this page</h3>
-            <p>The original Phase 1 previews. They use fictional parts and don't check real hardware.</p>
+            <span class="badge badge-build">In development</span>
+            <h3>Recommendation engine</h3>
+            <p>Real compatibility checks, power estimates and budget-aware upgrade paths for real parts.</p>
           </article>
           <article class="status card">
             <span class="badge badge-plan">Planned</span>
-            <h3>More parts and evidence</h3>
-            <p>A larger catalog with more manufacturers, evidence-based performance comparisons, and a way to come back to your build.</p>
+            <h3>Saved builds</h3>
+            <p>A way to come back to your build and compare upgrade options over time.</p>
           </article>
         </div>
       </div>
@@ -467,8 +460,8 @@
     <section class="section cta-final" aria-labelledby="cta-title">
       <div class="container cta-inner">
         <h2 id="cta-title" class="section-title">Ready to plan your next upgrade?</h2>
-        <p class="section-lede">Enter your current parts and see what fits. Everything runs in your browser.</p>
-        <a class="btn btn-primary btn-lg" href="finder/">Find My Upgrade</a>
+        <p class="section-lede">Start a brief now and get a feel for how the finder will work.</p>
+        <a class="btn btn-primary btn-lg" href="#find">Find My Upgrade</a>
       </div>
     </section>
   </main>
@@ -485,8 +478,7 @@
         <span class="brand-text">PC Upgrade <strong>Finder</strong></span>
       </a>
       <p class="footer-note">
-        Early release. The compatibility finder uses manufacturers' published specifications for a small catalog; verify before you buy.
-        The concept demos use fictional sample data. Not affiliated with any hardware manufacturer or retailer.
+        Preview build. Demos use fictional sample data. Not affiliated with any hardware manufacturer or retailer.
       </p>
       <p class="footer-copy">&copy; <span id="year">2026</span> PC Upgrade Finder</p>
     </div>
