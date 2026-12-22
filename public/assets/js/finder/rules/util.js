@@ -19,7 +19,8 @@ export const REASON = {
   AMBIGUOUS: "ambiguous",             // information exists but can't be compared reliably
   INPUT_MISSING: "input-missing",     // a part wasn't entered
   NOT_APPLICABLE: "not-applicable",   // the check doesn't apply to this build
-  ADVISORY: "advisory"                // informational notice
+  ADVISORY: "advisory",               // informational notice
+  OUTDATED: "outdated"                // relies on manufacturer data past its re-verification date
 };
 
 /** The value cell of a part's field, or null. */

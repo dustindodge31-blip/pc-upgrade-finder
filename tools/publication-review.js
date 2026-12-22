@@ -32,12 +32,19 @@ export function disclosures(e, data) {
     if (unclear.length) out.push(`Minimum BIOS unknown ("all") for ${unclear.join(", ")}: BIOS check is Needs Verification (report 5.1)`);
     if (conflict.length) out.push(`Contradictory support-list rows for ${conflict.join(", ")}: never conclusive (report 5.2)`);
   }
+  for (const c of e.documentConflicts || []) if (c.field === "maxMemoryGB")
+    out.push(`Maximum memory: ${e.specs.maxMemoryGB.v} GB on the spec page, ${c.value} GB in another official document: totals above ${c.value} GB are Needs Verification (report 5.3)`);
   if (e.kind === "gpu") {
     if (unknown.has("specs.lengthMm")) out.push("Length unknown (maker's dimensions unlabeled, quoted in notes): case-length check is Needs Verification (report 5.15)");
-    for (const a of e.specs.includedAdapters?.v || []) if (a.makerWording) out.push(`Adapter recorded from the maker's wording "${a.makerWording}" (report 5.10)`);
+    for (const a of e.specs.includedAdapters?.v || []) if (a.makerWording)
+      out.push(a.connectorsDocumented === true
+        ? `Adapter recorded from the maker's wording "${a.makerWording}" (report 5.10)`
+        : `Adapter "${a.makerWording}": plugs not documented by the maker, so power-connector results that need it are Needs Verification (report 5.10)`);
     if (unknown.has("specs.boardPowerW")) out.push("Board power not published");
     if (e.specs.psuGuidance?.v?.kind === "recommended") out.push("Power supply figure is the maker's recommendation: falling short gives Needs Verification, not Incompatible (report 5.8)");
   }
+  if (e.kind === "psu" && unknown.has("specs.pcieConnectors") && /seasonic/i.test(e.manufacturer))
+    out.push("PCIe connector counts unknown (datasheet values not on the model rows; no second Seasonic source readable): card power checks are Needs Verification (report 5.14)");
   if (e.verification.flags?.length) out.push("Flags: " + e.verification.flags.join(", "));
   return out;
 }

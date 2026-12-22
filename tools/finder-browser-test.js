@@ -210,7 +210,7 @@ try {
     T.reset();
     T.choose('choose-cpu', 'amd-ryzen-7-7800x3d'); T.choose('choose-motherboard', 'asus-tuf-gaming-b650-plus-wifi');
     T.choose('choose-memory', 'gskill-f5-6000j3038f16gx2-tz5nr'); T.choose('choose-gpu', 'asus-tuf-gaming-geforce-rtx-5070-ti-oc');
-    T.choose('choose-psu', 'seasonic-focus-gx-850');
+    T.choose('choose-psu', 'corsair-rm850x-2024');
     T.q('#optional-details').open = true;
     T.type('case-maxGpuLengthMm', '360'); T.type('case-maxGpuSlots', '4'); T.tick('case-supportedFormFactors', 'ATX'); T.tick('case-psuFormFactors', 'ATX');
     T.type('case-maxCpuCoolerHeightMm', '165');
@@ -224,9 +224,10 @@ try {
   })()`);
   await sleep(800);
   const announced = await b.ev("document.getElementById('announcer').textContent");
-  check(full.power.status === "compatible" && full.bios.label === "Compatible · based on your entries" && full.core.status === "needs-verification" && /provisionally compatible/i.test(full.core.text),
-    "Real build: Power confirmed on manufacturer data; Core provisional because the BIOS version is your entry", `${full.core.status} / ${full.power.status}`);
-  check(/"1 x Adpater Cable \(1 to 3\)"/.test(full.conn.text) && /Uses 3 separate PCIe cables/.test(full.conn.text), "Adapter result quotes the maker's adapter and uses separate cables", full.conn.label);
+  check(full.power.status === "needs-verification" && full.conn.status === "needs-verification" && full.bios.label === "Compatible · based on your entries" && full.core.status === "needs-verification" && /provisionally compatible/i.test(full.core.text),
+    "Real build: card power not confirmed (undocumented ASUS adapter, 0.1.3); Core provisional because the BIOS version is your entry", `${full.core.status} / ${full.power.status} / ${full.conn.status}`);
+  check(/"1 x Adpater Cable \(1 to 3\)"/.test(full.conn.text) && /adapter's plugs aren't documented/.test(full.conn.text) && /daisy-chained/.test(full.conn.text),
+    "Adapter result quotes the maker's wording, says which plugs need confirming and warns against daisy-chained cables", full.conn.label);
   check(full.length.status === "needs-verification" && /Length/.test(full.length.text) && /unknown/.test(full.length.text) && full.fit.status === "needs-verification",
     "Card length ASUS doesn't label: Needs Verification even with a large case (0.1.2)", full.length.label);
   check(full.verdict.status === "needs-verification" && full.verdict.label === "Needs Verification", "Complete build with an unconfirmed card length: Needs Verification", full.verdict.label);

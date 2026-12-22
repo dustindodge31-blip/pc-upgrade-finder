@@ -157,6 +157,7 @@ input[type="text"] {
 }
 .spec-chips .k { color: var(--muted); }
 .part-meta { margin: 0; font-size: 0.82rem; color: var(--muted); }
+.part-overdue { color: #fcd34d; }
 
 .disclosure > summary {
   cursor: pointer;

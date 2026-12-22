@@ -1,6 +1,14 @@
 # PC Upgrade Finder: Phase 2 technical plan
 
-**Status:** revision 10, 2026-12-21. Approved. Stages 1–6A are complete on the local `phase-2-engine` branch, with the pricing changes from the final pre-release review. Nothing has been pushed, merged or deployed. Catalog 0.1.2 is the development dataset; its publication review, including a plain-English summary and a recommendation for each unresolved issue, is in [publication-review.md](publication-review.md) and needs your approval. The release steps are in [release-checklist.md](release-checklist.md).
+**Status:** revision 11, 2026-12-21. Approved. Stages 1–6A are complete on the local `phase-2-engine` branch, with the pricing changes from the final pre-release review and the final catalog safety corrections. Nothing has been pushed, merged or deployed. Catalog 0.1.3 is the development dataset; its publication review, including a plain-English summary and the status of each unresolved issue, is in [publication-review.md](publication-review.md) and needs your approval. The release steps are in [release-checklist.md](release-checklist.md).
+
+**Changes in revision 11 (final catalog safety corrections)**
+
+- **Re-verification at runtime (issue 8):** each catalog part carries its re-verification date (`verification.dueOn`, from `reverifyDueOn`). From that date on, a Compatible or Incompatible result that uses the part becomes Needs Verification with the new reason `outdated`, keeping what the old data shows (`previousStatus`) and giving the dates. Results from current parts are untouched, so their conflicts are preserved. Plans are not built on an outdated conflict. The part summary shows "Due for re-check since …".
+- **Adapters (issue 6):** `includedAdapters[].connectorsDocumented`. A power-connector result that needs an adapter whose plugs aren't documented is Needs Verification (ambiguous) and names the plugs to confirm.
+- **Conflicting official documents (issue 9a):** entry-level `documentConflicts` (motherboard `maxMemoryGB` for now). Totals above the lower documented value, but within the recorded one, are Needs Verification (ambiguous).
+- **Seasonic PCIe counts (issue 9b):** now unknown; card power checks on those units are Needs Verification (data missing).
+- Catalog 0.1.3; controlled-date tests in `tests/reverification.test.js` and real-catalog sweeps in `tests/release-audit.test.js`.
 
 **Changes in revision 10 (final pre-release review)**
 
@@ -163,7 +171,7 @@ There's still no build step, no Node on Cloudflare and no new services. I can't 
   "critical": true,
   "status": "compatible",       // compatible | incompatible | needs-verification | not-checked
   "basis": "manufacturer",      // manufacturer | user | mixed
-  "reasonKind": "verified",     // verified | conflict | update-required | data-missing | setup-dependent | ambiguous
+  "reasonKind": "verified",     // verified | conflict | update-required | data-missing | setup-dependent | ambiguous | outdated (revision 11)
   "message": "The card needs 1× 12V-2x6; the PSU provides 1× native 12V-2x6 rated 600 W.",
   "action": null,               // what the visitor should check or do
   "evidence": [

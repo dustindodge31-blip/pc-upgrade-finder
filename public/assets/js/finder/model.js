@@ -6,7 +6,7 @@
 // basis "user" can only come from visitor input: catalog data is always "manufacturer",
 // and visitor input is always "user", whatever the input claims.
 
-import { SPEC_FIELDS, KINDS, USER_ONLY_KINDS } from "./schema.js";
+import { SPEC_FIELDS, KINDS, USER_ONLY_KINDS, reverifyDueOn } from "./schema.js";
 
 export const ROLES = ["cpu", "motherboard", "memory", "gpu", "psu", "case", "cooler"];
 export const ROLE_LABELS = {
@@ -31,7 +31,8 @@ export function catalogPart(entry) {
     manufacturer: entry.manufacturer,
     model: entry.model,
     fields,
-    verification: { verifiedOn: entry.verification.verifiedOn, status: entry.verification.status },
+    verification: { verifiedOn: entry.verification.verifiedOn, status: entry.verification.status, dueOn: reverifyDueOn(entry) },
+    documentConflicts: (entry.documentConflicts || []).map((c) => ({ ...c, source: sources[c.src] || null })),
     warnings: []
   };
   if (entry.kind === "motherboard") {

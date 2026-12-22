@@ -108,7 +108,10 @@ export const SPEC_FIELDS = {
     slotWidth: { type: T.num(1, 5), label: "Slot width" },
     powerConnectors: { type: T.list(T.obj({ type: T.enum(GPU_CONNECTORS), count: T.int(1, 4) })), label: "Power connectors" },
     // makerWording: the adapter exactly as the card maker lists it (e.g. ASUS "Adapter Cable (1 to 2)").
-    includedAdapters: { type: T.list(T.obj({ from: T.enum(["8-pin PCIe"]), fromCount: T.int(1, 4), to: T.enum(["12V-2x6"]), makerWording: T.str(200) }, { optional: ["makerWording"] })), label: "Included power adapters" },
+    // connectorsDocumented: true only when the maker states the adapter's plug types (e.g. NVIDIA "3x PCIe 8-pin
+    // cables (adapter in box)"). Anything else (false or missing) means the plugs are inferred, so results that rely on
+    // the adapter return Needs Verification (catalog 0.1.3, publication review issue 6).
+    includedAdapters: { type: T.list(T.obj({ from: T.enum(["8-pin PCIe"]), fromCount: T.int(1, 4), to: T.enum(["12V-2x6"]), makerWording: T.str(200), connectorsDocumented: T.bool() }, { optional: ["makerWording", "connectorsDocumented"] })), label: "Included power adapters" },
     required12v2x6RatingW: { type: T.enum([150, 300, 450, 600]), label: "Required 12V-2x6 cable rating (W)" },
     boardPowerW: { type: T.int(10, 1000), label: "Board power (W)" },
     psuGuidance: {
@@ -186,6 +189,24 @@ export function isIsoDate(s) {
   const d = new Date(s + "T00:00:00Z");
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
 }
+/** Fields whose documented conflicts the engine handles (see validateEntry and rules/core.js). */
+export const DOCUMENT_CONFLICT_FIELDS = { motherboard: ["maxMemoryGB"] };
+
+/**
+ * The date by which an entry's manufacturer data must be re-checked: its re-verification period and,
+ * for a board still receiving BIOS updates, its CPU support list period, whichever comes first.
+ * On or after this date the engine stops treating the entry's data as conclusive.
+ */
+export function reverifyDueOn(entry) {
+  const v = entry && entry.verification;
+  if (!v || !isIsoDate(v.verifiedOn)) return null;
+  const dates = [addMonths(v.verifiedOn, v.reverifyWindowMonths || REVERIFY_MONTHS.standard)];
+  const cs = entry.cpuSupport;
+  const maintained = entry.specs && entry.specs.stillReceivingBiosUpdates && entry.specs.stillReceivingBiosUpdates.v;
+  if (entry.kind === "motherboard" && cs && isIsoDate(cs.listCheckedOn) && maintained !== false) dates.push(addMonths(cs.listCheckedOn, REVERIFY_MONTHS.biosSupport));
+  return dates.sort()[0];
+}
+
 export function addMonths(iso, months) {
   const d = new Date(iso + "T00:00:00Z");
   const day = d.getUTCDate();
@@ -231,7 +252,7 @@ export function validateEntry(entry, options = {}) {
     warn(`model "${entry.model}" repeats the manufacturer name; parts are labelled "<manufacturer> <model>"`);
   if (!Array.isArray(entry.partNumbers) || entry.partNumbers.some((p) => typeof p !== "string" || !p.trim())) err("partNumbers must be a list of text (may be empty)");
   for (const k of ["revision", "series"]) if (entry[k] !== null && (typeof entry[k] !== "string" || !entry[k].trim())) err(`${k} must be text or null`);
-  const allowedKeys = ["id", "kind", "manufacturer", "model", "partNumbers", "revision", "series", "specs", "appearance", "sources", "verification", "cpuSupport", "synthetic"];
+  const allowedKeys = ["id", "kind", "manufacturer", "model", "partNumbers", "revision", "series", "specs", "appearance", "sources", "verification", "cpuSupport", "documentConflicts", "synthetic"];
   for (const k of Object.keys(entry)) if (!allowedKeys.includes(k)) err(`unknown property "${k}"`);
 
   // Sources
@@ -294,6 +315,28 @@ export function validateEntry(entry, options = {}) {
       if (typeErr) err(`appearance.${name} ${typeErr}`);
       if (!sourceIds.has(cell.src)) err(`appearance.${name} cites unknown source "${cell.src}"`);
       else usedSources.add(cell.src);
+    }
+  }
+
+  // Documented conflicts between two official documents (publication review issue 9a). The recorded
+  // value stays in specs; the other document's value is kept here, and the engine treats the range
+  // between them as unconfirmed. Only fields the engine handles are allowed.
+  if (entry.documentConflicts !== undefined) {
+    if (!Array.isArray(entry.documentConflicts) || !entry.documentConflicts.length) err("documentConflicts must be a non-empty list when present");
+    else for (const c of entry.documentConflicts) {
+      const allowed = DOCUMENT_CONFLICT_FIELDS[entry.kind] || [];
+      if (!c || !allowed.includes(c.field)) { err(`documentConflicts: field must be one of ${allowed.join(", ") || "(none for this kind)"}`); continue; }
+      const extra = Object.keys(c).filter((k) => !["field", "value", "src", "statement"].includes(k));
+      if (extra.length) err(`documentConflicts ${c.field}: unknown keys ${extra.join(", ")}`);
+      const problem = SPEC_FIELDS[entry.kind][c.field].type.check(c.value);
+      if (problem) err(`documentConflicts ${c.field}: value ${problem}`);
+      if (!sourceIds.has(c.src)) err(`documentConflicts ${c.field} cites unknown source "${c.src}"`);
+      else usedSources.add(c.src);
+      if (typeof c.statement !== "string" || !c.statement.trim()) err(`documentConflicts ${c.field}: statement is required`);
+      const rec = specs[c.field];
+      if (!rec) err(`documentConflicts ${c.field}: the recorded value is unknown, so there is nothing to conflict with`);
+      else if (c.field === "maxMemoryGB" && !(c.value < rec.v)) err("documentConflicts maxMemoryGB: the conflicting value must be lower than the recorded one");
+      if (rec && c.src === rec.src) err(`documentConflicts ${c.field}: the conflicting value must come from a different source`);
     }
   }
 
@@ -379,7 +422,7 @@ export function validateEntry(entry, options = {}) {
 
     // Re-verification windows
     if (isIsoDate(ver.verifiedOn)) {
-      const due = addMonths(ver.verifiedOn, REVERIFY_MONTHS.standard);
+      const due = addMonths(ver.verifiedOn, ver.reverifyWindowMonths || REVERIFY_MONTHS.standard);
       if (due <= today) err(`re-verification overdue: verified ${ver.verifiedOn}, due ${due}`);
       else if (due <= addMonths(today, 2)) warn(`re-verification due by ${due}`);
     }

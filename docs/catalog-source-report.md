@@ -1,12 +1,12 @@
 # Hardware catalog: source and validation report
 
-Stage 3 of Phase 2, with the follow-ups from the Stage 3 and Stage 5 reviews. Catalog version 0.1.2, researched and verified on 2026-12-21.
+Stage 3 of Phase 2, with the follow-ups from the Stage 3 and Stage 5 reviews and the final catalog safety corrections. Catalog version 0.1.3, researched and verified on 2026-12-21.
 
 **Status: approved as the initial development dataset (2026-12-21). Not yet approved for public release.** The review-ready report with exact model names, source URLs, unresolved issues and verification status is [publication-review.md](publication-review.md) (Stage 6A). Nothing has been pushed or deployed.
 
 ### Decisions from the Stage 3 review
 
-| # | Decision | How it is applied in 0.1.2 |
+| # | Decision | How it is applied in 0.1.3 |
 |---|---|---|
 | 1 | NVIDIA "Required System Power" is manufacturer guidance based on a specified configuration | Recorded as `recommended`. Below it: Needs Verification, never an automatic Incompatible (item 8) |
 | 2 | Accept the ASUS "1 to 3" / "1 to 2" adapter interpretation if the exact adapter and its connections are documented; daisy-chained cables are not assumed safe or sufficient | Each adapter now carries the maker's exact wording (`includedAdapters[].makerWording`), which results quote. The adapter's 8-pin plugs must be fed by separate PCIe cables unless a maker explicitly allows a daisy-chained cable (item 10) |
@@ -15,6 +15,10 @@ Stage 3 of Phase 2, with the follow-ups from the Stage 3 and Stage 5 reviews. Ca
 | 5 | Five power supplies are acceptable for V1; do not invent a sixth | Unchanged: 5 |
 | 6 | An ASUS-only motherboard catalog is acceptable for development; the UI must say so | The finder states the catalog's coverage next to the motherboard choice and in its coverage panel |
 | 7 | (Stage 5 review) Don't treat inferred dimensions on the four ASUS/PowerColor cards as confirmed lengths | Length is unknown for those cards; the published unlabeled dimensions are quoted in their notes. The case-length check returns Needs Verification for them (item 15) |
+| 8 | (Final safety corrections, issue 6) Results that rely on the ambiguous ASUS "1 to 3" / "1 to 2" adapters return Needs Verification, saying which plugs need confirming; no adapter or daisy-chained arrangement is assumed safe without maker documentation | The two ASUS adapters are marked `connectorsDocumented: false` (the three NVIDIA adapters, whose plugs NVIDIA names, are `true`). A card power check that needs such an adapter is Needs Verification and asks the visitor to confirm the plug types and count with ASUS and not to use a daisy-chained cable (item 10) |
+| 9 | (Issue 8) A conclusion that relies on manufacturer data past its re-verification date is Needs Verification, shows the dates and can't produce a Compatible verdict; current conflicts are preserved | The engine marks each check that uses an overdue catalog part (section 9). The part summary shows "Due for re-check since …". A conflict from current parts is unchanged |
+| 10 | (Issue 9a) PRIME A620M-A and TUF B650-PLUS WIFI: above 128 GB is Needs Verification while the spec page and manual disagree; not rejected without evidence | Both values are recorded (`documentConflicts`); totals above 128 GB and up to the spec-page maximum are Needs Verification and quote both documents (item 3) |
+| 11 | (Issue 9b) Confirm the Seasonic connector counts with another official Seasonic source, or mark them unknown | No second Seasonic source could be read, so the PCIe connector counts and cable layout are **unknown** and every check that depends on them is Needs Verification (item 14) |
 
 ## 1. Summary
 
@@ -110,7 +114,7 @@ Each item records what was done and why.
 2. **Ryzen 7 9800X3D listed twice by ASUS.** All eight lists were checked for duplicate rows of catalog processors; only the 9800X3D is duplicated, on four AM5 boards. The two rows differ only in the core-count text ("8" vs "8.0"), not in model, PCB or note.
    - TUF GAMING B650-PLUS WIFI: "all" and "2613". ROG STRIX B650E-I GAMING WIFI: "all" and "2611". These rows **contradict** each other. They are recorded as `minBiosIssue: "conflicting-rows"` with both values in `listedAs`. The BIOS check returns Needs Verification for every installed version, even one above both values, and tells the visitor to confirm with ASUS. **Unresolved.**
    - PRIME A620M-A: both rows "2613"; PRIME X870-P WIFI: both rows "all". These agree, so the single value is used (2613; "all" stays unknown as in item 1).
-3. **Maximum memory: manual vs current spec page.** PRIME A620M-A: 128 GB in the manual, 192 GB on the spec page. TUF GAMING B650-PLUS WIFI: 128 GB vs 256 GB. The current spec page is recorded and the conflict is noted. Higher capacities were probably added by later BIOS updates, but neither document says so.
+3. **Maximum memory: manual vs current spec page.** PRIME A620M-A: 128 GB in the manual, 192 GB on the spec page. TUF GAMING B650-PLUS WIFI: 128 GB vs 256 GB. The current spec page is recorded and the conflict is noted. Higher capacities were probably added by later BIOS updates, but neither document says so. **0.1.3 (review decision 10):** the manual's value is now recorded too, as a `documentConflicts` entry citing the manual (E21802, E21902). Up to 128 GB is Compatible, because both documents allow it. Above 128 GB and up to the spec page's value the result is Needs Verification: it quotes both documents and asks the visitor to confirm with ASUS. It is not called a conflict, because the current spec page allows it. Above the spec page's value it is still Incompatible. **Unresolved:** only ASUS can say which document is current (for example, from which BIOS version the higher capacity applies).
 4. **PRIME B450M-A II manual is out of date.** The manual (E17196) lists only 1st–3rd Gen Ryzen. The current spec page and CPU support list add Ryzen 5000, which is the entry's main upgrade scenario. The support list is used for processor support, and the manual for board details.
 5. **ROG STRIX B650E-I chipset.** The ROG spec page says "AMD B650"; the product name says B650E. The page's wording is recorded.
 6. **NVIDIA RTX 5090 adapter.** The spec table says "4x PCIe 8-pin cables (adapter in box)". The same page's preparation section says "3x PCIe 8-pin cables ... supports 3x or 4x". Four is recorded, which is the stricter figure.
@@ -120,11 +124,11 @@ Each item records what was done and why.
    - ASUS ("329 x 140 x 62.5 mm") and PowerColor ("340mm*132mm*69mm") don't label their axes: height and thickness are unknown.
    - NVIDIA labels its second dimension "Width": it is no longer recorded as height. NVIDIA doesn't state thickness in mm.
    - Every card keeps its stated slot width ("3 slot", "2.5 Slot", "2-Slot"), which the thickness check uses. A case limit given only in millimetres therefore returns Needs Verification for these cards.
-10. **ASUS GPU adapters.** The TUF RTX 5070 Ti lists "1 x Adpater Cable (1 to 3)" [sic] and the Prime RTX 5070 lists "1 x Adapter Cable (1 to 2)", without naming connector types. Each card's only power input is "1 x 16-pin", so they are recorded as three- and two-PCIe-8-pin to 16-pin adapters. **This interpretation needs approval.** The alternative is to record box contents as unknown, which makes these cards Incompatible with power supplies that have no native 12V-2x6 cable. **Approved** (review decision 2), on the condition that the exact adapter is documented: each entry stores the maker's wording ("1 x Adpater Cable (1 to 3)", "1 x Adapter Cable (1 to 2)"; NVIDIA: "N x PCIe 8-pin cables (adapter in box)"), and every result that relies on an adapter quotes it. The adapter's plugs count as satisfied only on separate PCIe cables, unless a maker explicitly allows a daisy-chained cable.
+10. **ASUS GPU adapters.** The TUF RTX 5070 Ti lists "1 x Adpater Cable (1 to 3)" [sic] and the Prime RTX 5070 lists "1 x Adapter Cable (1 to 2)", without naming connector types. Each card's only power input is "1 x 16-pin", so they are recorded as three- and two-PCIe-8-pin to 16-pin adapters. **This interpretation needs approval.** The alternative is to record box contents as unknown, which makes these cards Incompatible with power supplies that have no native 12V-2x6 cable. **Approved** (review decision 2), on the condition that the exact adapter is documented: each entry stores the maker's wording ("1 x Adpater Cable (1 to 3)", "1 x Adapter Cable (1 to 2)"; NVIDIA: "N x PCIe 8-pin cables (adapter in box)"), and every result that relies on an adapter quotes it. The adapter's plugs count as satisfied only on separate PCIe cables, unless a maker explicitly allows a daisy-chained cable. **0.1.3 (review decision 8):** the plug types and count are still not documented by ASUS, so the two adapters are marked `connectorsDocumented: false`. A card power check that would rely on one returns Needs Verification, never Compatible. The result quotes ASUS's wording, explains why the adapter would be needed (no native 12V-2x6 cable, an unrated one, or one rated too low), and asks the visitor to confirm with ASUS that the adapter takes N PCIe 8-pin (6+2-pin) plugs, outputs one 12V-2x6 plug, and whether each plug needs its own cable. It also warns against daisy-chained cables unless a maker allows them. A power supply with a native 12V-2x6 cable rated high enough doesn't need the adapter, so that result is unaffected. Real shortages (too few PCIe connectors) are still Incompatible. **Unresolved:** ASUS's manual or support would have to name the adapter's plugs.
 11. **Connector naming.** ASUS writes "16-pin", NVIDIA "PCIe Gen 5 cable", and Corsair's SF750 table "12VHPWR (12+4) pin" while its feature text says "12V-2x6". All are recorded as the 12V-2x6 connector family, and a native cable's rating is only used where it is stated.
 12. **Corsair RM1000x efficiency.** The spec table says Cybenetics Gold, but the marketing text mentions "Platinum/Titanium efficiency". The spec table is recorded; efficiency is informational only.
 13. **Corsair 12V-2x6 cable ratings.** The RM850x and SF750 pages don't state the rating of the included cable. The "600W 12V-2x6 cable" shown on the RM850x page is a separately sold accessory and isn't counted. Only the RM1000x states one ("rated for 600W").
-14. **Seasonic connector table.** The original FOCUS GX datasheet's PDF layout misaligns the table columns. It was read in raw text order, which pairs each model with its row: GX-650 "4 (2 cables)", GX-850 "6 (3 cables)".
+14. **Seasonic connector table (changed in 0.1.3, review decision 11).** The original FOCUS GX datasheet's PDF layout misaligns the table columns. 0.1.2 read it in raw text order and paired GX-650 with "4 (2 cables)" and GX-850 with "6 (3 cables)". Re-checking the saved text shows the PCI-E values ("6 (3 cables)", "6 (3 cables)", "4 (2 cables)", "4 (2 cables)", "2 (1 cables)") are **not printed on the model rows**; only the EPS value "2" is on each model's own row. The pairing was therefore an inference from their order. A second official Seasonic source was sought: the FOCUS GX product page shows cables in tabs rendered by scripts and now returns HTTP 403 (bot protection, not bypassed), and the full datasheet is too large to fetch again. Because the counts can't be confirmed, **`pcieConnectors` and `pcieCableRuns` are unknown** for both units. The EPS count (2) stays, because it is on the models' own rows. Every card power check on these units is now Needs Verification (data missing), never Compatible or Incompatible on these counts. **Unresolved:** a second official Seasonic document (manual, cable list, or a readable product page) would restore the values.
 15. **Graphics card length from unlabeled dimensions (resolved in 0.1.2 by review decision 7).** ASUS and PowerColor list three unlabeled values: ASUS TUF RTX 5070 Ti "329 x 140 x 62.5 mm", ASUS Prime RTX 5070 "304 x 126 x 50 mm", ASUS Dual RTX 5060 "228 x 123 x 50 mm", PowerColor Red Devil "340mm*132mm*69mm" ("352mm*149mm*69mm with bracket"). 0.1.1 recorded the first value as length. In 0.1.2 length is **unknown** for these four cards, because neither maker says which value is the length. The values are quoted in each entry's notes so visitors can compare them with their case, and the case-length check returns Needs Verification. Slot width is still used for the thickness check. Still unresolved: a labeled length from ASUS or PowerColor would let these cards be checked conclusively.
 
 ## 6. Rejected candidates
@@ -153,11 +157,13 @@ Each item records what was done and why.
   - Board power is unstated for PowerColor and ASUS cards. Thickness in mm and height are unknown for every card (item 9); slot width is known for all ten.
   - Length is unknown for the PowerColor and three ASUS cards (item 15), so their case-length check is always Needs Verification.
   - No card in the catalog documents a requirement for separate PCIe cables (`pcieCableGuidance`). No power supply documents daisy-chain guidance (`pcieDaisyChain`). Those D3 paths are covered by synthetic tests only.
+  - The two ASUS adapters' plugs aren't documented (item 10), so those cards' power checks that need the adapter are always Needs Verification.
 - **Memory.** Module heights aren't on the G.SKILL specification pages, except the Flare X5 (33 mm, from the page's series description).
 - **Power supplies.**
   - The Corsair RMx pages don't state the form factor.
   - The SF750 page gives no dimensions.
   - The original FOCUS GX datasheet doesn't state an ATX version.
+  - Seasonic FOCUS GX PCIe connector counts and cable layout are unknown (item 14). With no daisy-chained cable layout on any real unit, the D3 cable-run paths are now exercised by synthetic tests only.
   - Official extra cables (`officialCables`) were not researched and are unknown for every unit.
 - **Appearance.** Finish is recorded only where the product name states it (two white graphics cards). No memory kit or power supply has a documented colour.
 
@@ -166,7 +172,7 @@ Each item records what was done and why.
 | Check | Result |
 |---|---|
 | `node tools/validate-data.js` | 37 entries, 0 errors, 0 warnings |
-| `node --test "tests/**/*.test.js"` | all tests pass, including 16 real-catalog tests in `tests/catalog.test.js` |
+| `node --test "tests/**/*.test.js"` | 187 tests pass, including the real-catalog tests in `tests/catalog.test.js` and the safety sweeps in `tests/release-audit.test.js` |
 | `node tools/schema-doc.js --check` | up to date |
 | `node tools/source-report.js --check` | up to date |
 | `node tools/release-check.js` | passes |
@@ -179,7 +185,9 @@ The real-hardware scenarios in `tests/catalog.test.js` include:
 - A four-module DDR4 kit on a two-slot Mini-ITX board.
 - Display output with and without integrated graphics.
 - D2 on the three dual-connector ASUS boards.
-- D3 with the three-input PowerColor card on Seasonic's daisy-chained cables (compatible with 3 cables, Needs Verification with 2, Incompatible with 2 connectors).
+- D3 (0.1.3): Seasonic PCIe counts are unknown, so no card power check on those units is conclusive; the PowerColor card on the SF750 (2 connectors) is still Incompatible.
+- The ASUS adapters (0.1.3): Needs Verification on every power supply where the adapter would be needed, with the plug-confirmation action.
+- Maximum memory on the two ASUS boards whose documents disagree (0.1.3): 128 GB Compatible, above 128 GB Needs Verification, above the spec-page maximum Incompatible.
 - 12V-2x6 cards against documented and undocumented cable ratings.
 - D1 with stated minimums (Sapphire, PowerColor), NVIDIA's configuration-dependent figures, and a partner card next to NVIDIA's reference figure.
 - The 9800X3D's contradictory ASUS rows: Needs Verification with no BIOS, an old BIOS, and a BIOS newer than both listed values.
@@ -194,11 +202,21 @@ The real-hardware scenarios in `tests/catalog.test.js` include:
 
 The validator reports entries due within two months as warnings, and overdue entries as errors.
 
+**At runtime (0.1.3, review decision 9).** Validation only protects a release; a published site keeps running after these dates. So the engine also compares each catalog part's re-verification date (`reverifyDueOn`: the specs' window, or six months after the CPU support list was checked, whichever is first) with the visitor's date:
+
+- From the due date on, every Compatible or Incompatible result that uses an overdue part becomes **Needs Verification** (reason "outdated"). The message says what the data would show ("On the data we have, it would pass / would show a conflict / would need a BIOS update"), the note gives each part's checked and due dates, and the action points to the manufacturer's pages.
+- Needs Verification results that use an overdue part keep their reason and gain the same note.
+- A check whose parts are all current is untouched, so a conflict between current parts is preserved and still makes the verdict Incompatible.
+- An overdue part can therefore never contribute to a Compatible verdict. Upgrade plans are not built on a conflict that is only outdated, and plan labels follow the verdict.
+- The part summary shows "Due for re-check since <date>".
+
+Controlled-date tests are in `tests/reverification.test.js` (synthetic) and `tests/release-audit.test.js` (the real catalog at 2027-06-21 and 2027-12-21).
+
 ## 10. Per-entry sources (generated)
 
 <!-- GENERATED:START (tools/source-report.js) -->
 
-Generated from `public/data/catalog/` (catalog version 0.1.2). Validation as of 2026-12-21: **37 entries, 0 errors, 0 warnings.**
+Generated from `public/data/catalog/` (catalog version 0.1.3). Validation as of 2026-12-21: **37 entries, 0 errors, 0 warnings.**
 
 | Kind | Entries | Fully verified | Partial | Unknown values |
 |---|---|---|---|---|
@@ -206,7 +224,7 @@ Generated from `public/data/catalog/` (catalog version 0.1.2). Validation as of 
 | Motherboards | 8 | 0 | 8 | 27 |
 | Graphics cards | 10 | 0 | 10 | 80 |
 | Memory kits | 6 | 1 | 5 | 6 |
-| Power supplies | 5 | 0 | 5 | 15 |
+| Power supplies | 5 | 0 | 5 | 19 |
 
 ### Processors
 
@@ -395,7 +413,7 @@ Unknown: `maxMemoryPerSlotGB`, `biosBoardCode`, `stillReceivingBiosUpdates`.
 | `amd-ryzen-7-9700x` | 2613 |  |
 | `amd-ryzen-7-9800x3d` | 2613 | ASUS lists this processor 2 times; every row gives 2613. |
 
-Notes: Maximum memory: the current spec page states 192 GB; the user guide (E21802) states 128 GB. The current spec page is recorded. Spec page: "ECC and Non-ECC, Un-buffered Memory". Manual: "Ensure to connect the 8-pin power plug." PCIe 4.0 x16 mode applies to Ryzen 9000/7000; x8/x4 with Ryzen 8000.
+Notes: Maximum memory: the current spec page states 192 GB; the user guide (E21802) states 128 GB. Both values are recorded (catalog 0.1.3): totals above 128 GB return Needs Verification while the two documents disagree. Spec page: "ECC and Non-ECC, Un-buffered Memory". Manual: "Ensure to connect the 8-pin power plug." PCIe 4.0 x16 mode applies to Ryzen 9000/7000; x8/x4 with Ryzen 8000.
 
 #### ASUS TUF GAMING B650-PLUS WIFI (`asus-tuf-gaming-b650-plus-wifi`)
 
@@ -417,7 +435,7 @@ Unknown: `maxMemoryPerSlotGB`, `biosBoardCode`, `stillReceivingBiosUpdates`.
 | `amd-ryzen-7-9700x` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. |
 | `amd-ryzen-7-9800x3d` | unknown | ASUS lists this processor 2 times with different "Validated since BIOS" values ("all" and 2613). The rows can't be reconciled from the page, so the minimum version is recorded as unknown and no conclusive BIOS result is given. |
 
-Notes: Manual: "Ensure to connect the 8-pin power plug, or connect both the 8-pin and 4-pin power plugs." (the 4-pin connector is optional). Maximum memory: spec page 256 GB, user guide 128 GB; the current spec page is recorded. The primary slot is listed as "PCIe 4.0/3.0 x16" for Ryzen 9000/7000; with Ryzen 8000 it runs x8/x4.
+Notes: Manual: "Ensure to connect the 8-pin power plug, or connect both the 8-pin and 4-pin power plugs." (the 4-pin connector is optional). Maximum memory: spec page 256 GB, user guide 128 GB. Both values are recorded (catalog 0.1.3): totals above 128 GB return Needs Verification while the two documents disagree. The primary slot is listed as "PCIe 4.0/3.0 x16" for Ryzen 9000/7000; with Ryzen 8000 it runs x8/x4.
 
 #### ASUS ROG STRIX B650E-I GAMING WIFI (`asus-rog-strix-b650e-i-gaming-wifi`)
 
@@ -586,7 +604,7 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 Unknown: `lengthMm`, `heightMm`, `thicknessMm`, `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `pcieInterface`, `coolerDesign`, `fanCount`, `appearance.finish`.
 
-Notes: Power connectors: "1 x 16-pin" (recorded as 12V-2x6). Accessories include "1 x Adpater Cable (1 to 3)" [sic]; with a single 16-pin input this is recorded as a three-PCIe-8-pin to 16-pin adapter, though ASUS does not name the connector types. Board power and PCIe lane count are not stated. AURA SYNC: ARGB. ASUS lists "Dimensions" as "329 x 140 x 62.5 mm" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown (catalog 0.1.2), so the case-length check returns Needs Verification. The stated slot width is used for thickness checks.
+Notes: Power connectors: "1 x 16-pin" (recorded as 12V-2x6). Accessories include "1 x Adpater Cable (1 to 3)" [sic]; with a single 16-pin input it is recorded as a three-input adapter to 16-pin, but ASUS does not name the connector types, so it is marked as not documented (catalog 0.1.3): power-connector results that rely on it return Needs Verification. Board power and PCIe lane count are not stated. AURA SYNC: ARGB. ASUS lists "Dimensions" as "329 x 140 x 62.5 mm" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown (catalog 0.1.2), so the case-length check returns Needs Verification. The stated slot width is used for thickness checks.
 
 #### ASUS Prime GeForce RTX 5070 12GB GDDR7 (`asus-prime-geforce-rtx-5070`)
 
@@ -600,7 +618,7 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 Unknown: `lengthMm`, `heightMm`, `thicknessMm`, `required12v2x6RatingW`, `boardPowerW`, `pcieCableGuidance`, `pcieInterface`, `coolerDesign`, `fanCount`.
 
-Notes: Power connectors: "1 x 16-pin" (recorded as 12V-2x6). Accessories include "1 x Adapter Cable (1 to 2)", recorded as a two-PCIe-8-pin to 16-pin adapter (ASUS does not name the connector types). Board power and PCIe lane count are not stated. ASUS lists "Dimensions" as "304 x 126 x 50 mm" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown (catalog 0.1.2), so the case-length check returns Needs Verification. The stated slot width is used for thickness checks.
+Notes: Power connectors: "1 x 16-pin" (recorded as 12V-2x6). Accessories include "1 x Adapter Cable (1 to 2)", recorded as a two-input adapter to 16-pin, but ASUS does not name the connector types, so it is marked as not documented (catalog 0.1.3): power-connector results that rely on it return Needs Verification. Board power and PCIe lane count are not stated. ASUS lists "Dimensions" as "304 x 126 x 50 mm" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown (catalog 0.1.2), so the case-length check returns Needs Verification. The stated slot width is used for thickness checks.
 
 #### ASUS Dual GeForce RTX 5060 White Edition 8GB GDDR7 (`asus-dual-geforce-rtx-5060-white`)
 
@@ -742,12 +760,12 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [FOCUS GX datasheet (FOCUS-GX-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GX-FX.pdf) | datasheet | Seasonic | 2026-12-21 | wattage, epsConnectors, pcieConnectors, pcieCableRuns, cable12v2x6, lengthMm, efficiencyRating |
+| [FOCUS GX datasheet (FOCUS-GX-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GX-FX.pdf) | datasheet | Seasonic | 2026-12-21 | wattage, epsConnectors, cable12v2x6, lengthMm, efficiencyRating |
 | [FOCUS GX product page](https://seasonic.com/focus-gx/) | manufacturer-spec | Seasonic | 2026-12-21 | formFactor, modular |
 
-Unknown: `atxVersion`, `pcieDaisyChain`, `officialCables`.
+Unknown: `atxVersion`, `pcieConnectors`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`.
 
-Notes: Datasheet connector table: EPS 12V/ATX 12V (8P/4P): 2; PCI-E (8P/6P): "4 (2 cables)", i.e. two cables with two connectors each; no 12V-2x6 cable listed. Dimensions: 140 mm (L) x 150 mm (W) x 86 mm (H). The datasheet does not state an ATX version, and neither it nor the multilingual manual says whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" from the product page.
+Notes: Datasheet connector table: EPS 12V/ATX 12V (8P/4P): 2, printed on the model's own row. PCIe connector and cable counts are unknown (catalog 0.1.3): in the datasheet's connector table the PCI-E (8P/6P) values ("6 (3 cables)", "6 (3 cables)", "4 (2 cables)", "4 (2 cables)", "2 (1 cables)") are not printed on the model rows, so which value belongs to the GX-650 is an inference from their order, and no second Seasonic source could be read to confirm it (the product page's cable tabs are rendered by scripts and the page now returns HTTP 403). No 12V-2x6 cable or column is listed. Dimensions: 140 mm (L) x 150 mm (W) x 86 mm (H). The datasheet does not state an ATX version, and neither it nor the multilingual manual says whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" from the product page.
 
 #### Seasonic FOCUS GX-850 (`seasonic-focus-gx-850`)
 
@@ -755,11 +773,11 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [FOCUS GX datasheet (FOCUS-GX-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GX-FX.pdf) | datasheet | Seasonic | 2026-12-21 | wattage, epsConnectors, pcieConnectors, pcieCableRuns, cable12v2x6, lengthMm, efficiencyRating |
+| [FOCUS GX datasheet (FOCUS-GX-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GX-FX.pdf) | datasheet | Seasonic | 2026-12-21 | wattage, epsConnectors, cable12v2x6, lengthMm, efficiencyRating |
 | [FOCUS GX product page](https://seasonic.com/focus-gx/) | manufacturer-spec | Seasonic | 2026-12-21 | formFactor, modular |
 
-Unknown: `atxVersion`, `pcieDaisyChain`, `officialCables`.
+Unknown: `atxVersion`, `pcieConnectors`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`.
 
-Notes: Datasheet connector table: EPS 12V/ATX 12V (8P/4P): 2; PCI-E (8P/6P): "6 (3 cables)", i.e. three cables with two connectors each; no 12V-2x6 cable listed. This is the original FOCUS GX, not the FOCUS GX ATX 3.1 models. No ATX version or daisy-chain guidance is stated.
+Notes: Datasheet connector table: EPS 12V/ATX 12V (8P/4P): 2, printed on the model's own row. PCIe connector and cable counts are unknown (catalog 0.1.3): the datasheet's PCI-E (8P/6P) values are not printed on the model rows, so which value belongs to the GX-850 is an inference from their order, and no second Seasonic source could be read to confirm it (the product page's cable tabs are rendered by scripts and the page now returns HTTP 403). No 12V-2x6 cable or column is listed. This is the original FOCUS GX, not the FOCUS GX ATX 3.1 models. No ATX version or daisy-chain guidance is stated.
 
 <!-- GENERATED:END -->

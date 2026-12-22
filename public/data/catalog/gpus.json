@@ -468,7 +468,8 @@
               "from": "8-pin PCIe",
               "fromCount": 4,
               "to": "12V-2x6",
-              "makerWording": "4x PCIe 8-pin cables (adapter in box)"
+              "makerWording": "4x PCIe 8-pin cables (adapter in box)",
+              "connectorsDocumented": true
             }
           ],
           "src": "s1"
@@ -570,7 +571,8 @@
               "from": "8-pin PCIe",
               "fromCount": 3,
               "to": "12V-2x6",
-              "makerWording": "3x PCIe 8-pin cables (adapter in box)"
+              "makerWording": "3x PCIe 8-pin cables (adapter in box)",
+              "connectorsDocumented": true
             }
           ],
           "src": "s1"
@@ -672,7 +674,8 @@
               "from": "8-pin PCIe",
               "fromCount": 2,
               "to": "12V-2x6",
-              "makerWording": "2x PCIe 8-pin cables (adapter in box)"
+              "makerWording": "2x PCIe 8-pin cables (adapter in box)",
+              "connectorsDocumented": true
             }
           ],
           "src": "s1"
@@ -773,7 +776,8 @@
               "from": "8-pin PCIe",
               "fromCount": 3,
               "to": "12V-2x6",
-              "makerWording": "1 x Adpater Cable (1 to 3)"
+              "makerWording": "1 x Adpater Cable (1 to 3)",
+              "connectorsDocumented": false
             }
           ],
           "src": "s1"
@@ -844,7 +848,7 @@
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "Power connectors: \"1 x 16-pin\" (recorded as 12V-2x6). Accessories include \"1 x Adpater Cable (1 to 3)\" [sic]; with a single 16-pin input this is recorded as a three-PCIe-8-pin to 16-pin adapter, though ASUS does not name the connector types. Board power and PCIe lane count are not stated. AURA SYNC: ARGB. ASUS lists \"Dimensions\" as \"329 x 140 x 62.5 mm\" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown (catalog 0.1.2), so the case-length check returns Needs Verification. The stated slot width is used for thickness checks."
+        "notes": "Power connectors: \"1 x 16-pin\" (recorded as 12V-2x6). Accessories include \"1 x Adpater Cable (1 to 3)\" [sic]; with a single 16-pin input it is recorded as a three-input adapter to 16-pin, but ASUS does not name the connector types, so it is marked as not documented (catalog 0.1.3): power-connector results that rely on it return Needs Verification. Board power and PCIe lane count are not stated. AURA SYNC: ARGB. ASUS lists \"Dimensions\" as \"329 x 140 x 62.5 mm\" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown (catalog 0.1.2), so the case-length check returns Needs Verification. The stated slot width is used for thickness checks."
       }
     },
     {
@@ -892,7 +896,8 @@
               "from": "8-pin PCIe",
               "fromCount": 2,
               "to": "12V-2x6",
-              "makerWording": "1 x Adapter Cable (1 to 2)"
+              "makerWording": "1 x Adapter Cable (1 to 2)",
+              "connectorsDocumented": false
             }
           ],
           "src": "s1"
@@ -955,7 +960,7 @@
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "Power connectors: \"1 x 16-pin\" (recorded as 12V-2x6). Accessories include \"1 x Adapter Cable (1 to 2)\", recorded as a two-PCIe-8-pin to 16-pin adapter (ASUS does not name the connector types). Board power and PCIe lane count are not stated. ASUS lists \"Dimensions\" as \"304 x 126 x 50 mm\" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown (catalog 0.1.2), so the case-length check returns Needs Verification. The stated slot width is used for thickness checks."
+        "notes": "Power connectors: \"1 x 16-pin\" (recorded as 12V-2x6). Accessories include \"1 x Adapter Cable (1 to 2)\", recorded as a two-input adapter to 16-pin, but ASUS does not name the connector types, so it is marked as not documented (catalog 0.1.3): power-connector results that rely on it return Needs Verification. Board power and PCIe lane count are not stated. ASUS lists \"Dimensions\" as \"304 x 126 x 50 mm\" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown (catalog 0.1.2), so the case-length check returns Needs Verification. The stated slot width is used for thickness checks."
       }
     },
     {

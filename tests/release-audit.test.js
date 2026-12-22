@@ -219,3 +219,65 @@ test("visitor-entered prices are the only prices, and partial pricing is never p
   if (q) { assert.equal(q.price.overBudget, true); assert.equal(q.price.remainingBudget, -150); assert.equal(q.price.withinBudget, null); assert.equal(over.plans.at(-1).id, q.id); }
   for (const x of over.plans) assertPlanHonest(x, `priced/${x.id}`, { visitorParts: false });
 });
+
+// ── Catalog safety corrections (catalog 0.1.3, publication review issues 6, 8, 9a and 9b) ──
+const ASUS_ADAPTER_CARDS = GPUS.filter((g) => ((g.fields.includedAdapters && g.fields.includedAdapters.v) || []).some((a) => a.connectorsDocumented !== true));
+const SEASONIC = PSUS.filter((p) => /^seasonic-/.test(p.id));
+const CONFLICTED_BOARDS = BOARDS.filter((b) => (b.documentConflicts || []).length);
+
+test("issue 6/9b sweep: undocumented adapters and unknown Seasonic PCIe counts never give a conclusive card power result", () => {
+  assert.equal(ASUS_ADAPTER_CARDS.length, 2);
+  assert.equal(SEASONIC.length, 2);
+  for (const p of SEASONIC) assert.equal(p.fields.pcieConnectors ? p.fields.pcieConnectors.v : null, null, `${p.id} PCIe count must stay unknown until confirmed`);
+  for (const gpu of GPUS) for (const psu of PSUS) {
+    const c = evaluateBuild(createBuild({ gpu, psu }), { today: TODAY }).checks.find((x) => x.id === "gpu-power-connectors");
+    if (SEASONIC.includes(psu) && gpu.fields.powerConnectors && (gpu.fields.powerConnectors.v || []).length)
+      assert.equal(c.status, STATUS.VERIFY, `${gpu.id}/${psu.id}: ${c.message}`);
+    if (ASUS_ADAPTER_CARDS.includes(gpu) && c.status === STATUS.COMPATIBLE)
+      assert.doesNotMatch(c.message, /adapter/i, `${gpu.id}/${psu.id} passed on its undocumented adapter`);
+  }
+});
+
+test("issue 9a sweep: totals above 128 GB on the two ASUS boards are Needs Verification, never a conflict, below the recorded maximum", () => {
+  assert.deepEqual(CONFLICTED_BOARDS.map((b) => b.id).sort(), ["asus-prime-a620m-a", "asus-tuf-gaming-b650-plus-wifi"]);
+  let disputed = 0;
+  for (const motherboard of CONFLICTED_BOARDS) {
+    const max = motherboard.fields.maxMemoryGB.v, slots = motherboard.fields.memorySlots.v;
+    for (const per of [16, 32, 48, 64]) for (const count of [1, 2, 4].filter((n) => n <= slots)) {
+      const total = per * count;
+      const memory = [userPart("memory", { type: "DDR5", moduleType: "UDIMM", ecc: false, moduleCount: count, capacityPerModuleGB: per, totalGB: total })];
+      const c = evaluateBuild(createBuild({ cpu: CPUS.find((x) => x.fields.socket.v === "AM5"), motherboard, memory }), { today: TODAY }).checks.find((x) => x.id === "memory-slots-capacity");
+      if (motherboard.fields.maxMemoryPerSlotGB && per > motherboard.fields.maxMemoryPerSlotGB.v) continue;
+      if (total > 128 && total <= max) {
+        assert.equal(c.status, STATUS.VERIFY, `${motherboard.id} ${total} GB: ${c.message}`);
+        assert.equal(c.reasonKind, REASON.AMBIGUOUS);
+        assert.match(c.message, /documents disagree/);
+        disputed++;
+      }
+      if (total <= 128) assert.notEqual(c.status, STATUS.INCOMPATIBLE, `${motherboard.id} ${total} GB`);
+    }
+  }
+  assert.ok(disputed >= 2, `${disputed} disputed capacities checked`);
+});
+
+test("issue 8 sweep: at each re-verification date no real-catalog build or check is conclusive on outdated data", () => {
+  for (const today of ["2027-06-21", "2027-12-21"]) {
+    let outdated = 0;
+    for (const cpu of CPUS) for (const motherboard of BOARDS) for (const gpu of [GPUS[0], GPUS[4], noGpu()]) for (const psu of PSUS) {
+      const mem = MEMORY.find((m) => m.fields.type.v === motherboard.fields.memoryType.v);
+      const r = evaluateBuild(createBuild({ cpu, motherboard, memory: [mem], gpu, psu, case: userCase, cooler: userCooler, installedBios: "9999" }), { today });
+      assertHonest(r, `${today} ${cpu.id}/${motherboard.id}`);
+      assert.notEqual(r.verdict.status, STATUS.COMPATIBLE);
+      for (const c of r.checks) {
+        if (c.reasonKind === REASON.OUTDATED) { outdated++; assert.match(c.notes.at(-1), /due for re-check 2027-/); }
+        // Every check that uses a board is no longer conclusive once the boards are due.
+        if (c.status !== STATUS.NOT_CHECKED && c.reasonKind !== REASON.NOT_APPLICABLE && c.evidence && c.evidence.some((e) => e.role === "motherboard" && e.basis === "manufacturer"))
+          assert.equal(c.status, STATUS.VERIFY, `${today} ${cpu.id}/${motherboard.id} ${c.id}: ${c.status}`);
+      }
+    }
+    assert.ok(outdated > 0, today);
+  }
+  // Before the first date nothing is marked outdated.
+  const r = evaluateBuild(createBuild({ cpu: CPUS[0], motherboard: BOARDS[0], memory: [MEMORY[0]], gpu: GPUS[0], psu: PSUS[0] }), { today: "2027-06-20" });
+  assert.ok(r.checks.every((c) => c.reasonKind !== REASON.OUTDATED));
+});

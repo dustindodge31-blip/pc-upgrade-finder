@@ -123,6 +123,19 @@ export const gpuPowerConnectors = {
         const adapter = adapters && adapters.v.find((a) => a.to === "12V-2x6");
         const official = (val(psu, "officialCables") || []).find((x) => x.provides === "12V-2x6" && (x.ratedW ? meets(x.ratedW) : false));
         const viaAdapter = adapter ? pcieArrangement(pcieNeeded + adapter.fromCount * h12Needed, psu, gpu) : null;
+        if (viaAdapter && (viaAdapter.kind === "ok" || viaAdapter.kind === "pigtail") && adapter.connectorsDocumented !== true) {
+          // Publication review issue 6: the maker lists an adapter without naming its plugs. The plug type and
+          // count are inferred from the card's input, so a pass can't be confirmed from documentation.
+          push(viaAdapter.ev); push([evidence("gpu", gpu, "includedAdapters")]);
+          const n = adapter.fromCount * h12Needed;
+          const maker = gpu.manufacturer || "The card maker";
+          return result(STATUS.VERIFY, REASON.AMBIGUOUS,
+            `${unrated.length ? "The power supply's own 12V-2x6 cable has no documented power rating" : lowRated.length ? "The power supply's own 12V-2x6 cable is rated too low for this card" : "This power supply has no native 12V-2x6 cable"}, so the card's included adapter would be needed. ` +
+            `${maker} lists it only as "${adapter.makerWording || "an adapter cable"}" and doesn't say which plugs it has. It looks like ${n} PCIe 8-pin inputs to one 16-pin (12V-2x6) plug, ` +
+            `and the power supply has enough PCIe connectors for that, but the adapter's plugs aren't documented, so this isn't confirmed.`, {
+              ...g, notes, action: `Confirm with ${maker} (manual or support) that the included adapter takes ${n} PCIe 8-pin (6+2-pin) plugs and outputs one 12V-2x6 (16-pin) plug, ` +
+                `and whether each plug must come from a separate PCIe cable. Don't use a daisy-chained cable (two plugs on one cable) for it unless the card or power supply maker says that's allowed.` });
+        }
         if (viaAdapter && (viaAdapter.kind === "ok" || viaAdapter.kind === "pigtail")) {
           pcieTotal = 0;
           push(viaAdapter.ev); push([evidence("gpu", gpu, "includedAdapters")]);

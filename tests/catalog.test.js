@@ -188,16 +188,31 @@ test("D2: documented-optional second CPU connector on real ASUS boards", () => {
 });
 
 // ── D3: PCIe connectors vs cable runs on real power supplies ───────────────
-test("D3: three-input card on daisy-chained Seasonic cables", () => {
-  const card = P("powercolor-red-devil-spectral-white-rx-9070-xt"); // three 8-pin inputs
-  // 6 connectors on 3 cables: one cable per input is possible.
-  expect(run({ gpu: card, psu: P("seasonic-focus-gx-850") }).by["gpu-power-connectors"], "compatible");
-  // 4 connectors on 2 cables, no documented daisy-chain guidance → can't be confirmed.
-  expect(run({ gpu: card, psu: P("seasonic-focus-gx-650") }).by["gpu-power-connectors"], "needs-verification", { reason: "ambiguous", message: /only 2 separate cables/ });
-  // Only 2 PCIe connectors at all → incompatible.
-  expect(run({ gpu: card, psu: P("corsair-sf750-2024") }).by["gpu-power-connectors"], "incompatible", { message: /3 PCIe 8-pin\/6-pin inputs needed; the power supply has 2/ });
-  // Two-input card on two daisy-chained cables: one cable per input is still possible.
-  expect(run({ gpu: P("sapphire-pulse-rx-9070-xt"), psu: P("seasonic-focus-gx-650") }).by["gpu-power-connectors"], "compatible");
+// Catalog 0.1.3 (publication review issue 9b): the Seasonic FOCUS GX PCIe connector and cable counts are
+// unknown, because the datasheet's PCI-E column isn't printed on the model rows and no second Seasonic
+// source could be read. Every graphics card power check on those units is therefore Needs Verification.
+// D3's daisy-chain paths are covered by synthetic tests (tests/rules.test.js).
+test("D3 (0.1.3): Seasonic FOCUS GX PCIe counts are unknown, so card power connections are never conclusive", () => {
+  for (const psu of ["seasonic-focus-gx-650", "seasonic-focus-gx-850"]) {
+    const e = catalog.get(psu);
+    assert.equal(e.specs.pcieConnectors, null, `${psu}: pcieConnectors unknown`);
+    assert.equal(e.specs.pcieCableRuns, null, `${psu}: pcieCableRuns unknown`);
+    assert.ok(e.verification.unknownFields.includes("specs.pcieConnectors") && e.verification.unknownFields.includes("specs.pcieCableRuns"));
+    assert.match(e.verification.notes, /not printed on the model rows/);
+    assert.equal(e.specs.epsConnectors.v, 2, "the EPS count is on the model's own row and stays");
+    for (const gpu of data.gpu) {
+      const c = run({ gpu: P(gpu.id), psu: P(psu) }).by["gpu-power-connectors"];
+      if (gpu.specs.powerConnectors.v.length === 0) continue;
+      assert.notEqual(c.status, "compatible", `${gpu.id} on ${psu}: ${c.message}`);
+      if (c.status === "needs-verification" && gpu.specs.powerConnectors.v.every((x) => x.type !== "12V-2x6")) assert.equal(c.reasonKind, "data-missing", `${gpu.id} on ${psu}`);
+    }
+  }
+  // Sapphire PULSE RX 9070 XT (two 8-pin inputs) on the GX-650: previously Compatible, now unconfirmed.
+  expect(run({ gpu: P("sapphire-pulse-rx-9070-xt"), psu: P("seasonic-focus-gx-650") }).by["gpu-power-connectors"], "needs-verification", { reason: "data-missing" });
+  // Other power supplies are unaffected: the three-input PowerColor card on the SF750 (2 PCIe connectors) is still a documented conflict.
+  expect(run({ gpu: P("powercolor-red-devil-spectral-white-rx-9070-xt"), psu: P("corsair-sf750-2024") }).by["gpu-power-connectors"], "incompatible", { message: /3 PCIe 8-pin\/6-pin inputs needed; the power supply has 2/ });
+  // The EPS check on the Seasonic units still uses the unambiguous EPS count.
+  expect(run({ motherboard: P("asus-prime-x870-p-wifi"), psu: P("seasonic-focus-gx-650") }).by["cpu-power-connectors"], "compatible");
 });
 
 test("D3: 12V-2x6 cards, cable ratings and the card maker's adapter", () => {
@@ -206,20 +221,52 @@ test("D3: 12V-2x6 cards, cable ratings and the card maker's adapter", () => {
   expect(C("nvidia-geforce-rtx-5090-founders-edition", "corsair-rm1000x-2024"), "compatible", { message: /provides/ });
   // RM850x: the native cable's rating isn't documented and only 3 PCIe connectors exist for a 4-input adapter.
   expect(C("nvidia-geforce-rtx-5090-founders-edition", "corsair-rm850x-2024"), "needs-verification", { reason: "ambiguous", message: /rating isn't documented/ });
-  // RTX 5070 FE: the in-box adapter needs two 8-pin cables, which the RM850x has as separate cables.
+  // RTX 5070 FE: NVIDIA documents the adapter's plugs ("2x PCIe 8-pin cables (adapter in box)"), and the RM850x has them as separate cables.
   expect(C("nvidia-geforce-rtx-5070-founders-edition", "corsair-rm850x-2024"), "compatible", { message: /included adapter/ });
-  // RTX 5090 FE on a Seasonic FOCUS GX-850: 6 connectors on 3 cables for a 4-input adapter → unconfirmed.
-  expect(C("nvidia-geforce-rtx-5090-founders-edition", "seasonic-focus-gx-850"), "needs-verification", { reason: "ambiguous" });
   // SF750: only 2 PCIe connectors for a 3-input adapter, and its native cable's rating is undocumented → unconfirmed.
   expect(C("asus-tuf-gaming-geforce-rtx-5070-ti-oc", "corsair-sf750-2024"), "needs-verification", { reason: "ambiguous", message: /rating isn't documented/ });
-  // The card maker's adapter is quoted as the maker lists it, and fed from separate cables (3 cables on the GX-850).
-  const tuf = C("asus-tuf-gaming-geforce-rtx-5070-ti-oc", "seasonic-focus-gx-850");
-  expect(tuf, "compatible", { message: /included adapter \(listed as "1 x Adpater Cable \(1 to 3\)", 3× 8-pin PCIe to 12V-2x6\)/ });
-  assert.ok(tuf.notes.some((n) => /Uses 3 separate PCIe cables/.test(n)), "daisy-chained cables are not assumed");
-  expect(C("asus-prime-geforce-rtx-5070", "seasonic-focus-gx-650"), "compatible", { message: /"1 x Adapter Cable \(1 to 2\)"/ });
-  expect(C("nvidia-geforce-rtx-5080-founders-edition", "seasonic-focus-gx-650"), "needs-verification", { reason: "ambiguous" });
-  // Modular cables from other models are never counted.
-  assert.ok(C("sapphire-pulse-rx-9060-xt-oc-16gb", "corsair-rm850x-2024").notes.some((n) => /aren't interchangeable/.test(n)));
+  // A native 600 W cable needs no adapter, so the ASUS cards are confirmed on the RM1000x.
+  expect(C("asus-tuf-gaming-geforce-rtx-5070-ti-oc", "corsair-rm1000x-2024"), "compatible", { message: /provides the card's power connectors\.$/ });
+  assert.ok(C("asus-tuf-gaming-geforce-rtx-5070-ti-oc", "corsair-rm1000x-2024").notes.some((n) => /native 12V-2x6 cable \(rated 600 W\)/.test(n)));
+});
+
+test("ASUS adapters (0.1.3, publication review issue 6): '1 to 3' / '1 to 2' never confirm a connection", () => {
+  const C = (gpu, psu) => run({ gpu: P(gpu), psu: P(psu) }).by["gpu-power-connectors"];
+  for (const [gpu, wording, n] of [["asus-tuf-gaming-geforce-rtx-5070-ti-oc", "1 x Adpater Cable (1 to 3)", 3], ["asus-prime-geforce-rtx-5070", "1 x Adapter Cable (1 to 2)", 2]]) {
+    const adapter = catalog.get(gpu).specs.includedAdapters.v[0];
+    assert.equal(adapter.connectorsDocumented, false, `${gpu}: plugs not documented by ASUS`);
+    assert.equal(adapter.makerWording, wording);
+    for (const psu of data.psu) {
+      const c = C(gpu, psu.id);
+      const usesAdapter = (c.evidence || []).some((e) => e.field === "includedAdapters");
+      if (c.status === "compatible") assert.ok(!usesAdapter && c.notes.some((x) => /native 12V-2x6 cable/.test(x)), `${gpu} on ${psu.id}: Compatible only with a rated native cable — ${c.message}`);
+    }
+    // RM850x: unrated native cable, so the adapter would be needed, and its plugs aren't documented.
+    const c = C(gpu, "corsair-rm850x-2024");
+    expect(c, "needs-verification", { reason: "ambiguous" });
+    assert.ok(c.message.includes(`ASUS lists it only as "${wording}" and doesn't say which plugs it has`), c.message);
+    assert.match(c.action, new RegExp(`takes ${n} PCIe 8-pin \\(6\\+2-pin\\) plugs and outputs one 12V-2x6 \\(16-pin\\) plug`));
+    assert.match(c.action, /Don't use a daisy-chained cable/);
+  }
+  // NVIDIA documents its adapters' plugs, so they still confirm.
+  for (const id of ["nvidia-geforce-rtx-5090-founders-edition", "nvidia-geforce-rtx-5080-founders-edition", "nvidia-geforce-rtx-5070-founders-edition"])
+    assert.equal(catalog.get(id).specs.includedAdapters.v[0].connectorsDocumented, true, id);
+});
+
+test("ASUS maximum memory (0.1.3, publication review issue 9a): above 128 GB is unconfirmed, not rejected", () => {
+  const M = (board, modules, gb) => run({ motherboard: P(board), cpu: P("amd-ryzen-5-7600"),
+    memory: [U("memory", { type: "DDR5", moduleType: "UDIMM", moduleCount: modules, capacityPerModuleGB: gb, totalGB: modules * gb })] }).by["memory-slots-capacity"];
+  for (const [board, page, guide] of [["asus-prime-a620m-a", 192, "E21802"], ["asus-tuf-gaming-b650-plus-wifi", 256, "E21902"]]) {
+    expect(M(board, 4, 32), "compatible");                                   // 128 GB: both documents agree
+    const c = M(board, 4, 48);                                              // 192 GB: the documents disagree
+    expect(c, "needs-verification", { reason: "ambiguous" });
+    assert.ok(c.message.includes(`user guide (${guide}) gives 128 GB`) && c.message.includes(`spec page gives ${page} GB`), c.message);
+    assert.ok(c.evidence.some((e) => e.value === "128 GB" && e.source && e.source.type === "manual-pdf"), "the manual is cited");
+    assert.ok(c.evidence.some((e) => e.field === "maxMemoryGB" && e.value === page), "the spec page value is cited");
+    if (page === 192) expect(M(board, 4, 64), "incompatible", { message: /256 GB total exceeds the board's 192 GB maximum/ }); // above both: still a conflict
+  }
+  // Boards without a documented conflict are unaffected.
+  expect(M("asus-tuf-gaming-b850-plus-wifi", 4, 48), "compatible");
 });
 
 // ── D1: power supply wattage ───────────────────────────────────────────────

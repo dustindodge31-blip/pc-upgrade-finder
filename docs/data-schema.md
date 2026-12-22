@@ -67,7 +67,7 @@ Motherboard `cpuSupport`: `{ src, listCheckedOn, entries: [{ cpuId, minBios, not
 | `thicknessMm` | Thickness (mm) | number 10–120 |  |
 | `slotWidth` | Slot width | number 1–5 |  |
 | `powerConnectors` | Power connectors | list of ({ type: "6-pin PCIe" \| "8-pin PCIe" \| "12V-2x6", count: integer 1–4 }) |  |
-| `includedAdapters` | Included power adapters | list of ({ from: "8-pin PCIe", fromCount: integer 1–4, to: "12V-2x6", makerWording?: text }) |  |
+| `includedAdapters` | Included power adapters | list of ({ from: "8-pin PCIe", fromCount: integer 1–4, to: "12V-2x6", makerWording?: text, connectorsDocumented?: true \| false }) |  |
 | `required12v2x6RatingW` | Required 12V-2x6 cable rating (W) | 150 \| 300 \| 450 \| 600 |  |
 | `boardPowerW` | Board power (W) | integer 10–1000 |  |
 | `psuGuidance` | Manufacturer PSU guidance | { watts: integer 200–2000, kind: "recommended" \| "minimum-required", wording: text, appliesTo: "this-model" } |  |

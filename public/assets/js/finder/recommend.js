@@ -93,7 +93,9 @@ function evaluate(build, today) {
   return report;
 }
 
-const conflicts = (report) => report.checks.filter((c) => c.status === STATUS.INCOMPATIBLE);
+// A conflict found on data that is due for re-check is shown as Needs Verification, but the recommender
+// still won't build a plan on it: suggesting a part that conflicts on the latest data we have would be worse.
+const conflicts = (report) => report.checks.filter((c) => c.status === STATUS.INCOMPATIBLE || (c.reasonKind === REASON.OUTDATED && c.previousStatus === STATUS.INCOMPATIBLE));
 // Critical checks that couldn't be confirmed, and those that passed only on the visitor's entries.
 const openItems = (report) => report.checks.filter((c) => c.critical && c.reasonKind !== REASON.NOT_APPLICABLE && (c.status === STATUS.VERIFY || c.status === STATUS.NOT_CHECKED));
 const entryBased = (report) => report.checks.filter((c) => c.critical && c.status === STATUS.COMPATIBLE && (c.basis === "user" || c.basis === "mixed"));

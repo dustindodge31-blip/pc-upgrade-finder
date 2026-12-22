@@ -94,7 +94,8 @@ export const REASON_TEXT = {
   [REASON.AMBIGUOUS]: "The available information can't be compared reliably, so the tool doesn't guess.",
   [REASON.INPUT_MISSING]: "A part this check needs hasn't been added yet.",
   [REASON.NOT_APPLICABLE]: "This check doesn't apply to these parts.",
-  [REASON.ADVISORY]: "For your information. It doesn't make the parts incompatible."
+  [REASON.ADVISORY]: "For your information. It doesn't make the parts incompatible.",
+  [REASON.OUTDATED]: "This result relies on manufacturer specifications that are due to be rechecked, so it isn't treated as conclusive."
 };
 
 /** Counts of checks by status, excluding checks that don't apply. */

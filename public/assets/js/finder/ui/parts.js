@@ -3,8 +3,11 @@
 import { el, sourceLink } from "./dom.js";
 import { MANUAL_FIELDS, rangeOf } from "./fields.js";
 import { formatValue, fieldMeta, formatDate } from "./format.js";
-import { SPEC_FIELDS, APPEARANCE_FIELDS } from "../schema.js";
+import { SPEC_FIELDS, APPEARANCE_FIELDS, reverifyDueOn, todayIso } from "../schema.js";
 import { SCHEMES } from "../bios.js";
+
+// Publication review issue 8: entries past their re-verification date say so on the part summary.
+const overdue = (entry) => { const due = reverifyDueOn(entry); return !!due && due <= todayIso(); };
 
 export const MANUAL = "__manual";
 export const NO_GPU = "__none";
@@ -113,6 +116,7 @@ export function renderSummary(container, kind, entry, catalog) {
   container.append(
     el("ul", { class: "spec-chips", "aria-label": "Key specifications" }, chips),
     el("p", { class: "part-meta", text: `Manufacturer data · checked ${formatDate(entry.verification.verifiedOn)}${entry.verification.status === "partial" ? " · some details not published" : ""}` }),
+    overdue(entry) ? el("p", { class: "part-meta part-overdue", role: "note", text: `Due for re-check since ${formatDate(reverifyDueOn(entry))}: the maker may have changed these specifications, so results that use them show Needs Verification.` }) : null,
     el("details", { class: "disclosure" }, el("summary", { text: "All specifications and sources" }), body));
 }
 

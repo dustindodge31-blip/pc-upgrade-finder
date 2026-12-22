@@ -2,6 +2,16 @@
 
 Changes to `public/data/catalog/`. Each release of catalog data needs approval (see `docs/catalog-source-report.md`).
 
+## 0.1.3 (2026-12-21): final catalog safety corrections
+
+Publication review issues 6, 8, 9a and 9b. Not yet approved for public release.
+
+- **ASUS graphics card adapters (issue 6).** `includedAdapters[]` gains `connectorsDocumented`. The ASUS TUF RTX 5070 Ti OC ("1 x Adpater Cable (1 to 3)") and ASUS Prime RTX 5070 ("1 x Adapter Cable (1 to 2)") are `false`, because ASUS doesn't name the plugs; the three NVIDIA Founders Edition adapters are `true`. Card power checks that need an undocumented adapter return Needs Verification and say which plugs to confirm.
+- **Maximum memory (issue 9a).** New entry-level `documentConflicts` records a value from a second official source that disagrees. PRIME A620M-A: manual E21802 gives 128 GB (spec page 192 GB). TUF GAMING B650-PLUS WIFI: manual E21902 gives 128 GB (spec page 256 GB). Totals above 128 GB and up to the spec-page value return Needs Verification.
+- **Seasonic FOCUS GX-650 and GX-850 (issue 9b).** `pcieConnectors` and `pcieCableRuns` removed (now unknown): the datasheet doesn't print the PCI-E values on the model rows, and no second Seasonic source could be read. EPS connectors (2) kept. Notes explain why.
+- **Re-verification at runtime (issue 8).** No data change; the engine now uses each entry's re-verification date (see the source report, section 9).
+- No entries added or removed; no domains added.
+
 ## 0.1.2 (2026-12-21): Stage 5 review follow-up
 
 - **Graphics card length.** ASUS and PowerColor publish three unlabeled dimensions. 0.1.1 recorded the first value as length; under the Stage 5 review this inference is no longer treated as a confirmed length. Length is now unknown for the PowerColor Red Devil Spectral White RX 9070 XT, ASUS TUF GAMING RTX 5070 Ti OC, ASUS Prime RTX 5070 and ASUS Dual RTX 5060 White. Each entry's notes quote the published values. The case-length check returns Needs Verification for these cards.

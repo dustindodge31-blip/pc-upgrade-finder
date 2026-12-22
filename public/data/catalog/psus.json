@@ -277,19 +277,8 @@
           "v": 2,
           "src": "s1"
         },
-        "pcieConnectors": {
-          "v": 4,
-          "src": "s1"
-        },
-        "pcieCableRuns": {
-          "v": [
-            {
-              "connectorsPerCable": 2,
-              "count": 2
-            }
-          ],
-          "src": "s1"
-        },
+        "pcieConnectors": null,
+        "pcieCableRuns": null,
         "pcieDaisyChain": null,
         "cable12v2x6": {
           "v": [],
@@ -333,12 +322,14 @@
         "status": "partial",
         "unknownFields": [
           "specs.atxVersion",
+          "specs.pcieConnectors",
+          "specs.pcieCableRuns",
           "specs.pcieDaisyChain",
           "specs.officialCables"
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "Datasheet connector table: EPS 12V/ATX 12V (8P/4P): 2; PCI-E (8P/6P): \"4 (2 cables)\", i.e. two cables with two connectors each; no 12V-2x6 cable listed. Dimensions: 140 mm (L) x 150 mm (W) x 86 mm (H). The datasheet does not state an ATX version, and neither it nor the multilingual manual says whether both connectors of one PCIe cable may power one graphics card. Form factor \"ATX/EPS\" from the product page."
+        "notes": "Datasheet connector table: EPS 12V/ATX 12V (8P/4P): 2, printed on the model's own row. PCIe connector and cable counts are unknown (catalog 0.1.3): in the datasheet's connector table the PCI-E (8P/6P) values (\"6 (3 cables)\", \"6 (3 cables)\", \"4 (2 cables)\", \"4 (2 cables)\", \"2 (1 cables)\") are not printed on the model rows, so which value belongs to the GX-650 is an inference from their order, and no second Seasonic source could be read to confirm it (the product page's cable tabs are rendered by scripts and the page now returns HTTP 403). No 12V-2x6 cable or column is listed. Dimensions: 140 mm (L) x 150 mm (W) x 86 mm (H). The datasheet does not state an ATX version, and neither it nor the multilingual manual says whether both connectors of one PCIe cable may power one graphics card. Form factor \"ATX/EPS\" from the product page."
       }
     },
     {
@@ -363,19 +354,8 @@
           "v": 2,
           "src": "s1"
         },
-        "pcieConnectors": {
-          "v": 6,
-          "src": "s1"
-        },
-        "pcieCableRuns": {
-          "v": [
-            {
-              "connectorsPerCable": 2,
-              "count": 3
-            }
-          ],
-          "src": "s1"
-        },
+        "pcieConnectors": null,
+        "pcieCableRuns": null,
         "pcieDaisyChain": null,
         "cable12v2x6": {
           "v": [],
@@ -419,12 +399,14 @@
         "status": "partial",
         "unknownFields": [
           "specs.atxVersion",
+          "specs.pcieConnectors",
+          "specs.pcieCableRuns",
           "specs.pcieDaisyChain",
           "specs.officialCables"
         ],
         "reverifyWindowMonths": 12,
         "flags": [],
-        "notes": "Datasheet connector table: EPS 12V/ATX 12V (8P/4P): 2; PCI-E (8P/6P): \"6 (3 cables)\", i.e. three cables with two connectors each; no 12V-2x6 cable listed. This is the original FOCUS GX, not the FOCUS GX ATX 3.1 models. No ATX version or daisy-chain guidance is stated."
+        "notes": "Datasheet connector table: EPS 12V/ATX 12V (8P/4P): 2, printed on the model's own row. PCIe connector and cable counts are unknown (catalog 0.1.3): the datasheet's PCI-E (8P/6P) values are not printed on the model rows, so which value belongs to the GX-850 is an inference from their order, and no second Seasonic source could be read to confirm it (the product page's cable tabs are rendered by scripts and the page now returns HTTP 403). No 12V-2x6 cable or column is listed. This is the original FOCUS GX, not the FOCUS GX ATX 3.1 models. No ATX version or daisy-chain guidance is stated."
       }
     }
   ]

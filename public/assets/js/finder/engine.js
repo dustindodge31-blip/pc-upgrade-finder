@@ -38,6 +38,39 @@ export function displayLabel(check) {
   }
 }
 
+/** Catalog parts a rule depends on whose manufacturer data is past its re-verification date. */
+export function outdatedParts(rule, build, today) {
+  const out = [];
+  for (const role of rule.needs) {
+    const parts = role === "memory" ? build.memory || [] : build[role] ? [build[role]] : [];
+    for (const p of parts) {
+      const due = p && p.provenance === "catalog" && p.verification && p.verification.dueOn;
+      if (due && due <= today && !out.includes(p)) out.push(p);
+    }
+  }
+  return out;
+}
+
+/**
+ * Publication review issue 8: a result that relies on outdated manufacturer data is never conclusive.
+ * Compatible and Incompatible results become Needs Verification with the dates shown. A conflict that
+ * involves only current data comes from a rule whose parts aren't outdated, so it is never touched here.
+ */
+function markOutdated(check, parts) {
+  const list = parts.map((p) => `${p.label} (checked ${p.verification.verifiedOn}, due for re-check ${p.verification.dueOn})`).join("; ");
+  const note = `Uses manufacturer specifications that are due to be rechecked: ${list}. The maker may have changed or corrected them since.`;
+  const outdated = parts.map((p) => ({ part: p.label, verifiedOn: p.verification.verifiedOn, dueOn: p.verification.dueOn }));
+  if (check.status === STATUS.NOT_CHECKED) return check;
+  if (check.status === STATUS.VERIFY) return { ...check, notes: [...(check.notes || []), note], outdated };
+  const was = check.status === STATUS.COMPATIBLE ? "would pass" : check.reasonKind === REASON.UPDATE_REQUIRED ? "would need a BIOS update" : "would show a conflict";
+  return {
+    ...check, status: STATUS.VERIFY, reasonKind: REASON.OUTDATED, outdated, previousStatus: check.status,
+    message: `Not confirmed: the specifications this check uses are due to be rechecked. On the data we have, it ${was}: ${check.message}`,
+    notes: [...(check.notes || []), note],
+    action: `Check the current specifications on the manufacturer's pages (linked below) for ${parts.map((p) => p.label).join(" and ")} before relying on this result.`
+  };
+}
+
 function runRule(rule, build, ctx) {
   const absent = absentRoles(rule, build);
   let r;
@@ -51,7 +84,11 @@ function runRule(rule, build, ctx) {
       r = result(STATUS.VERIFY, REASON.DATA_MISSING, "This check couldn't be completed because of an internal error, so it isn't confirmed.", { notes: [String(err && err.message || err)] });
     }
   }
-  const check = { id: rule.id, title: rule.title, group: rule.group, critical: rule.critical, informational: !!rule.informational, ...r };
+  let check = { id: rule.id, title: rule.title, group: rule.group, critical: rule.critical, informational: !!rule.informational, ...r };
+  if (check.reasonKind !== REASON.NOT_APPLICABLE && check.status !== STATUS.NOT_CHECKED) {
+    const old = outdatedParts(rule, build, ctx.today);
+    if (old.length) check = markOutdated(check, old);
+  }
   check.label = displayLabel(check);
   return check;
 }

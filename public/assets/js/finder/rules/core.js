@@ -182,6 +182,15 @@ export const memoryCapacity = {
     if (conflicts.length) return result(STATUS.INCOMPATIBLE, REASON.CONFLICT, conflicts.join("; ") + ".", g);
     if (g.missing.length) return needData(g.missing, g.evidence, "the slot count and capacity");
     if (perSlot) g.evidence.push(evidence("motherboard", mb, "maxMemoryPerSlotGB"));
+    // Two official documents disagree on the maximum (publication review issue 9a): between the lower and the
+    // recorded value nothing is confirmed either way. Above the recorded value, both documents agree it's too much.
+    const disputed = (mb.documentConflicts || []).find((c) => c.field === "maxMemoryGB");
+    if (disputed && total > disputed.value) {
+      g.evidence.push(sourceEvidence("motherboard", mb, "Maximum memory in the maker's other official source", `${disputed.value} GB`, disputed.source));
+      return result(STATUS.VERIFY, REASON.AMBIGUOUS,
+        `${total} GB is more than one of ${mb.manufacturer || "the maker"}'s documents allows. ${disputed.statement} Above ${disputed.value} GB the documents disagree, so this capacity isn't confirmed.`, {
+          ...g, action: `Ask ${mb.manufacturer || "the board maker"} which maximum applies, and check whether a newer BIOS is needed for more than ${disputed.value} GB. Up to ${disputed.value} GB is supported by both documents.` });
+    }
     const notes = perSlot ? [] : ["The board's per-slot maximum isn't recorded; the total and slot count fit."];
     return result(STATUS.COMPATIBLE, REASON.VERIFIED, `${modules} module${modules === 1 ? "" : "s"} (${total} GB) fit ${val(mb, "memorySlots")} slots and the ${val(mb, "maxMemoryGB")} GB maximum.`, { ...g, notes });
   }

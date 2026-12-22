@@ -89,7 +89,7 @@ export const gpus = [
   syn("gpu", "gpu-short-8pin", { gpuChip: "Synthetic GX 100", memoryGB: 8, lengthMm: 200, thicknessMm: 40, slotWidth: 2, powerConnectors: [{ type: "8-pin PCIe", count: 1 }], includedAdapters: [], boardPowerW: 160,
     psuGuidance: { watts: 550, kind: "recommended", wording: "Recommended PSU: 550 W", appliesTo: "this-model" }, pcieInterface: { gen: "4.0", lanes: 8 }, coolerDesign: "dual-fan", fanCount: 2 }),
   syn("gpu", "gpu-long-12v", { gpuChip: "Synthetic GX 900", memoryGB: 16, lengthMm: 340, thicknessMm: 70, slotWidth: 3.5, powerConnectors: [{ type: "12V-2x6", count: 1 }], required12v2x6RatingW: 600,
-    includedAdapters: [{ from: "8-pin PCIe", fromCount: 3, to: "12V-2x6" }], boardPowerW: 320, psuGuidance: { watts: 850, kind: "recommended", wording: "Recommended system power: 850 W", appliesTo: "this-model" },
+    includedAdapters: [{ from: "8-pin PCIe", fromCount: 3, to: "12V-2x6", connectorsDocumented: true }], boardPowerW: 320, psuGuidance: { watts: 850, kind: "recommended", wording: "Recommended system power: 850 W", appliesTo: "this-model" },
     pcieInterface: { gen: "5.0", lanes: 16 } }),
   syn("gpu", "gpu-12v-unknown-box", { gpuChip: "Synthetic GX 700", lengthMm: 300, slotWidth: 2.5, powerConnectors: [{ type: "12V-2x6", count: 1 }], boardPowerW: 250,
     psuGuidance: { watts: 750, kind: "minimum-required", wording: "Minimum power supply: 750 W", appliesTo: "this-model" }, pcieInterface: { gen: "4.0", lanes: 16 } }),
