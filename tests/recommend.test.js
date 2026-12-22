@@ -269,7 +269,8 @@ test("plans without visitor prices are marked not fully priced; nothing is estim
     assert.equal(p.price.withinBudget, null);
     assert.equal(p.price.missing.length, p.changes.length + p.requirements.length);
   }
-  assert.ok(r.notices.some((n) => /Budget only applies/.test(n)));
+  assert.ok(r.notices.some((n) => /only counts as within budget once every part in it is priced/.test(n)));
+  assert.ok(r.notices.some((n) => /Shipping, taxes and any unpriced parts aren't included/.test(n)));
 });
 
 test("totals use only the visitor's prices, multiplied by quantity", () => {
@@ -285,6 +286,68 @@ test("totals use only the visitor's prices, multiplied by quantity", () => {
     assert.equal(p.price.total, expected);
     assert.equal(p.price.withinBudget, expected <= 700);
   }
+});
+
+// ── Pricing display data (final pre-release review) ─────────────────────────
+const PLATFORM_PRICES = { "synthetic-cpu-am5-a": 300, "synthetic-board-am5-msi": 200, "synthetic-board-am5-asus": 150, "synthetic-board-am5-nolist": 100,
+  "synthetic-ram-ddr5-2x16": 100, "synthetic-ram-ddr5-2x64": 400, "synthetic-ram-ddr5-ecc": 250, "synthetic-ram-ddr5-sodimm": 90 };
+
+test("missing prices: the subtotal covers only priced parts, and is never a total", () => {
+  const r = run(am4(), { targets: ["cpu"], scope: "platform", prices: { "synthetic-cpu-am5-a": 300 }, budget: 1000 });
+  const p = r.plans.find((x) => x.kind === "platform" && x.changes.some((c) => c.id === "synthetic-cpu-am5-a"));
+  assert.ok(p, "AM5 platform plan");
+  assert.equal(p.price.subtotal, 300);
+  assert.equal(p.price.total, null, "no total while parts are unpriced");
+  assert.equal(p.price.fullyPriced, false);
+  assert.equal(p.price.pricedCount, 1);
+  assert.equal(p.price.itemCount, p.changes.length + p.requirements.length);
+  assert.deepEqual(p.price.pricedItems, [{ label: p.changes.find((c) => c.role === "cpu").to, qty: 1, each: 300, amount: 300 }]);
+  assert.equal(p.price.remainingBudget, 700);
+  assert.equal(p.price.withinBudget, null, "can't be within budget while incomplete");
+  assert.equal(p.price.overBudget, false);
+});
+
+test("additional required components that are unpriced are listed as required, separately from optional ones", () => {
+  const r = run(am4(), { targets: ["cpu"], scope: "platform", prices: { "synthetic-cpu-am5-a": 300 } });
+  const p = r.plans.find((x) => x.kind === "platform");
+  const required = p.changes.filter((c) => c.required).map((c) => c.to);
+  assert.ok(required.length >= 2, "motherboard and memory are required co-replacements");
+  assert.deepEqual(p.price.unpricedRequired, required);
+  for (const r2 of required) assert.ok(p.price.missing.includes(r2));
+});
+
+test("a required part outside the catalog can never be priced, so the plan is never fully priced", () => {
+  const r = run(am4({ cooler: userPart("cooler", { boxed: true }) }), { targets: ["cpu"], scope: "drop-in", prices: { "synthetic-cpu-am4-new": 200 }, budget: 1000 });
+  const p = r.plans.find((x) => x.requirements.length);
+  assert.ok(p, "a plan with a cooler requirement");
+  assert.equal(p.price.subtotal, 200);
+  assert.equal(p.price.fullyPriced, false);
+  assert.equal(p.price.total, null);
+  assert.equal(p.price.withinBudget, null);
+  assert.ok(p.price.unpricedRequired.some((m) => /CPU cooler/.test(m)));
+});
+
+test("platform plans without a cooler entered list a possible extra cooler", () => {
+  const r = run(am4({ cooler: null }), { targets: ["cpu"], scope: "platform" });
+  const p = r.plans.find((x) => x.kind === "platform");
+  assert.match(p.price.possibleExtras.join(" "), /CPU cooler that supports AM5/);
+  const withCooler = run(am4(), { targets: ["cpu"], scope: "platform" }).plans.find((x) => x.kind === "platform");
+  assert.deepEqual(withCooler.price.possibleExtras, []);
+});
+
+test("remaining budget: positive when within, negative when over; priced parts alone can exceed the budget", () => {
+  const full = run(am4(), { targets: ["cpu"], scope: "platform", prices: PLATFORM_PRICES, budget: 1000 }).plans.find((x) => x.kind === "platform");
+  assert.equal(full.price.fullyPriced, true);
+  assert.equal(full.price.total, full.price.subtotal);
+  assert.equal(full.price.remainingBudget, 1000 - full.price.subtotal);
+  assert.equal(full.price.withinBudget, true);
+  const over = run(am4(), { targets: ["cpu"], scope: "platform", prices: { "synthetic-cpu-am5-a": 300 }, budget: 250 }).plans.find((x) => x.changes.some((c) => c.id === "synthetic-cpu-am5-a"));
+  assert.equal(over.price.fullyPriced, false);
+  assert.equal(over.price.remainingBudget, -50);
+  assert.equal(over.price.overBudget, true, "already over budget before the unpriced parts");
+  assert.equal(over.price.withinBudget, null);
+  const none = run(am4(), { targets: ["cpu"], scope: "platform", prices: PLATFORM_PRICES }).plans[0];
+  assert.equal(none.price.remainingBudget, null, "no budget, no remaining budget");
 });
 
 test("invalid prices are ignored, not guessed", () => {

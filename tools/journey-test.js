@@ -126,15 +126,21 @@ try {
     await sleep(150);
     const priceIds = await b.ev(`[...${card}.querySelectorAll('input[data-price-for]')].map(i => i.id)`);
     const prices = [189, 159, 94, 30];
+    await click("#pref-budget");
+    await b.send("Input.insertText", { text: "600" });
+    await sleep(500);
     for (let i = 0; i < priceIds.length; i++) {
       await click("#" + priceIds[i]);
       await b.ev(`(() => { const e = document.getElementById('${priceIds[i]}'); e.value = ''; return 1; })()`);
       await b.send("Input.insertText", { text: String(prices[i] || 50) });
       await sleep(650);
+      if (i === 0) {
+        const partial = await b.ev(`(() => { const c = ${card}; return c.querySelector('.plan-price').textContent; })()`);
+        check(/Subtotal for priced parts: \$189 \(1 of \d parts priced\)/.test(partial) && /\$411 remaining before the unpriced parts/.test(partial) && /Needed with this upgrade and not priced yet/.test(partial),
+          `[${vp}] One price entered: partial subtotal, qualified remaining budget, unpriced required parts`);
+        await shotElement(`final-plan-card-am5-partial-${vp}`, `#upgrade-plans .plan[data-plan="${planId}"] .plan-price`);
+      }
     }
-    await click("#pref-budget");
-    await b.send("Input.insertText", { text: "600" });
-    await sleep(500);
     const priced = await b.ev(`(() => { const c = ${card}; return c && {
       roles: [...c.querySelectorAll('.plan-change')].map(x => x.dataset.role),
       label: c.querySelector('.plan-status .pill').textContent.trim(),
@@ -143,8 +149,9 @@ try {
       verify: !!c.querySelector('.plan-verify'), cls: c.dataset.classification, text: c.textContent }; })()`);
     const expectedTotal = priceIds.reduce((s, _, i) => s + (prices[i] || 50), 0);
     check(priced && ["cpu", "motherboard", "memory"].every((r) => priced.roles.includes(r)), `[${vp}] Platform plan lists processor, motherboard and memory`, priced && priced.roles);
-    check(priced && priced.total && priced.total.replace(/[^0-9]/g, "").includes(String(expectedTotal)), `[${vp}] Total uses only the prices typed in (${expectedTotal})`, priced && priced.total);
-    check(priced && /within/i.test(priced.budget || ""), `[${vp}] Budget compared with the visitor's own total`, priced && priced.budget);
+    check(priced && priced.total === `Subtotal for priced parts: $${expectedTotal} (all ${priceIds.length} parts priced)`, `[${vp}] Subtotal uses only the prices typed in ($${expectedTotal})`, priced && priced.total);
+    check(priced && priced.budget === `Budget $600 · $${600 - expectedTotal} remaining`, `[${vp}] Remaining budget from the visitor's own prices`, priced && priced.budget);
+    check(priced && /Shipping, taxes and other costs aren't included/.test(priced.text) && !/\bTotal\b/.test(priced.text), `[${vp}] Price says what it leaves out and isn't called a total`);
     check(priced && priced.label.startsWith("Needs Verification") && priced.verify, `[${vp}] Priced plan still says what needs verifying (not called compatible)`, priced && priced.label);
     const claim = priced && priced.text.replace(/isn't shown to be faster|rated faster than the processor's official|doesn't by itself mean the part is faster/g, "").match(/.{0,60}\b(faster|fastest|benchmark\w*|fps|score)\b.{0,40}/i);
     check(priced && !claim, `[${vp}] No performance claims in the plan`, claim && claim[0]);

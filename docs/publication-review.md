@@ -25,9 +25,31 @@ Review of the 37 hardware entries and the [source report](catalog-source-report.
 | 9 | Manufacturer documents that conflict (maximum memory, outdated manual, chipset name, copied NVIDIA text, efficiency rating, cable ratings, datasheet layout; report 5.3–5.7, 5.11–5.14) | 11 entries, named in those report items | The stricter or current value is recorded, and the conflict is noted in the entry | Entry notes in evidence |
 | 10 | No performance data, no live prices | all | Plans are labelled "Potential upgrade" or "Alternative" with specification facts only; prices are only those the visitor types | Performance notice on plans; homepage notice; "How results work" |
 
+## 2a. Plain-English summary and publication recommendation (final pre-release review)
+
+The engine's actual behaviour for each issue was checked against the real catalog on 2026-12-21. **Publish with warning** means the site already avoids an unsupported claim, and the warning is enough. **Block affected claims** means the site currently makes a conclusive claim that rests on an interpretation or on data that can go stale. Those specific results should show Needs Verification until resolved; the rest of the catalog can still be published.
+
+| # | In plain English | What the site does today | Recommendation |
+|---|---|---|---|
+| 1 | We only have a few parts, mostly from AMD, ASUS, G.SKILL, Corsair and Seasonic. Several makers block automated reading of their pages. | Says so on the homepage and the finder; unlisted parts can be typed in, and those results are marked "based on your entries" | **Publish with warning** |
+| 2 | ASUS's processor lists say a CPU works "since BIOS: all" without explaining what "all" means, so we don't know the minimum BIOS version. | BIOS check says Needs Verification and explains why | **Publish with warning** |
+| 3 | ASUS lists the Ryzen 7 9800X3D twice on two boards, with two different minimum BIOS versions. | Never gives a yes/no answer for that pair, whatever BIOS is entered | **Publish with warning** |
+| 4 | ASUS and PowerColor publish card dimensions without saying which number is the length. | Length is unknown; the three numbers are shown; the case check says Needs Verification | **Publish with warning** |
+| 5 | No card maker gives the card's thickness in millimetres with a clear label, only "2.5 slot" and similar. | Uses the slot count; a case limit in mm can't be compared and says Needs Verification | **Publish with warning** |
+| 6 | ASUS lists a "1 to 3" / "1 to 2" adapter cable for two cards but never says what plugs it has. We assumed PCIe 8-pin to 16-pin, because that's the card's only power input. | **Gives a conclusive "Compatible" power-connector result** for the ASUS TUF RTX 5070 Ti and Prime RTX 5070 on power supplies without a native 16-pin cable, quoting ASUS's wording | **Block affected claims.** Your Stage 3 approval was conditional on the adapter's connections being documented, and ASUS doesn't document them. Recommended: Needs Verification ("confirm the adapter's plugs with ASUS") whenever that result relies on these two adapters. Cards fed by a native 16-pin cable are unaffected. |
+| 7 | NVIDIA's "required system power" figure is measured on a high-end reference PC, so it's guidance rather than a hard limit. | Meeting it: Compatible. Falling short: Needs Verification, never Incompatible | **Publish with warning** (approved in Stage 3) |
+| 8 | Makers change their pages. Our data was checked on 2026-12-21: motherboards must be re-checked by 2027-06-21, everything else by 2027-12-21. | Shows the date checked on every value. **After the due date, the live site keeps giving conclusive results.** Only the developer validator fails | **Publish with warning now; block affected claims after the due date.** Recommended before release: overdue entries automatically give Needs Verification ("data due for re-check"), so the site can't go stale silently |
+| 9 | Some maker documents disagree with each other or are hard to read: maximum memory (manual vs spec page), an outdated manual, a chipset name, NVIDIA text copied between pages, an efficiency rating, connector naming, cable ratings, a misaligned Seasonic table. | We record the stricter or newer value and note the conflict. | **Mostly publish with warning.** Two parts need attention. **(a) Maximum memory: block affected claims.** On PRIME A620M-A (manual 128 GB, page 192 GB) and TUF GAMING B650-PLUS WIFI (128 GB vs 256 GB), totals above the manual's 128 GB currently pass, provisionally, because the memory is typed in. Recommended: Needs Verification above 128 GB on those two boards. No catalog memory kit is affected (largest 64 GB). **(b) Seasonic connector counts: publish with warning, but re-check first.** The counts (GX-650: 4 PCIe on 2 cables; GX-850: 6 on 3) come from a datasheet whose columns are misaligned. The reading is the maker's own text, but a second Seasonic source should confirm it before launch, because power-connector results for these two units rely on it. |
+| 10 | We don't measure performance and don't know prices. | Plans compare published specifications only; prices are what the visitor types, shown as a subtotal that excludes shipping, taxes and unpriced parts | **Publish with warning** |
+
+**In short:**
+- 7 issues are safe to publish with the existing warnings: 1, 2, 3, 4, 5, 7 and 10.
+- 3 need affected claims held back: 6, 8 after the due date, and 9a. Each needs a small engine change, not implemented in this pass so that you can decide first.
+- 1 needs a re-check before launch: 9b.
+
 ## 3. Decisions needed from you before publication
 
-1. **Publish catalog 0.1.2 as it stands**, with the disclosures above. Or ask for changes first.
+1. **Publish catalog 0.1.2 as it stands**, with the disclosures above. Or ask for changes first. Section 2a recommends holding back the affected claims for issues 6, 8 and 9a, and re-checking 9b.
 2. **Re-verification commitment.** If the site is live on 2027-04-21, `validate-data` will start warning that motherboards are due, and on 2027-06-21 it fails. That date is the latest for the next catalog update.
 3. **Open questions only the makers can answer** (no action possible on our side): ASUS "all" and the duplicate 9800X3D rows; labelled card lengths from ASUS and PowerColor.
 

@@ -378,7 +378,7 @@ try {
   const dropIn = await b.ev(`(async () => { ${AM4} T.tick('upgrade-target', 'cpu'); return ${planInfo}; })()`);
   check(dropIn.length >= 1 && dropIn.length <= 5, "Drop-in processor plans are shown (1 to 5)", dropIn.map((p) => p.title));
   check(dropIn.every((p) => p.kind === "drop-in" && !p.roles.some((r) => r.startsWith("motherboard"))), "Keep my motherboard: no plan changes the motherboard", dropIn.map((p) => p.roles.join("+")));
-  check(dropIn.every((p) => /Why it's suggested/.test(p.text) && /Not fully priced/.test(p.text)), "Every plan says why, and is marked not fully priced without prices");
+  check(dropIn.every((p) => /Why it's suggested/.test(p.text) && /Not priced yet\./.test(p.text) && !/\$\d/.test(p.text)), "Every plan says why, and shows no price until the visitor enters one");
   check(dropIn.every((p) => p.status !== "compatible" || !/Still to verify/.test(p.text)), "A plan with items to verify is never shown as compatible", dropIn.map((p) => p.label));
   const notices = await b.ev("T.qa('#upgrade-plans .plan-notices li').map(l => l.textContent)");
   check(notices.some((n) => /don't guarantee better real-world performance/.test(n)) && notices.some((n) => /small catalog/.test(n)), "Performance and catalog-size notices are shown", notices);
@@ -397,36 +397,58 @@ try {
   await shot("plans-desktop-viewport", { full: false });
 
   // Prices: entered per part, shared across plans, focus kept while typing.
+  // First only the processor (a partial subtotal with required parts unpriced), then every part.
   const priced = await b.ev(`(async () => {
+    const wait = (ms) => new Promise(x => setTimeout(x, ms));
+    const priceText = (c) => { const q = (s) => c.querySelector(s); return { subtotal: q('.plan-price-total') && q('.plan-price-total').textContent,
+      missing: q('.plan-price-missing') && q('.plan-price-missing').textContent, budget: q('.plan-budget') && q('.plan-budget').textContent,
+      budgetClass: q('.plan-budget') && q('.plan-budget').className, warnings: [...c.querySelectorAll('.plan-price-warnings li')].map(l => l.textContent), block: q('.plan-price').textContent }; };
     const card = T.qa('#upgrade-plans .plan').find(p => p.dataset.kind === 'platform');
     const id = card.dataset.plan;
+    const find = () => T.qa('#upgrade-plans .plan').find(p => p.dataset.plan === id);
+    const r = { unpriced: priceText(card) };
     card.querySelector('details.plan-prices').open = true;
     const inputs = [...card.querySelectorAll('input[data-price-for]')];
     const ids = inputs.map(i => i.id);
+    r.labels = inputs.map(i => i.labels[0].textContent);
     const values = [180, 110, 95];
-    for (let i = 0; i < inputs.length; i++) { const e = document.getElementById(ids[i]); e.focus(); e.value = String(values[i] || 50); e.dispatchEvent(new Event('input', { bubbles: true })); await new Promise(x => setTimeout(x, 600)); }
-    const again = T.qa('#upgrade-plans .plan').find(p => p.dataset.plan === id);
-    const r = { n: inputs.length, focus: document.activeElement && document.activeElement.id === ids[ids.length - 1], open: again.querySelector('details.plan-prices').open,
-      total: again.querySelector('.plan-price-total') && again.querySelector('.plan-price-total').textContent };
-    T.type('pref-budget', '5000'); await new Promise(x => setTimeout(x, 450));
-    const b3 = T.qa('#upgrade-plans .plan').find(p => p.dataset.plan === id);
+    const set = async (i) => { const e = document.getElementById(ids[i]); e.focus(); e.value = String(values[i] || 50); e.dispatchEvent(new Event('input', { bubbles: true })); await wait(600); };
+    T.type('pref-budget', '600'); await wait(450);
+    await set(0);
+    r.partial = priceText(find());
+    for (let i = 1; i < inputs.length; i++) await set(i);
+    const again = find();
+    r.n = inputs.length; r.focus = document.activeElement && document.activeElement.id === ids[ids.length - 1]; r.open = again.querySelector('details.plan-prices').open;
+    r.full = priceText(again);
+    T.type('pref-budget', '5000'); await wait(450);
+    const b3 = find();
     r.within = b3 && b3.querySelector('.plan-budget') && b3.querySelector('.plan-budget').textContent;
     r.withinFirst = T.q('#upgrade-plans .plan[data-kind="platform"]').dataset.plan === id;
     // Over budget: the plan is labelled, and ranks below plans that aren't over budget (so it may leave the top five).
-    T.type('pref-budget', '200'); await new Promise(x => setTimeout(x, 450));
+    T.type('pref-budget', '200'); await wait(450);
     const order = T.qa('#upgrade-plans .plan').map(p => p.dataset.plan);
-    const b2 = T.qa('#upgrade-plans .plan').find(p => p.dataset.plan === id);
+    const b2 = find();
     r.over = b2 ? b2.querySelector('.plan-budget') && b2.querySelector('.plan-budget').textContent : 'moved out of the top five';
     r.overLast = !b2 || order.indexOf(id) === order.length - 1;
-    r.notice = T.qa('#upgrade-plans .plan-notices li').some(l => /Budget only applies/.test(l.textContent));
+    r.notices = T.qa('#upgrade-plans .plan-notices li').map(l => l.textContent);
+    r.anyTotal = T.qa('#upgrade-plans .plan-price').some(x => /\bTotal\b/i.test(x.textContent));
     return r;
   })()`);
   const expectedTotal = [180, 110, 95].slice(0, priced.n).reduce((a, c) => a + c, 0) + Math.max(0, priced.n - 3) * 50;
-  check(priced.total && priced.total.includes(String(expectedTotal)), "Entering every price shows the plan total (visitor prices only)", priced.total);
+  const SHIPPING = "Shipping, taxes and other costs aren't included. This is not the full cost of the upgrade.";
+  check(/^Not priced yet\./.test(priced.unpriced.missing || "") && !priced.unpriced.subtotal && priced.unpriced.warnings.some((w) => /^Needed with this upgrade and not priced yet: .+/.test(w)), "No prices: no figure shown; unpriced required parts listed", priced.unpriced);
+  check(priced.labels.every((l) => /\(\$( each, ×\d+)?\)$/.test(l)), "Price fields are labelled in dollars", priced.labels);
+  check(priced.partial.subtotal === `Subtotal for priced parts: $180 (1 of ${priced.n} parts priced)`, "Missing prices: subtotal of priced parts only, with a dollar sign and a count", priced.partial.subtotal);
+  check(priced.partial.budget === "Budget $600 · $420 remaining before the unpriced parts" && /is-partial/.test(priced.partial.budgetClass), "Remaining budget shown, qualified while parts are unpriced", priced.partial.budget);
+  check(priced.partial.warnings.some((w) => /^Needed with this upgrade and not priced yet: .+\. The cost will be higher once they're added\.$/.test(w)) && priced.partial.warnings.includes(SHIPPING), "Unpriced required parts, shipping and taxes are warned about", priced.partial.warnings);
+  check(priced.full.subtotal === `Subtotal for priced parts: $${expectedTotal} (all ${priced.n} parts priced)`, "Every price entered: still a parts subtotal (visitor prices only)", priced.full.subtotal);
+  check(priced.full.budget === `Budget $600 · $${600 - expectedTotal} remaining` && /is-within/.test(priced.full.budgetClass), "Remaining budget when every part is priced", priced.full.budget);
+  check(priced.full.warnings.includes(SHIPPING) && priced.full.warnings.some((w) => /^You may also need a CPU cooler that supports AM5/.test(w)), "Fully priced plans still warn about shipping, taxes and a possible extra cooler", priced.full.warnings);
+  check(!priced.anyTotal, "No plan describes a price as a total");
   check(priced.focus && priced.open, "Typing a price keeps focus and the price fields open", priced);
-  check(/within your budget/.test(priced.within || "") && priced.withinFirst, "Within budget ranks first among plans of the same size (budget is the fifth ordering rule)", priced.within);
-  check((/over your budget/.test(priced.over || "") || priced.over === "moved out of the top five") && priced.overLast, "An over-budget plan is labelled and ranked below the others", priced.over);
-  check(priced.notice, "Unpriced plans are explained as outside the budget comparison");
+  check(/\$\d[\d,]* remaining$/.test(priced.within || "") && priced.withinFirst, "Within budget ranks first among plans of the same size (budget is the fifth ordering rule)", priced.within);
+  check((/^\$\d[\d,]* over your budget of \$200/.test(priced.over || "") || priced.over === "moved out of the top five") && priced.overLast, "An over-budget plan is labelled and ranked below the others", priced.over);
+  check(priced.notices.some((n) => /only counts as within budget once every part in it is priced/.test(n)) && priced.notices.some((n) => /Shipping, taxes and any unpriced parts aren't included/.test(n)), "Budget notices explain the subtotal and its limits", priced.notices);
   await b.ev("(() => { const c = T.qa('#upgrade-plans .plan').find(p => p.dataset.kind === 'platform'); c.scrollIntoView(); return 1; })()");
   await sleep(250);
   await shot("plans-desktop-priced", { full: false });

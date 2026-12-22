@@ -10,8 +10,9 @@
 //  - No performance scores, tiers or rankings. A swap is offered only when at least one published
 //    headline specification is higher than the current part's (a factual filter, not a ranking),
 //    and the differences are shown as facts.
-//  - Prices are only those the visitor enters. A plan with any unpriced part is "not fully priced"
-//    and never counts as within budget.
+//  - Prices are only those the visitor enters, in US dollars. A plan with any unpriced part is "not
+//    fully priced" and never counts as within budget. A subtotal is never a complete build cost:
+//    shipping, taxes and parts outside the catalog are never included.
 //  - Plans are never labelled more confidently than the engine's verdict for the resulting build.
 
 import { evaluateBuild, summarize } from "./engine.js";
@@ -184,27 +185,53 @@ function mergeAppearance(list) {
   return out;
 }
 
-/** Prices are only the visitor's. Returns total (when every part is priced), the unpriced items and budget fit. */
-function pricing(changes, requirements, prices, budget) {
+/**
+ * Prices are only the visitor's, in US dollars. The result is a subtotal of the parts the visitor has
+ * priced. It never includes shipping, taxes or parts outside the catalog, so it is never a complete
+ * build cost, even when every listed part is priced.
+ *  subtotal          sum of the entered prices (quantities applied)
+ *  total             the subtotal when every listed part is priced, else null (kept for ordering)
+ *  pricedItems       [{ label, qty, each, amount }]
+ *  missing           unpriced catalog parts and requirements outside the catalog
+ *  unpricedRequired  the unpriced items this plan can't do without (co-replacements and requirements)
+ *  possibleExtras    parts the plan may need that weren't checked (e.g. a cooler that wasn't entered)
+ *  remainingBudget   budget minus subtotal (negative when over), or null without a budget
+ *  withinBudget      true/false only when every listed part is priced
+ *  overBudget        true as soon as the priced parts alone exceed the budget
+ */
+function pricing(changes, requirements, prices, budget, possibleExtras = []) {
   const missing = [];
-  let total = 0;
+  const unpricedRequired = [];
+  const pricedItems = [];
+  let subtotal = 0;
   for (const c of changes) {
     const qty = Array.isArray(c.part) ? c.part.length : 1;
     const id = first(c.part).id;
     const p = id ? prices[id] : undefined;
-    if (typeof p === "number" && Number.isFinite(p) && p >= 0) total += p * qty;
-    else missing.push(labelOf(c.role, c.part));
+    const label = labelOf(c.role, c.part);
+    if (typeof p === "number" && Number.isFinite(p) && p >= 0) { subtotal += p * qty; pricedItems.push({ label, qty, each: p, amount: p * qty }); }
+    else { missing.push(label); if (c.required) unpricedRequired.push(label); }
   }
-  for (const r of requirements) missing.push(r.item);
+  for (const r of requirements) { missing.push(r.item); unpricedRequired.push(r.item); }
+  const round = (n) => Math.round(n * 100) / 100;
+  subtotal = round(subtotal);
   const fullyPriced = missing.length === 0;
   const hasBudget = typeof budget === "number" && budget > 0;
   return {
-    total: fullyPriced ? Math.round(total * 100) / 100 : null,
-    partialTotal: Math.round(total * 100) / 100,
+    subtotal,
+    total: fullyPriced ? subtotal : null,
+    partialTotal: subtotal,
+    pricedItems,
+    pricedCount: pricedItems.length,
+    itemCount: pricedItems.length + missing.length,
     missing,
+    unpricedRequired,
+    possibleExtras,
     fullyPriced,
-    withinBudget: fullyPriced && hasBudget ? total <= budget : null,
-    overBudget: fullyPriced && hasBudget ? total > budget : false
+    budget: hasBudget ? budget : null,
+    remainingBudget: hasBudget ? round(budget - subtotal) : null,
+    withinBudget: fullyPriced && hasBudget ? subtotal <= budget : null,
+    overBudget: hasBudget ? subtotal > budget : false
   };
 }
 
@@ -317,11 +344,13 @@ function resolve(ctx, primary, baseChanges, kind) {
     bios.message = `${next.cpu.label} needs BIOS version ${(bios.evidence[0] || {}).value} or later on ${next.motherboard.label}. A new board's installed BIOS version can't be known in advance.`;
     bios.action = `Ask the seller which BIOS version is installed, or plan to update it. ${val(next.motherboard, "biosFlashback") === true ? "This board can update its BIOS without a processor (BIOS FlashBack)." : "This board's documentation doesn't list a way to update without a supported processor."}`;
   }
+  const possibleExtras = [];
+  if (kind === "platform" && !build.cooler) possibleExtras.push(`a CPU cooler that supports ${val(next.cpu, "socket")}, if your current one doesn't (it wasn't entered)`);
   if (kind === "platform" && !build.cooler) notes.push(`Your CPU cooler wasn't entered, so whether it supports ${val(next.cpu, "socket")} wasn't checked. Confirm with the cooler maker, or add your cooler above.`);
   if (kind === "platform" && !build.case) notes.push("Your case wasn't entered, so the new motherboard's size wasn't checked against it.");
 
   const appearance = mergeAppearance(changes.map((c) => appearanceOf(catalog.get(first(c.part).id), prefs)));
-  const price = pricing(changes, requirements, ctx.prices, prefs.budget);
+  const price = pricing(changes, requirements, ctx.prices, prefs.budget, possibleExtras);
   const targets = prefs.targets && prefs.targets.length ? prefs.targets : null;
   const addressesTargets = !targets || changes.some((c) => targets.includes(c.role) && !c.required) || (kind === "platform" && targets.includes("cpu"));
   const open = openItems(report);
@@ -487,6 +516,7 @@ export function recommend(build, catalog, prefs = {}, options = {}) {
     else notices.push("No catalog part passes every check as an upgrade for these parts. The catalog is small, so this doesn't mean no upgrade exists.");
   } else if (out.plans.length < 3) notices.push(`Only ${out.plans.length} plan${out.plans.length > 1 ? "s" : ""} could be built from the catalog for these parts and preferences. No options were invented to fill the list.`);
   if (p.priority === "performance" || out.plans.length) notices.push(PERFORMANCE_NOTICE);
-  if (p.budget && out.plans.some((pl) => !pl.price.fullyPriced)) notices.push("Budget only applies to plans where you've entered a price for every part.");
+  if (p.budget) notices.push("Your budget is compared with the subtotal of the prices you enter. Shipping, taxes and any unpriced parts aren't included, so the final cost will be higher.");
+  if (p.budget && out.plans.some((pl) => !pl.price.fullyPriced)) notices.push("A plan only counts as within budget once every part in it is priced.");
   return out;
 }

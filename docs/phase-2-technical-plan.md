@@ -1,6 +1,11 @@
 # PC Upgrade Finder: Phase 2 technical plan
 
-**Status:** revision 9, 2026-12-21. Approved. Stages 1–5, the Stage 5.1 corrections and Stage 6A (integration and local release preparation) are complete on the local `phase-2-engine` branch. Nothing has been pushed, merged or deployed. Catalog 0.1.2 is the development dataset; its publication review is in [publication-review.md](publication-review.md) and needs your approval. The release steps are in [release-checklist.md](release-checklist.md).
+**Status:** revision 10, 2026-12-21. Approved. Stages 1–6A are complete on the local `phase-2-engine` branch, with the pricing changes from the final pre-release review. Nothing has been pushed, merged or deployed. Catalog 0.1.2 is the development dataset; its publication review, including a plain-English summary and a recommendation for each unresolved issue, is in [publication-review.md](publication-review.md) and needs your approval. The release steps are in [release-checklist.md](release-checklist.md).
+
+**Changes in revision 10 (final pre-release review)**
+
+- **Pricing display:** dollar amounts, a labelled subtotal of priced parts, remaining budget, and warnings about unpriced required parts, possible extra parts, shipping and taxes. An incomplete estimate is never called a total (section 7.1).
+- **Catalog:** plain-English summary of the 10 unresolved issues, each classified as "publish with warning" or "block affected claims" ([publication-review.md](publication-review.md), section 2a).
 
 **Changes in revision 9 (Stage 6A)**
 
@@ -453,7 +458,7 @@ In every other case, insufficient evidence returns Needs Verification.
    - every part it requires;
    - each check's status and evidence;
    - what's unverified;
-   - the price total, or "not priced: enter prices for X";
+   - the subtotal of the prices entered, in US dollars, with how many parts are priced; never called a total (revision 10);
    - that suggestions come from a small catalog.
 
 No MSRP data is stored or shown.
@@ -477,7 +482,7 @@ No MSRP data is stored or shown.
 - **Ordering (corrected in Stage 5.1).** Compatibility confidence outranks every preference: (1) plans that address the chosen components; (2) fewer items still to verify, counting a required BIOS update as one; (3) fewer results that rely on the visitor's own entries. Only among plans with the same confidence: for the **appearance** priority, appearance match, then fewer extra parts, then budget fit; for **balance** and **performance**, fewer extra parts, then appearance, then budget fit. Then potential upgrades before alternatives, then the alphabetical tie-break. A plan's open compatibility items are always listed on it, whatever it looks like.
 - **Variety.** The best plan of each kind of change (processor, graphics card, memory, power supply, new platform) is taken first, then the rest in order, up to five. Fewer are shown when fewer pass, with a notice that nothing was invented to fill the list.
 - **Labels.** "Compatible on manufacturer data" only when the engine's verdict for the upgraded build is Compatible. Otherwise the engine's own label (including "provisionally compatible based on your entries"). Each plan separates items still to verify, checks not yet run because a part wasn't entered, and results based on the visitor's entries.
-- **Prices** are kept in the page's memory only, keyed by catalog part, shared by every plan with that part, and never stored or sent. Negative or non-numeric prices are ignored. A plan with any unpriced part (or a requirement outside the catalog) is "Not fully priced" and isn't compared with the budget.
+- **Prices** are kept in the page's memory only, keyed by catalog part, shared by every plan with that part, and never stored or sent. Negative or non-numeric prices are ignored. A plan with any unpriced part (or a requirement outside the catalog) is "Not fully priced" and isn't compared with the budget. *(Revision 10)* Prices and budget are in US dollars. Each plan shows "Subtotal for priced parts: $N (k of n parts priced)" and the remaining budget, qualified "before the unpriced parts" while any are unpriced. It lists unpriced required parts separately from optional ones, plus possible extra parts such as a cooler that wasn't entered. It always says that shipping, taxes and other costs aren't included and that this isn't the full cost of the upgrade. A plan counts as within budget only when every part is priced; it counts as over budget as soon as the priced parts alone exceed the budget.
 - **Appearance** uses only finishes and lighting the maker documents; undocumented values are reported as unknown, never assumed.
 
 ---

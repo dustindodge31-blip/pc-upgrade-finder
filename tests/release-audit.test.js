@@ -204,11 +204,18 @@ test("visitor-entered prices are the only prices, and partial pricing is never p
   const platform = base.plans.find((p) => p.kind === "platform");
   assert.ok(platform, "an AM5 platform plan exists");
   const first = platform.changes[0];
-  const r = recommend(build, catalog, { targets: ["cpu"], scope: "platform", budget: 100, prices: { [first.id]: 250 } }, { today: TODAY });
+  const r = recommend(build, catalog, { targets: ["cpu"], scope: "platform", budget: 1000, prices: { [first.id]: 250 } }, { today: TODAY });
   const p = r.plans.find((x) => x.id === platform.id);
   assert.equal(p.price.fullyPriced, false);
   assert.equal(p.price.total, null, "no total while some parts are unpriced");
-  assert.equal(p.price.partialTotal, 250);
-  assert.notEqual(p.price.withinBudget, true, "an incomplete price can't be called within budget");
+  assert.equal(p.price.subtotal, 250);
+  assert.equal(p.price.remainingBudget, 750);
+  assert.equal(p.price.withinBudget, null, "an incomplete price can't be called within budget");
+  assert.ok(p.price.unpricedRequired.length >= 2, "the unpriced motherboard and memory are listed as required");
   for (const x of r.plans) assertPlanHonest(x, `priced/${x.id}`, { visitorParts: false });
+  // Priced parts alone over the budget: over budget, so the plan ranks below the others (it may leave the top five).
+  const over = recommend(build, catalog, { targets: ["cpu"], scope: "platform", budget: 100, prices: { [first.id]: 250 } }, { today: TODAY });
+  const q = over.plans.find((x) => x.id === platform.id);
+  if (q) { assert.equal(q.price.overBudget, true); assert.equal(q.price.remainingBudget, -150); assert.equal(q.price.withinBudget, null); assert.equal(over.plans.at(-1).id, q.id); }
+  for (const x of over.plans) assertPlanHonest(x, `priced/${x.id}`, { visitorParts: false });
 });

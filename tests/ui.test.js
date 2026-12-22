@@ -127,3 +127,63 @@ test("the finder page loads only same-site scripts and styles, with no inline co
   assert.ok(!/\.(innerHTML|outerHTML)\s*=|insertAdjacentHTML\(|document\.write\(/.test(["app.js", "results.js", "parts.js", "dom.js"].map((f) =>
     readFileSync(new URL("../public/assets/js/finder/ui/" + f, import.meta.url), "utf8")).join("\n")), "UI never injects markup");
 });
+
+// ── Price display (final pre-release review) ───────────────────────────────
+import { money, priceLines } from "../public/assets/js/finder/ui/plans.js";
+
+const priceOf = (over) => ({ subtotal: 0, pricedCount: 0, itemCount: 3, missing: [], unpricedRequired: [], possibleExtras: [], fullyPriced: false, budget: null, remainingBudget: null, ...over });
+const allText = (L) => [L.subtotal, L.count, L.budget, ...L.warnings].filter(Boolean).join(" ");
+
+test("money shows US dollars with a dollar sign", () => {
+  assert.equal(money(442), "$442");
+  assert.equal(money(1234.5), "$1,234.50");
+  assert.equal(money(0), "$0");
+  assert.equal(money(99.999), "$100");
+});
+
+test("price lines: nothing priced shows no figure, only what's unpriced", () => {
+  const L = priceLines(priceOf({ missing: ["CPU A", "Board B", "Kit C"], unpricedRequired: ["Board B", "Kit C"] }));
+  assert.equal(L.subtotal, null);
+  assert.equal(L.budget, null);
+  assert.match(L.warnings[0], /^Needed with this upgrade and not priced yet: Board B, Kit C\. The cost will be higher once they're added\.$/);
+  assert.match(L.warnings[1], /^Not priced yet: CPU A\.$/);
+  assert.ok(!L.warnings.some((w) => /Shipping/.test(w)), "no price shown, so no cost caveat needed yet");
+});
+
+test("price lines: a partial subtotal is labelled as such, with remaining budget before unpriced parts", () => {
+  const L = priceLines(priceOf({ subtotal: 189, pricedCount: 1, missing: ["Board B", "Kit C"], unpricedRequired: ["Board B", "Kit C"], budget: 600, remainingBudget: 411 }));
+  assert.equal(L.subtotal, "Subtotal for priced parts: $189");
+  assert.equal(L.count, "1 of 3 parts priced");
+  assert.equal(L.budget, "Budget $600 · $411 remaining before the unpriced parts");
+  assert.equal(L.budgetState, "partial");
+  assert.ok(L.warnings.some((w) => /Needed with this upgrade and not priced yet: Board B, Kit C/.test(w)));
+  assert.equal(L.warnings.at(-1), "Shipping, taxes and other costs aren't included. This is not the full cost of the upgrade.");
+});
+
+test("price lines: fully priced is still a parts subtotal, never a total or complete cost", () => {
+  const L = priceLines(priceOf({ subtotal: 442, pricedCount: 3, fullyPriced: true, budget: 600, remainingBudget: 158, possibleExtras: ["a CPU cooler that supports AM5, if your current one doesn't (it wasn't entered)"] }));
+  assert.equal(L.subtotal, "Subtotal for priced parts: $442");
+  assert.equal(L.count, "all 3 parts priced");
+  assert.equal(L.budget, "Budget $600 · $158 remaining");
+  assert.equal(L.budgetState, "within");
+  assert.ok(L.warnings.includes("You may also need a CPU cooler that supports AM5, if your current one doesn't (it wasn't entered)."));
+  assert.ok(L.warnings.some((w) => /Shipping, taxes and other costs aren't included/.test(w)));
+  assert.doesNotMatch(allText(L), /\btotal\b|complete|full cost of (?:the|your) build|final cost:/i);
+});
+
+test("price lines: over budget, including before the unpriced parts", () => {
+  const full = priceLines(priceOf({ subtotal: 700, pricedCount: 3, fullyPriced: true, budget: 600, remainingBudget: -100 }));
+  assert.equal(full.budget, "$100 over your budget of $600");
+  assert.equal(full.budgetState, "over");
+  const partial = priceLines(priceOf({ subtotal: 650, pricedCount: 1, missing: ["Board B", "Kit C"], unpricedRequired: ["Board B"], budget: 600, remainingBudget: -50 }));
+  assert.equal(partial.budget, "$50 over your budget of $600, before the unpriced parts");
+  assert.ok(partial.warnings.some((w) => /^Needed with this upgrade and not priced yet: Board B\. The cost will be higher once it's added\.$/.test(w)));
+  assert.ok(partial.warnings.some((w) => /^Not priced yet: Kit C\.$/.test(w)));
+});
+
+test("price lines: a budget with no prices asks for prices and still warns about other costs", () => {
+  const L = priceLines(priceOf({ missing: ["CPU A"], budget: 500, remainingBudget: 500 }));
+  assert.equal(L.subtotal, null);
+  assert.equal(L.budget, "Budget $500 · enter prices to compare");
+  assert.ok(L.warnings.some((w) => /Shipping, taxes/.test(w)));
+});

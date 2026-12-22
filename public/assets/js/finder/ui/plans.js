@@ -15,9 +15,10 @@ const DIRECTION_TEXT = { higher: "Higher published value", lower: "Lower publish
 const KIND_TEXT = { "drop-in": "Drop-in upgrade", platform: "New platform" };
 const ROLE_TITLE = { cpu: "Processor", motherboard: "Motherboard", memory: "Memory", gpu: "Graphics card", psu: "Power supply", cooler: "CPU cooler" };
 
-/** Format a visitor-entered amount. No currency is assumed. */
+/** Format a visitor-entered amount in US dollars ($1,234 or $1,234.50). */
 export function money(n) {
-  return new Intl.NumberFormat(undefined, { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }).format(n);
+  const whole = Math.abs(n - Math.round(n)) < 0.005;
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }).format(whole ? Math.round(n) : n);
 }
 
 function chip(type, name, value, label, checked = false) {
@@ -56,8 +57,8 @@ export function preferencesForm() {
     el("p", { class: "hint", text: "Only colours and lighting the maker documents are matched. Many parts don't document them." }));
   const budget = el("input", { type: "number", id: "pref-budget", min: "0", step: "any", inputmode: "decimal", "aria-describedby": "budget-hint" });
   const budgetField = el("div", { class: "field" },
-    el("label", { for: "pref-budget", text: "Budget (optional)" }), budget,
-    el("p", { class: "hint", id: "budget-hint", text: "Any currency. Plans are only compared with it once you've entered a price for every part in them." }));
+    el("label", { for: "pref-budget", text: "Budget in US dollars (optional)" }), budget,
+    el("p", { class: "hint", id: "budget-hint", text: "Compared with the prices you enter for each plan's parts. Shipping and taxes aren't included." }));
 
   const node = el("form", { class: "finder-form upgrade-form card", id: "upgrade-form", novalidate: true, "aria-labelledby": "upgrade-form-title" },
     el("h3", { class: "sub-title", id: "upgrade-form-title", text: "Your preferences" }),
@@ -124,27 +125,51 @@ function verifyList(plan) {
       ` ${plan.fromEntries.map((c) => c.title).join(", ")}: passed using details you typed in. Confirm them before buying.`) : null);
 }
 
-function priceBlock(plan, prices, budget) {
+/** The price lines for a plan: never a "total", always what's left out. Pure (no DOM); tested in Node. */
+export function priceLines(price) {
+  const p = price;
+  const lines = { subtotal: null, count: null, budget: null, budgetState: null, warnings: [] };
+  const anyPrice = p.pricedCount > 0;
+  if (anyPrice) {
+    lines.subtotal = `Subtotal for priced parts: ${money(p.subtotal)}`;
+    lines.count = p.fullyPriced ? `all ${p.itemCount} part${p.itemCount > 1 ? "s" : ""} priced` : `${p.pricedCount} of ${p.itemCount} parts priced`;
+  }
+  if (p.budget) {
+    const left = p.remainingBudget;
+    if (left < 0) { lines.budget = `${money(-left)} over your budget of ${money(p.budget)}${p.fullyPriced ? "" : ", before the unpriced parts"}`; lines.budgetState = "over"; }
+    else if (anyPrice) { lines.budget = `Budget ${money(p.budget)} · ${money(left)} remaining${p.fullyPriced ? "" : " before the unpriced parts"}`; lines.budgetState = p.fullyPriced ? "within" : "partial"; }
+    else { lines.budget = `Budget ${money(p.budget)} · enter prices to compare`; lines.budgetState = "partial"; }
+  }
+  const required = new Set(p.unpricedRequired || []);
+  const optional = p.missing.filter((m) => !required.has(m));
+  if (required.size) lines.warnings.push(`Needed with this upgrade and not priced yet: ${[...required].join(", ")}. The cost will be higher once ${required.size > 1 ? "they're" : "it's"} added.`);
+  if (optional.length) lines.warnings.push(`Not priced yet: ${optional.join(", ")}.`);
+  for (const x of p.possibleExtras || []) lines.warnings.push(`You may also need ${x}.`);
+  if (anyPrice || p.budget) lines.warnings.push("Shipping, taxes and other costs aren't included. This is not the full cost of the upgrade.");
+  return lines;
+}
+
+function priceBlock(plan, prices) {
   const p = plan.price;
   const priceable = plan.changes;
-  const status = p.fullyPriced
-    ? el("p", { class: "plan-price-total" }, el("strong", { text: `Total: ${money(p.total)}` }),
-      budget ? el("span", { class: `plan-budget ${p.withinBudget ? "is-within" : "is-over"}`, text: p.withinBudget ? ` · within your budget of ${money(budget)}` : ` · ${money(p.total - budget)} over your budget of ${money(budget)}` }) : null)
-    : el("p", { class: "plan-price-missing" }, el("strong", { text: "Not fully priced. " }),
-      `Enter prices for ${p.missing.join(", ")}${plan.requirements.length ? " (parts outside our catalog can't be priced here)" : ""}.`,
-      p.partialTotal > 0 ? ` Entered so far: ${money(p.partialTotal)}.` : null);
+  const L = priceLines(p);
+  const status = L.subtotal
+    ? el("p", { class: "plan-price-total" }, el("strong", { text: L.subtotal }), el("span", { class: "plan-price-count", text: ` (${L.count})` }))
+    : el("p", { class: "plan-price-missing" }, el("strong", { text: "Not priced yet. " }), "Enter prices you've found to see a subtotal.");
+  const budgetLine = L.budget ? el("p", { class: `plan-budget is-${L.budgetState}`, text: L.budget }) : null;
+  const warnings = L.warnings.length ? el("ul", { class: "plan-price-warnings", "aria-label": "What this price leaves out" }, L.warnings.map((w) => el("li", { text: w }))) : null;
   const inputs = priceable.map((c) => {
     const id = `${planDomId(plan)}-price-${c.id}`;
     return el("div", { class: "subfield" },
-      el("label", { for: id, text: c.qty > 1 ? `${c.to} (each, ×${c.qty})` : c.to }),
+      el("label", { for: id, text: c.qty > 1 ? `${c.to} ($ each, ×${c.qty})` : `${c.to} ($)` }),
       el("input", { type: "number", id, min: "0", step: "any", inputmode: "decimal", value: prices[c.id] !== undefined ? String(prices[c.id]) : "", dataset: { priceFor: c.id } }));
   });
   const details = el("details", { class: "disclosure plan-prices", dataset: { plan: plan.id } },
     el("summary", { text: p.fullyPriced ? "Edit prices" : "Enter prices" }),
     el("div", { class: "disclosure-body" },
-      el("p", { class: "hint", text: "Use prices you've found yourself. They stay in this page and apply to every plan with the same part." }),
+      el("p", { class: "hint", text: "Prices in US dollars that you've found yourself. They stay in this page and apply to every plan with the same part." }),
       el("div", { class: "subfields price-fields" }, inputs)));
-  return el("div", { class: "plan-price" }, status, details);
+  return el("div", { class: "plan-price" }, status, budgetLine, warnings, details);
 }
 
 function comparisonTable(cmp) {
@@ -204,7 +229,7 @@ function planCard(plan, i, ctx) {
     plan.notes.length ? el("ul", { class: "check-notes plan-notes" }, plan.notes.map((n) => el("li", { text: n }))) : null,
     plan.appearance.mismatches.length || plan.appearance.unknown.length ? el("p", { class: "hint plan-look" },
       [...plan.appearance.mismatches, ...plan.appearance.unknown].join("; ") + ".") : null,
-    priceBlock(plan, ctx.prices, ctx.result.prefs.budget),
+    priceBlock(plan, ctx.prices),
     technicalDetails(plan, ctx.catalog, ctx.open, ctx.onToggle));
 }
 
