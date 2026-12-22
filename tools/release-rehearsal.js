@@ -4,12 +4,14 @@
 // Works on a throwaway local clone in a temporary folder. It never pushes, never touches the
 // branch it was started from, and never contacts Cloudflare. Steps:
 //   1. Clone the committed ref (default HEAD) and build the transitional commit there (root mirror).
+//      If the ref already is the transitional release (it has the root mirror), it is checked as it is.
 //   2. release-check: --transitional passes on it; normal mode rejects it (the gate works).
 //   3. Old setting (output "/"): serve the clone's root. New setting (output "public"): serve public/.
 //      Browser smoke on both; the old-setting screenshots must match the new-setting ones pixel for pixel.
 //   4. Visitor journey on both settings.
 //   5. Rollback target: the previous production commit (default origin/main) still serves its site.
-//   6. Cleanup commit (step E): removing the mirror restores a tree identical to the ref, and
+//   6. Cleanup commit (step E): removing the mirror restores a tree identical to the ref (or, for a
+//      transitional ref, removes only the mirror), and
 //      release-check in normal mode passes.
 //
 // Usage: node tools/release-rehearsal.js [--ref HEAD] [--previous origin/main] [--work <dir>] [--keep]
@@ -17,6 +19,7 @@
 
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtemp, mkdir, rm } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -56,14 +59,24 @@ try {
   git(T, "checkout", "--quiet", "--detach", sha);
   check(git(T, "remote").split("\n").every((r) => r === "origin") && git(T, "status", "--porcelain") === "", "Clean throwaway clone of the committed ref", T);
   git(T, "remote", "remove", "origin"); // nothing in the clone can be pushed anywhere
-  const mirror = node(join(T, "tools", "transition-mirror.js"), ["create", "--root", "--confirm"], T);
-  check(mirror.ok, "Root mirror created (transition-mirror create --root --confirm)", mirror.out.trim());
   const rootEntries = node(join(T, "tools", "transition-mirror.js"), ["list"], T).out.trim().split(/\r?\n/);
-  git(T, "add", "-A");
-  git(T, ...ID, "commit", "--quiet", "-m", "Transitional release: root mirror of public/ (rehearsal only)");
-  const added = git(T, "diff", "--name-only", sha, "HEAD").split("\n").filter(Boolean);
-  check(added.length > 0 && added.every((f) => rootEntries.includes(f.split("/")[0])) && !added.some((f) => f.startsWith("public/")),
-    "Transitional commit only adds the root mirror", `${added.length} files under ${rootEntries.join(", ")}`);
+  // The ref is either the commit before the transitional commit (the mirror is built here), or the
+  // transitional release itself, which already holds the mirror (then it's checked as it is).
+  const already = existsSync(join(T, "index.html"));
+  if (already) {
+    const tracked = git(T, "ls-files", ...rootEntries).split("\n").filter(Boolean);
+    const pub = git(T, "ls-files", "public").split("\n").filter(Boolean).map((f) => f.slice("public/".length));
+    check(tracked.length === pub.length && pub.every((f) => tracked.includes(f)),
+      "The ref is already the transitional release: its root mirror covers every public/ file", `${tracked.length} mirror files`);
+  } else {
+    const mirror = node(join(T, "tools", "transition-mirror.js"), ["create", "--root", "--confirm"], T);
+    check(mirror.ok, "Root mirror created (transition-mirror create --root --confirm)", mirror.out.trim());
+    git(T, "add", "-A");
+    git(T, ...ID, "commit", "--quiet", "-m", "Transitional release: root mirror of public/ (rehearsal only)");
+    const added = git(T, "diff", "--name-only", sha, "HEAD").split("\n").filter(Boolean);
+    check(added.length > 0 && added.every((f) => rootEntries.includes(f.split("/")[0])) && !added.some((f) => f.startsWith("public/")),
+      "Transitional commit only adds the root mirror", `${added.length} files under ${rootEntries.join(", ")}`);
+  }
 
   // 2. Release gates
   const trans = node(join(T, "tools", "release-check.js"), ["--repo", T, "--transitional"], T);
@@ -106,7 +119,12 @@ try {
   git(T, "rm", "-r", "--quiet", ...rootEntries);
   git(T, ...ID, "commit", "--quiet", "-m", "Remove transitional root mirror (rehearsal only)");
   const diff = git(T, "diff", "--name-only", sha, "HEAD");
-  check(diff === "", "Cleanup commit restores a tree identical to the ref", diff || "no differences");
+  if (already) {
+    const gone = git(T, "diff", "--name-only", "--diff-filter=D", sha, "HEAD").split("\n").filter(Boolean);
+    const all = diff.split("\n").filter(Boolean);
+    check(all.length > 0 && all.length === gone.length && all.every((f) => rootEntries.includes(f.split("/")[0])),
+      "Cleanup commit only removes the root mirror; public/ and everything else are unchanged", `${gone.length} mirror files removed`);
+  } else check(diff === "", "Cleanup commit restores a tree identical to the ref", diff || "no differences");
   const normal = node(join(T, "tools", "release-check.js"), ["--repo", T], T);
   check(normal.ok, "release-check (normal mode) passes after cleanup", normal.summary);
 
