@@ -2,6 +2,28 @@
 
 Changes to `public/data/catalog/`. Each release of catalog data needs approval (see `docs/catalog-source-report.md`).
 
+## 0.1.6 (2026-12-24): expansion batch 3, graphics cards for existing PCs
+
+Not yet approved for public release.
+
+- **Added (25 graphics cards).** Every value was checked on 2026-12-24 against the card maker's own page.
+  - **NVIDIA Founders Edition (7):** RTX 3060 Ti, 3070, 3070 Ti, 3080, 4060 Ti, 4070, 4070 SUPER, from NVIDIA's family spec tables (per column).
+  - **Sapphire PULSE (15):** RX 5500 XT 8G, 5600 XT, 5700 XT, 6600, 6600 XT, 6650 XT, 6700 XT, 6750 XT, 6800, 6800 XT, 7600, 7600 XT, 7700 XT, 7800 XT, 7900 GRE. Each uses the page's first SKU.
+  - **ASUS Dual (3):** DUAL-RTX2060-6G-EVO, Dual GeForce RTX 3060 V2 OC Edition, Dual GeForce RTX 4060 OC Edition. NVIDIA's own RTX 20 pages now redirect to a series overview.
+- **Dimensions.**
+  - Length is recorded only where the maker labels it: NVIDIA "Length", and Sapphire "(L)" on RX 6000/7000.
+  - Length, height and thickness are unknown for the Sapphire RX 5000 cards and all ASUS cards, whose dimensions have no axis labels. The case-length check returns Needs Verification for them.
+  - NVIDIA's "Width" and Sapphire's undefined "W"/"H" are not recorded as height or thickness. Slot width is recorded for every card.
+- **Power.**
+  - RTX 30 Founders Editions have a 12-pin socket, which the catalog has no type for. Their power connectors and adapter are unknown, so the power-connector check returns Needs Verification.
+  - RTX 40 Founders Editions use the 12V-2x6 family, with NVIDIA's documented 8-pin adapter.
+  - NVIDIA "Required System Power" and ASUS "Recommended PSU" are recommendations. Sapphire's "Minimum … Watt Power Supply" is a minimum; where Sapphire gives both, the minimum is recorded with the full wording.
+- **Values NVIDIA lists as alternatives without saying which the Founders Edition has are unknown:**
+  - memory type: 3060 Ti, 4070;
+  - memory size: 3080, 4060 Ti;
+  - board power: 3080, 4060 Ti.
+- No schema, rule or domain changes. MSI cards are still held back.
+
 ## 0.1.5 (2026-12-24): expansion batch 2, AM4 processors and ASUS AM4 support rows
 
 Not yet approved for public release.

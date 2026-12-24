@@ -1063,6 +1063,2401 @@
         "flags": [],
         "notes": "Accessories: Speedsetup Manual, Thank You Card (no power adapter). Board power and PCIe lane count are not stated. Finish is taken from the product name (\"White Edition\"). ASUS lists \"Dimensions\" as \"228 x 123 x 50 mm\" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown (catalog 0.1.2), so the case-length check returns Needs Verification. The stated slot width is used for thickness checks."
       }
+    },
+    {
+      "id": "nvidia-geforce-rtx-3060-ti-founders-edition",
+      "kind": "gpu",
+      "manufacturer": "NVIDIA",
+      "model": "GeForce RTX 3060 Ti Founders Edition",
+      "partNumbers": [],
+      "revision": null,
+      "series": "GeForce RTX 30 Series",
+      "specs": {
+        "gpuChip": {
+          "v": "NVIDIA GeForce RTX 3060 Ti",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 8,
+          "src": "s1"
+        },
+        "memoryType": null,
+        "lengthMm": {
+          "v": 242,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2,
+          "src": "s1"
+        },
+        "powerConnectors": null,
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 200,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 600,
+            "kind": "recommended",
+            "wording": "Required System Power (W): 600. Requirement is made based on PC configured with an Intel Core i9-10900K processor. A lower power rating may work depending on system configuration.",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": null,
+        "coolerDesign": null,
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "NVIDIA",
+          "title": "GeForce RTX 3060 Family specifications",
+          "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.memoryType",
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.powerConnectors",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.pcieInterface",
+          "specs.coolerDesign",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "From the GeForce RTX 3060 Ti column of NVIDIA's GeForce RTX 3060 Family table. NVIDIA lists memory type as \"GDDR6 / GDDR6X\" without saying which the Founders Edition has, so it is unknown. NVIDIA gives the dimensions for this Founders Edition column: length 9.5\" (242 mm), width 4.4\" (112 mm), 2-Slot. NVIDIA labels the second dimension \"Width\"; it is not recorded as height. Thickness in mm is not stated. NVIDIA's \"Required System Power\" is footnoted as based on one test system and configuration-dependent, so it is recorded as a recommendation, not a minimum. Power connectors as published: \"1x PCIe 8-pin (adapter to 1x 12-pin included)\". The card's own socket is a 12-pin connector, which the catalog has no type for, so power connectors and the adapter are recorded as unknown; the power-connector check returns Needs Verification. PCIe lane count is not stated."
+      }
+    },
+    {
+      "id": "nvidia-geforce-rtx-3070-founders-edition",
+      "kind": "gpu",
+      "manufacturer": "NVIDIA",
+      "model": "GeForce RTX 3070 Founders Edition",
+      "partNumbers": [],
+      "revision": null,
+      "series": "GeForce RTX 30 Series",
+      "specs": {
+        "gpuChip": {
+          "v": "NVIDIA GeForce RTX 3070",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 8,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": {
+          "v": 242,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2,
+          "src": "s1"
+        },
+        "powerConnectors": null,
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 220,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 650,
+            "kind": "recommended",
+            "wording": "Required System Power (W): 650. Requirement is made based on PC configured with an Intel Core i9-10900K processor. A lower power rating may work depending on system configuration.",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": null,
+        "coolerDesign": null,
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "NVIDIA",
+          "title": "GeForce RTX 3070 Family specifications",
+          "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3070-3070ti/",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.powerConnectors",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.pcieInterface",
+          "specs.coolerDesign",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "From the GeForce RTX 3070 column of NVIDIA's GeForce RTX 3070 Family table. NVIDIA gives the dimensions for this Founders Edition column: length 9.5\" (242 mm), width 4.4\" (112 mm), 2-Slot. NVIDIA labels the second dimension \"Width\"; it is not recorded as height. Thickness in mm is not stated. NVIDIA's \"Required System Power\" is footnoted as based on one test system and configuration-dependent, so it is recorded as a recommendation, not a minimum. Power connectors as published: \"1x PCIe 8-pin (adapter to 1x 12-pin included)\". The card's own socket is a 12-pin connector, which the catalog has no type for, so power connectors and the adapter are recorded as unknown; the power-connector check returns Needs Verification. PCIe lane count is not stated."
+      }
+    },
+    {
+      "id": "nvidia-geforce-rtx-3070-ti-founders-edition",
+      "kind": "gpu",
+      "manufacturer": "NVIDIA",
+      "model": "GeForce RTX 3070 Ti Founders Edition",
+      "partNumbers": [],
+      "revision": null,
+      "series": "GeForce RTX 30 Series",
+      "specs": {
+        "gpuChip": {
+          "v": "NVIDIA GeForce RTX 3070 Ti",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 8,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6X",
+          "src": "s1"
+        },
+        "lengthMm": {
+          "v": 267,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2,
+          "src": "s1"
+        },
+        "powerConnectors": null,
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 290,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 750,
+            "kind": "recommended",
+            "wording": "Required System Power (W): 750. Requirement is made based on PC configured with an Intel Core i9-10900K processor. A lower power rating may work depending on system configuration.",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": null,
+        "coolerDesign": null,
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "NVIDIA",
+          "title": "GeForce RTX 3070 Family specifications",
+          "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3070-3070ti/",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.powerConnectors",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.pcieInterface",
+          "specs.coolerDesign",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "From the GeForce RTX 3070 Ti column of NVIDIA's GeForce RTX 3070 Family table. NVIDIA gives the dimensions for this Founders Edition column: length 10.5\" (267 mm), width 4.4\" (112 mm), 2-Slot. NVIDIA labels the second dimension \"Width\"; it is not recorded as height. Thickness in mm is not stated. NVIDIA's \"Required System Power\" is footnoted as based on one test system and configuration-dependent, so it is recorded as a recommendation, not a minimum. Power connectors as published: \"2x PCIe 8-pin (adapter to 1x 12-pin included)\". The card's own socket is a 12-pin connector, which the catalog has no type for, so power connectors and the adapter are recorded as unknown; the power-connector check returns Needs Verification. PCIe lane count is not stated."
+      }
+    },
+    {
+      "id": "nvidia-geforce-rtx-3080-founders-edition",
+      "kind": "gpu",
+      "manufacturer": "NVIDIA",
+      "model": "GeForce RTX 3080 Founders Edition",
+      "partNumbers": [],
+      "revision": null,
+      "series": "GeForce RTX 30 Series",
+      "specs": {
+        "gpuChip": {
+          "v": "NVIDIA GeForce RTX 3080",
+          "src": "s1"
+        },
+        "memoryGB": null,
+        "memoryType": {
+          "v": "GDDR6X",
+          "src": "s1"
+        },
+        "lengthMm": {
+          "v": 285,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2,
+          "src": "s1"
+        },
+        "powerConnectors": null,
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": null,
+        "psuGuidance": {
+          "v": {
+            "watts": 750,
+            "kind": "recommended",
+            "wording": "Required System Power (W): 750. Requirement is made based on PC configured with an Intel Core i9-10900K processor. A lower power rating may work depending on system configuration.",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": null,
+        "coolerDesign": null,
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "NVIDIA",
+          "title": "GeForce RTX 3080 Family specifications",
+          "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3080-3080ti/",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.memoryGB",
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.powerConnectors",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.boardPowerW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.pcieInterface",
+          "specs.coolerDesign",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "From the GeForce RTX 3080 column of NVIDIA's GeForce RTX 3080 Family table. NVIDIA lists memory size as \"12 GB / 10 GB\" without saying which the Founders Edition has, so it is unknown. NVIDIA gives the dimensions for this Founders Edition column: length 11.2\" (285 mm), width 4.4\" (112 mm), 2-Slot. NVIDIA labels the second dimension \"Width\"; it is not recorded as height. Thickness in mm is not stated. NVIDIA lists graphics card power as \"350 / 320\" without saying which applies to the Founders Edition, so board power is unknown. NVIDIA's \"Required System Power\" is footnoted as based on one test system and configuration-dependent, so it is recorded as a recommendation, not a minimum. Power connectors as published: \"2x PCIe 8-pin (adapter to 1x 12-pin included)\". The card's own socket is a 12-pin connector, which the catalog has no type for, so power connectors and the adapter are recorded as unknown; the power-connector check returns Needs Verification. PCIe lane count is not stated."
+      }
+    },
+    {
+      "id": "nvidia-geforce-rtx-4060-ti-founders-edition",
+      "kind": "gpu",
+      "manufacturer": "NVIDIA",
+      "model": "GeForce RTX 4060 Ti Founders Edition",
+      "partNumbers": [],
+      "revision": null,
+      "series": "GeForce RTX 40 Series",
+      "specs": {
+        "gpuChip": {
+          "v": "NVIDIA GeForce RTX 4060 Ti",
+          "src": "s1"
+        },
+        "memoryGB": null,
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": {
+          "v": 244,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "12V-2x6",
+              "count": 1
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": {
+          "v": [
+            {
+              "from": "8-pin PCIe",
+              "fromCount": 1,
+              "to": "12V-2x6",
+              "makerWording": "1x PCIe 8-pin cables (adapter in box)",
+              "connectorsDocumented": true
+            }
+          ],
+          "src": "s1"
+        },
+        "required12v2x6RatingW": {
+          "v": 300,
+          "src": "s1"
+        },
+        "boardPowerW": null,
+        "psuGuidance": {
+          "v": {
+            "watts": 550,
+            "kind": "recommended",
+            "wording": "Required System Power (W): 550. Minimum is based on a PC configured with a Ryzen 9 5900X processor. Power requirements can be different depending on system configuration.",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": null,
+        "coolerDesign": null,
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "NVIDIA",
+          "title": "GeForce RTX 4060 Family specifications",
+          "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.memoryGB",
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.boardPowerW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.pcieInterface",
+          "specs.coolerDesign",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "From the GeForce RTX 4060 Ti column of NVIDIA's GeForce RTX 4060 Family table. NVIDIA lists memory size as \"16 GB or 8 GB\" without saying which the Founders Edition has, so it is unknown. NVIDIA gives the dimensions for this Founders Edition column: length 244 mm, width 112 mm, 2-Slot. NVIDIA labels the second dimension \"Width\"; it is not recorded as height. Thickness in mm is not stated. NVIDIA lists graphics card power as \"165 or 160\" without saying which applies to the Founders Edition, so board power is unknown. NVIDIA's \"Required System Power\" is footnoted as based on one test system and configuration-dependent, so it is recorded as a recommendation, not a minimum. Power connectors as published: \"1x PCIe 8-pin cables (adapter in box) OR 300 W or greater PCIe Gen 5 cable Certain manufacturer models may use 1x PCIe 8-pin cable.\". NVIDIA describes the card's connection as a \"PCIe Gen 5 cable\"; it is recorded as the 12V-2x6 connector family. \"Certain manufacturer models\" wording applies to partner cards, not this Founders Edition. PCIe lane count is not stated."
+      }
+    },
+    {
+      "id": "nvidia-geforce-rtx-4070-founders-edition",
+      "kind": "gpu",
+      "manufacturer": "NVIDIA",
+      "model": "GeForce RTX 4070 Founders Edition",
+      "partNumbers": [],
+      "revision": null,
+      "series": "GeForce RTX 40 Series",
+      "specs": {
+        "gpuChip": {
+          "v": "NVIDIA GeForce RTX 4070",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 12,
+          "src": "s1"
+        },
+        "memoryType": null,
+        "lengthMm": {
+          "v": 244,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "12V-2x6",
+              "count": 1
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": {
+          "v": [
+            {
+              "from": "8-pin PCIe",
+              "fromCount": 2,
+              "to": "12V-2x6",
+              "makerWording": "2x PCIe 8-pin cables (adapter in box)",
+              "connectorsDocumented": true
+            }
+          ],
+          "src": "s1"
+        },
+        "required12v2x6RatingW": {
+          "v": 300,
+          "src": "s1"
+        },
+        "boardPowerW": {
+          "v": 200,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 650,
+            "kind": "recommended",
+            "wording": "Required System Power (W): 650. Minimum is based on a PC configured with a Ryzen 9 5900X processor. Power requirements can be different depending on system configuration.",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": null,
+        "coolerDesign": null,
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "NVIDIA",
+          "title": "GeForce RTX 4070 Family specifications",
+          "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.memoryType",
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.pcieInterface",
+          "specs.coolerDesign",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "From the GeForce RTX 4070 column of NVIDIA's GeForce RTX 4070 Family table. NVIDIA lists memory type as \"GDDR6 / GDDR6X\" without saying which the Founders Edition has, so it is unknown. NVIDIA gives the dimensions for this Founders Edition column: length 244 mm, width 112 mm, 2-Slot. NVIDIA labels the second dimension \"Width\"; it is not recorded as height. Thickness in mm is not stated. NVIDIA's \"Required System Power\" is footnoted as based on one test system and configuration-dependent, so it is recorded as a recommendation, not a minimum. Power connectors as published: \"2x PCIe 8-pin cables (adapter in box) OR 300 W or greater PCIe Gen 5 cable.  Certain manufacturer models may use 1x PCIe 8-pin cable.\". NVIDIA describes the card's connection as a \"PCIe Gen 5 cable\"; it is recorded as the 12V-2x6 connector family. \"Certain manufacturer models\" wording applies to partner cards, not this Founders Edition. PCIe lane count is not stated."
+      }
+    },
+    {
+      "id": "nvidia-geforce-rtx-4070-super-founders-edition",
+      "kind": "gpu",
+      "manufacturer": "NVIDIA",
+      "model": "GeForce RTX 4070 SUPER Founders Edition",
+      "partNumbers": [],
+      "revision": null,
+      "series": "GeForce RTX 40 Series",
+      "specs": {
+        "gpuChip": {
+          "v": "NVIDIA GeForce RTX 4070 SUPER",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 12,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6X",
+          "src": "s1"
+        },
+        "lengthMm": {
+          "v": 244,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "12V-2x6",
+              "count": 1
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": {
+          "v": [
+            {
+              "from": "8-pin PCIe",
+              "fromCount": 2,
+              "to": "12V-2x6",
+              "makerWording": "2x PCIe 8-pin cables (adapter in box)",
+              "connectorsDocumented": true
+            }
+          ],
+          "src": "s1"
+        },
+        "required12v2x6RatingW": {
+          "v": 300,
+          "src": "s1"
+        },
+        "boardPowerW": {
+          "v": 220,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 650,
+            "kind": "recommended",
+            "wording": "Required System Power (W): 650. Minimum is based on a PC configured with a Ryzen 9 5900X processor. Power requirements can be different depending on system configuration.",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": null,
+        "coolerDesign": null,
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "NVIDIA",
+          "title": "GeForce RTX 4070 Family specifications",
+          "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.pcieInterface",
+          "specs.coolerDesign",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "From the GeForce RTX 4070 SUPER column of NVIDIA's GeForce RTX 4070 Family table. NVIDIA gives the dimensions for this Founders Edition column: length 244 mm, width 112 mm, 2-Slot. NVIDIA labels the second dimension \"Width\"; it is not recorded as height. Thickness in mm is not stated. NVIDIA's \"Required System Power\" is footnoted as based on one test system and configuration-dependent, so it is recorded as a recommendation, not a minimum. Power connectors as published: \"2x PCIe 8-pin cables (adapter in box) OR 300 W or greater PCIe Gen 5 cable.  Certain manufacturer models may use 1x PCIe 8-pin cable.\". NVIDIA describes the card's connection as a \"PCIe Gen 5 cable\"; it is recorded as the 12V-2x6 connector family. \"Certain manufacturer models\" wording applies to partner cards, not this Founders Edition. PCIe lane count is not stated."
+      }
+    },
+    {
+      "id": "sapphire-pulse-rx-5500-xt-8g",
+      "kind": "gpu",
+      "manufacturer": "Sapphire",
+      "model": "PULSE RX 5500 XT 8G GDDR6",
+      "partNumbers": [
+        "11295-01-20G"
+      ],
+      "revision": null,
+      "series": "PULSE",
+      "specs": {
+        "gpuChip": {
+          "v": "AMD Radeon RX 5500 XT",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 8,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": null,
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 1
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 135,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 450,
+            "kind": "minimum-required",
+            "wording": "Recommended 500 Watt Power Supply (Minimum 450 Watt Power Supply).",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": null,
+        "coolerDesign": {
+          "v": "Dual-X Cooling",
+          "src": "s1"
+        },
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "Sapphire",
+          "title": "PULSE RX 5500 XT 8G GDDR6 specifications",
+          "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-5500-xt-8g-gddr6",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.lengthMm",
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.pcieInterface",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Specifications are from the page's first SKU, 11295-01-20G (\"SAPPHIRE PULSE RX 5500 XT 8G GDDR6\"). Dimensions as published: \"233 x 121.8 x 39.6(mm)\", with no axis labels. Because Sapphire doesn't say which value is the length, length, height and thickness are all recorded as unknown, so the case-length check returns Needs Verification. The stated slot width is used for thickness checks. Board power is Sapphire's \"Power Consumption\" figure as published: \"135W\". Sapphire gives both a recommended (500 W) and a minimum (450 W) power supply; the minimum is recorded, with the full wording. Interface is given as \"PCI-Express 4.0\" with no lane count, so the PCIe interface is unknown. The page lists no bundled accessories, so box contents (adapters) are unknown. Fan count not recorded."
+      }
+    },
+    {
+      "id": "sapphire-pulse-rx-5600-xt",
+      "kind": "gpu",
+      "manufacturer": "Sapphire",
+      "model": "PULSE RX 5600 XT 6G GDDR6",
+      "partNumbers": [
+        "11296-01-20G"
+      ],
+      "revision": null,
+      "series": "PULSE",
+      "specs": {
+        "gpuChip": {
+          "v": "AMD Radeon RX 5600 XT",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 6,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": null,
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2.3,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 1
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 160,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 450,
+            "kind": "minimum-required",
+            "wording": "Recommended 500 Watt Power Supply (Minimum 450 Watt Power Supply).",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": null,
+        "coolerDesign": {
+          "v": "Dual-X Cooling",
+          "src": "s1"
+        },
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "Sapphire",
+          "title": "PULSE RX 5600 XT 6G GDDR6 specifications",
+          "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-5600-xt-6g-gddr6",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.lengthMm",
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.pcieInterface",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Specifications are from the page's first SKU, 11296-01-20G (\"SAPPHIRE PULSE RX 5600 XT 6G GDDR6\"). Dimensions as published: \"254 x 135 x 46.5(mm)\", with no axis labels. Because Sapphire doesn't say which value is the length, length, height and thickness are all recorded as unknown, so the case-length check returns Needs Verification. The stated slot width is used for thickness checks. Board power is Sapphire's \"Power Consumption\" figure as published: \"160W\". Sapphire gives both a recommended (500 W) and a minimum (450 W) power supply; the minimum is recorded, with the full wording. Interface is given as \"PCI-Express 4.0\" with no lane count, so the PCIe interface is unknown. The page lists no bundled accessories, so box contents (adapters) are unknown. Fan count not recorded."
+      }
+    },
+    {
+      "id": "sapphire-pulse-rx-5700-xt",
+      "kind": "gpu",
+      "manufacturer": "Sapphire",
+      "model": "PULSE RX 5700 XT 8G GDDR6",
+      "partNumbers": [
+        "11293-01-20G"
+      ],
+      "revision": null,
+      "series": "PULSE",
+      "specs": {
+        "gpuChip": {
+          "v": "AMD Radeon RX 5700 XT",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 8,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": null,
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2.3,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 1
+            },
+            {
+              "type": "6-pin PCIe",
+              "count": 1
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 241,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 600,
+            "kind": "minimum-required",
+            "wording": "Recommended 650 Watt Power Supply (Minimum 600 Watt Power Supply).",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": null,
+        "coolerDesign": {
+          "v": "Dual-X Cooling",
+          "src": "s1"
+        },
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "Sapphire",
+          "title": "PULSE RX 5700 XT 8G GDDR6 specifications",
+          "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-5700-xt-8g-gddr6",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.lengthMm",
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.pcieInterface",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Specifications are from the page's first SKU, 11293-01-20G (\"SAPPHIRE PULSE RX 5700 XT 8G GDDR6\"). Dimensions as published: \"254 x 135 x 46.5 (mm)\", with no axis labels. Because Sapphire doesn't say which value is the length, length, height and thickness are all recorded as unknown, so the case-length check returns Needs Verification. The stated slot width is used for thickness checks. Board power is Sapphire's \"Power Consumption\" figure as published: \"241W\". Sapphire gives both a recommended (650 W) and a minimum (600 W) power supply; the minimum is recorded, with the full wording. Interface is given as \"PCI-Express 4.0\" with no lane count, so the PCIe interface is unknown. The page lists no bundled accessories, so box contents (adapters) are unknown. Fan count not recorded."
+      }
+    },
+    {
+      "id": "sapphire-pulse-rx-6600",
+      "kind": "gpu",
+      "manufacturer": "Sapphire",
+      "model": "PULSE AMD Radeon RX 6600 8GB",
+      "partNumbers": [
+        "11310-01-20G"
+      ],
+      "revision": null,
+      "series": "PULSE",
+      "specs": {
+        "gpuChip": {
+          "v": "AMD Radeon RX 6600",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 8,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": {
+          "v": 193,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 1
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 140,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 500,
+            "kind": "minimum-required",
+            "wording": "Minimum 500 Watt Power Supply",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": {
+          "v": {
+            "gen": "4.0",
+            "lanes": 8
+          },
+          "src": "s1"
+        },
+        "coolerDesign": {
+          "v": "Dual-X Cooling",
+          "src": "s1"
+        },
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "Sapphire",
+          "title": "PULSE AMD Radeon RX 6600 8GB specifications",
+          "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-6600-8g-gddr6",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Specifications are from the page's first SKU, 11310-01-20G (\"SAPPHIRE PULSE AMD Radeon RX 6600, 8GB, AMD RDNA 2\"). The page also lists 11310-04-20G, which are not covered by this entry. Dimensions as published: \"193(L)X 120.05(W)X 40.05(H)mm\". Sapphire labels length (L) but does not define its \"W\" and \"H\" axes, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. Board power is Sapphire's \"Power Consumption\" figure as published: \"140W (Board Power)\". The page lists no bundled accessories, so box contents (adapters) are unknown. Fan count not recorded."
+      }
+    },
+    {
+      "id": "sapphire-pulse-rx-6600-xt",
+      "kind": "gpu",
+      "manufacturer": "Sapphire",
+      "model": "PULSE AMD Radeon RX 6600 XT 8GB",
+      "partNumbers": [
+        "11309-03-20G"
+      ],
+      "revision": null,
+      "series": "PULSE",
+      "specs": {
+        "gpuChip": {
+          "v": "AMD Radeon RX 6600 XT",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 8,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": {
+          "v": 240,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2.2,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 1
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 170,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 500,
+            "kind": "minimum-required",
+            "wording": "Minimum 500 Watt Power Supply",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": {
+          "v": {
+            "gen": "4.0",
+            "lanes": 8
+          },
+          "src": "s1"
+        },
+        "coolerDesign": {
+          "v": "Dual-X Cooling",
+          "src": "s1"
+        },
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "Sapphire",
+          "title": "PULSE AMD Radeon RX 6600 XT 8GB specifications",
+          "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-6600-xt-8g-gddr6",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Specifications are from the page's first SKU, 11309-03-20G (\"SAPPHIRE PULSE AMD Radeon RX 6600 XT, 8GB, AMD RDNA 2\"). Dimensions as published: \"240(L)X 119.85(W)X 44.75(H)mm\". Sapphire labels length (L) but does not define its \"W\" and \"H\" axes, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. Board power is Sapphire's \"Power Consumption\" figure as published: \"170W (Board Power)\". The page lists no bundled accessories, so box contents (adapters) are unknown. Fan count not recorded."
+      }
+    },
+    {
+      "id": "sapphire-pulse-rx-6650-xt",
+      "kind": "gpu",
+      "manufacturer": "Sapphire",
+      "model": "PULSE AMD Radeon RX 6650 XT 8GB",
+      "partNumbers": [
+        "11319-03-20G"
+      ],
+      "revision": null,
+      "series": "PULSE",
+      "specs": {
+        "gpuChip": {
+          "v": "AMD Radeon RX 6650 XT",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 8,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": {
+          "v": 240,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 1
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 176,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 500,
+            "kind": "minimum-required",
+            "wording": "Minimum 500 Watt Power Supply",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": {
+          "v": {
+            "gen": "4.0",
+            "lanes": 8
+          },
+          "src": "s1"
+        },
+        "coolerDesign": {
+          "v": "Dual-X Cooling",
+          "src": "s1"
+        },
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "Sapphire",
+          "title": "PULSE AMD Radeon RX 6650 XT 8GB specifications",
+          "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-6650-xt-8g-gddr6",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Specifications are from the page's first SKU, 11319-03-20G (\"SAPPHIRE PULSE AMD Radeon RX 6650 XT, 8GB, AMD RDNA 2\"). The page also lists 11319-07-20G, which are not covered by this entry. Dimensions as published: \"240(L)X 119.85(W)X 44.75(H)mm\". Sapphire labels length (L) but does not define its \"W\" and \"H\" axes, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. Board power is Sapphire's \"Power Consumption\" figure as published: \"176W Total Board Power\". The page lists no bundled accessories, so box contents (adapters) are unknown. Fan count not recorded."
+      }
+    },
+    {
+      "id": "sapphire-pulse-rx-6700-xt",
+      "kind": "gpu",
+      "manufacturer": "Sapphire",
+      "model": "PULSE AMD Radeon RX 6700 XT 12GB",
+      "partNumbers": [
+        "11306-02-20G"
+      ],
+      "revision": null,
+      "series": "PULSE",
+      "specs": {
+        "gpuChip": {
+          "v": "AMD Radeon RX 6700 XT",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 12,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": {
+          "v": 260,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2.2,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 1
+            },
+            {
+              "type": "6-pin PCIe",
+              "count": 1
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 230,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 650,
+            "kind": "minimum-required",
+            "wording": "Minimum 650 Watt Power Supply",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": {
+          "v": {
+            "gen": "4.0",
+            "lanes": 16
+          },
+          "src": "s1"
+        },
+        "coolerDesign": {
+          "v": "Dual-X Cooling",
+          "src": "s1"
+        },
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "Sapphire",
+          "title": "PULSE AMD Radeon RX 6700 XT 12GB specifications",
+          "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-6700-xt-12g-gddr6",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Specifications are from the page's first SKU, 11306-02-20G (\"SAPPHIRE PULSE AMD Radeon RX 6700 XT, 12GB, AMD RDNA 2\"). The page also lists 11306-05-20G, 11306-09-20G, which are not covered by this entry. Dimensions as published: \"260(L)X 119.85(W)X 49(H)mm\". Sapphire labels length (L) but does not define its \"W\" and \"H\" axes, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. Board power is Sapphire's \"Power Consumption\" figure as published: \"230W (Board Power)\". The page lists no bundled accessories, so box contents (adapters) are unknown. Fan count not recorded."
+      }
+    },
+    {
+      "id": "sapphire-pulse-rx-6750-xt",
+      "kind": "gpu",
+      "manufacturer": "Sapphire",
+      "model": "PULSE AMD Radeon RX 6750 XT 12GB",
+      "partNumbers": [
+        "11318-03-20G"
+      ],
+      "revision": null,
+      "series": "PULSE",
+      "specs": {
+        "gpuChip": {
+          "v": "AMD Radeon RX 6750 XT",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 12,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": {
+          "v": 280,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2.7,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 1
+            },
+            {
+              "type": "6-pin PCIe",
+              "count": 1
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 250,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 650,
+            "kind": "minimum-required",
+            "wording": "Minimum 650 Watt Power Supply",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": {
+          "v": {
+            "gen": "4.0",
+            "lanes": 16
+          },
+          "src": "s1"
+        },
+        "coolerDesign": {
+          "v": "Dual-X Cooling",
+          "src": "s1"
+        },
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "Sapphire",
+          "title": "PULSE AMD Radeon RX 6750 XT 12GB specifications",
+          "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-6750-xt-12g-gddr6",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Specifications are from the page's first SKU, 11318-03-20G (\"SAPPHIRE PULSE AMD Radeon RX 6750 XT, 12GB, AMD RDNA 2\"). Dimensions as published: \"280(L)X 122.75(W)X 50.47(H)mm\". Sapphire labels length (L) but does not define its \"W\" and \"H\" axes, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. Board power is Sapphire's \"Power Consumption\" figure as published: \"250W Total Board Power\". The page lists no bundled accessories, so box contents (adapters) are unknown. Fan count not recorded."
+      }
+    },
+    {
+      "id": "sapphire-pulse-rx-6800",
+      "kind": "gpu",
+      "manufacturer": "Sapphire",
+      "model": "PULSE AMD Radeon RX 6800 16GB",
+      "partNumbers": [
+        "11305-02-20G"
+      ],
+      "revision": null,
+      "series": "PULSE",
+      "specs": {
+        "gpuChip": {
+          "v": "AMD Radeon RX 6800",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": {
+          "v": 303,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2.5,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 2
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 280,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 650,
+            "kind": "minimum-required",
+            "wording": "Minimum 650 Watt Power Supply",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": {
+          "v": {
+            "gen": "4.0",
+            "lanes": 16
+          },
+          "src": "s1"
+        },
+        "coolerDesign": {
+          "v": "Tri-X Cooling",
+          "src": "s1"
+        },
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "Sapphire",
+          "title": "PULSE AMD Radeon RX 6800 16GB specifications",
+          "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-6800-16g-gddr6",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Specifications are from the page's first SKU, 11305-02-20G (\"SAPPHIRE PULSE AMD Radeon RX 6800 Gaming Graphics Card with 16GB GDDR6, AMD RDNA 2\"). Dimensions as published: \"303(L)X 127.3(W)X 53.8 (H)mm\". Sapphire labels length (L) but does not define its \"W\" and \"H\" axes, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. Board power is Sapphire's \"Power Consumption\" figure as published: \"280W\". The page lists no bundled accessories, so box contents (adapters) are unknown. Fan count not recorded."
+      }
+    },
+    {
+      "id": "sapphire-pulse-rx-6800-xt",
+      "kind": "gpu",
+      "manufacturer": "Sapphire",
+      "model": "PULSE AMD Radeon RX 6800 XT 16GB",
+      "partNumbers": [
+        "11304-03-20G"
+      ],
+      "revision": null,
+      "series": "PULSE",
+      "specs": {
+        "gpuChip": {
+          "v": "AMD Radeon RX 6800 XT",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": {
+          "v": 313,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2.7,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 2
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 350,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 750,
+            "kind": "minimum-required",
+            "wording": "Minimum 750 Watt Power Supply",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": {
+          "v": {
+            "gen": "4.0",
+            "lanes": 16
+          },
+          "src": "s1"
+        },
+        "coolerDesign": {
+          "v": "Tri-X Cooling",
+          "src": "s1"
+        },
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "Sapphire",
+          "title": "PULSE AMD Radeon RX 6800 XT 16GB specifications",
+          "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-6800-xt-16g-gddr6",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Specifications are from the page's first SKU, 11304-03-20G (\"SAPPHIRE PULSE AMD Radeon RX 6800 XT Gaming Graphics Card with 16GB GDDR6, AMD RDNA 2\"). Dimensions as published: \"313(L)X 134.8(W)X 53.4 (H)mm\". Sapphire labels length (L) but does not define its \"W\" and \"H\" axes, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. Board power is Sapphire's \"Power Consumption\" figure as published: \"350W\". The page lists no bundled accessories, so box contents (adapters) are unknown. Fan count not recorded."
+      }
+    },
+    {
+      "id": "sapphire-pulse-rx-7600",
+      "kind": "gpu",
+      "manufacturer": "Sapphire",
+      "model": "PULSE AMD Radeon RX 7600 8GB",
+      "partNumbers": [
+        "11324-01-20G"
+      ],
+      "revision": null,
+      "series": "PULSE",
+      "specs": {
+        "gpuChip": {
+          "v": "AMD Radeon RX 7600",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 8,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": {
+          "v": 240,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 1
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 185,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 550,
+            "kind": "minimum-required",
+            "wording": "Minimum 550 Watt Power Supply",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": {
+          "v": {
+            "gen": "4.0",
+            "lanes": 8
+          },
+          "src": "s1"
+        },
+        "coolerDesign": {
+          "v": "Dual-X Cooling",
+          "src": "s1"
+        },
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "Sapphire",
+          "title": "PULSE AMD Radeon RX 7600 8GB specifications",
+          "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7600-8g-gddr6",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Specifications are from the page's first SKU, 11324-01-20G (\"SAPPHIRE PULSE AMD Radeon RX 7600, 8GB, AMD RDNA 3 architecture\"). Dimensions as published: \"240(L)X 107.1(W)X 44.07 (H)mm\". Sapphire labels length (L) but does not define its \"W\" and \"H\" axes, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. Board power is Sapphire's \"Power Consumption\" figure as published: \"185W Total Board Power\". The page lists no bundled accessories, so box contents (adapters) are unknown. Fan count not recorded."
+      }
+    },
+    {
+      "id": "sapphire-pulse-rx-7600-xt",
+      "kind": "gpu",
+      "manufacturer": "Sapphire",
+      "model": "PULSE AMD Radeon RX 7600 XT 16GB",
+      "partNumbers": [
+        "11339-04-20G"
+      ],
+      "revision": null,
+      "series": "PULSE",
+      "specs": {
+        "gpuChip": {
+          "v": "AMD Radeon RX 7600 XT",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": {
+          "v": 250,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2.2,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 2
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 192,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 600,
+            "kind": "minimum-required",
+            "wording": "Minimum 600 Watt Power Supply",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": {
+          "v": {
+            "gen": "4.0",
+            "lanes": 8
+          },
+          "src": "s1"
+        },
+        "coolerDesign": {
+          "v": "Dual-X Cooling",
+          "src": "s1"
+        },
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "Sapphire",
+          "title": "PULSE AMD Radeon RX 7600 XT 16GB specifications",
+          "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7600-xt-16g-gddr6",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Specifications are from the page's first SKU, 11339-04-20G (\"SAPPHIRE PULSE AMD Radeon RX 7600 XT, 16GB, AMD RDNA 3 architecture\"). Dimensions as published: \"250(L)X 129.25(W)X 44.56 (H)mm\". Sapphire labels length (L) but does not define its \"W\" and \"H\" axes, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. Board power is Sapphire's \"Power Consumption\" figure as published: \"192W Total Board Power\". The page lists no bundled accessories, so box contents (adapters) are unknown. Fan count not recorded."
+      }
+    },
+    {
+      "id": "sapphire-pulse-rx-7700-xt",
+      "kind": "gpu",
+      "manufacturer": "Sapphire",
+      "model": "PULSE AMD Radeon RX 7700 XT 12GB",
+      "partNumbers": [
+        "11335-04-20G"
+      ],
+      "revision": null,
+      "series": "PULSE",
+      "specs": {
+        "gpuChip": {
+          "v": "AMD Radeon RX 7700 XT",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 12,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": {
+          "v": 280,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2.5,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 2
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 230,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 700,
+            "kind": "minimum-required",
+            "wording": "Minimum 700 Watt Power Supply",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": {
+          "v": {
+            "gen": "4.0",
+            "lanes": 16
+          },
+          "src": "s1"
+        },
+        "coolerDesign": {
+          "v": "Dual-X Cooling",
+          "src": "s1"
+        },
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "Sapphire",
+          "title": "PULSE AMD Radeon RX 7700 XT 12GB specifications",
+          "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7700-xt-12g-gddr6",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Specifications are from the page's first SKU, 11335-04-20G (\"SAPPHIRE PULSE AMD Radeon RX 7700 XT, 12GB, AMD RDNA 3\"). Dimensions as published: \"280(L)X 128.75(W)X 52.57 (H)mm\". Sapphire labels length (L) but does not define its \"W\" and \"H\" axes, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. Board power is Sapphire's \"Power Consumption\" figure as published: \"230W Total Board Power\". The page lists no bundled accessories, so box contents (adapters) are unknown. Fan count not recorded."
+      }
+    },
+    {
+      "id": "sapphire-pulse-rx-7800-xt",
+      "kind": "gpu",
+      "manufacturer": "Sapphire",
+      "model": "PULSE AMD Radeon RX 7800 XT 16GB",
+      "partNumbers": [
+        "11330-02-20G"
+      ],
+      "revision": null,
+      "series": "PULSE",
+      "specs": {
+        "gpuChip": {
+          "v": "AMD Radeon RX 7800 XT",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": {
+          "v": 280,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2.5,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 2
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 266,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 700,
+            "kind": "minimum-required",
+            "wording": "Minimum 700 Watt Power Supply",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": {
+          "v": {
+            "gen": "4.0",
+            "lanes": 16
+          },
+          "src": "s1"
+        },
+        "coolerDesign": {
+          "v": "Dual-X Cooling",
+          "src": "s1"
+        },
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "Sapphire",
+          "title": "PULSE AMD Radeon RX 7800 XT 16GB specifications",
+          "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7800-xt-16g-gddr6",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Specifications are from the page's first SKU, 11330-02-20G (\"SAPPHIRE PULSE AMD Radeon RX 7800 XT, 16GB, AMD RDNA 3\"). Dimensions as published: \"280(L)X 128.75(W)X 52.57 (H)mm\". Sapphire labels length (L) but does not define its \"W\" and \"H\" axes, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. Board power is Sapphire's \"Power Consumption\" figure as published: \"266W Total Board Power\". The page lists no bundled accessories, so box contents (adapters) are unknown. Fan count not recorded."
+      }
+    },
+    {
+      "id": "sapphire-pulse-rx-7900-gre",
+      "kind": "gpu",
+      "manufacturer": "Sapphire",
+      "model": "PULSE AMD Radeon RX 7900 GRE 16GB",
+      "partNumbers": [
+        "11325-04"
+      ],
+      "revision": null,
+      "series": "PULSE",
+      "specs": {
+        "gpuChip": {
+          "v": "AMD Radeon RX 7900 GRE",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": {
+          "v": 320,
+          "src": "s1"
+        },
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2.5,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 2
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": {
+          "v": 268,
+          "src": "s1"
+        },
+        "psuGuidance": {
+          "v": {
+            "watts": 700,
+            "kind": "minimum-required",
+            "wording": "Minimum 700 Watt Power Supply",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": {
+          "v": {
+            "gen": "4.0",
+            "lanes": 16
+          },
+          "src": "s1"
+        },
+        "coolerDesign": {
+          "v": "Tri-X Cooling",
+          "src": "s1"
+        },
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "Sapphire",
+          "title": "PULSE AMD Radeon RX 7900 GRE 16GB specifications",
+          "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Specifications are from the page's first SKU, 11325-04 (\"SAPPHIRE PULSE AMD Radeon RX 7900 GRE, 16GB, AMD RDNA 3\"). Dimensions as published: \"320(L)X 128.75(W)X 52.57 (H)mm\". Sapphire labels length (L) but does not define its \"W\" and \"H\" axes, so height and thickness are recorded as unknown; the stated slot width is used for thickness checks. Board power is Sapphire's \"Power Consumption\" figure as published: \"268W Total Board Power\". The page lists no bundled accessories, so box contents (adapters) are unknown. Fan count not recorded."
+      }
+    },
+    {
+      "id": "asus-dual-geforce-rtx-2060-evo",
+      "kind": "gpu",
+      "manufacturer": "ASUS",
+      "model": "DUAL-RTX2060-6G-EVO",
+      "partNumbers": [
+        "DUAL-RTX2060-6G-EVO"
+      ],
+      "revision": null,
+      "series": "Dual",
+      "specs": {
+        "gpuChip": {
+          "v": "NVIDIA GeForce RTX 2060",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 6,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": null,
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2.5,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 1
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": null,
+        "required12v2x6RatingW": null,
+        "boardPowerW": null,
+        "psuGuidance": {
+          "v": {
+            "watts": 500,
+            "kind": "recommended",
+            "wording": "Recommended PSU: 500W",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": null,
+        "coolerDesign": null,
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "ASUS",
+          "title": "DUAL-RTX2060-6G-EVO tech specs",
+          "url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx2060-6g-evo/techspec/",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.lengthMm",
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.includedAdapters",
+          "specs.required12v2x6RatingW",
+          "specs.boardPowerW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.pcieInterface",
+          "specs.coolerDesign",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Accessories are listed only as \"Yes x 1, Yes x 1\", so box contents (adapters) are unknown. Board power and PCIe lane count are not stated. ASUS lists \"Dimensions\" as \"9.53 \" x 5.12 \" x 2.09 \" Inch / 24.2 x 13 x 5.3 Centimeter\" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown, so the case-length check returns Needs Verification. The stated slot width is used for thickness checks."
+      }
+    },
+    {
+      "id": "asus-dual-geforce-rtx-3060-v2-oc",
+      "kind": "gpu",
+      "manufacturer": "ASUS",
+      "model": "Dual GeForce RTX 3060 V2 OC Edition",
+      "partNumbers": [
+        "DUAL-RTX3060-O12G-V2"
+      ],
+      "revision": null,
+      "series": "Dual",
+      "specs": {
+        "gpuChip": {
+          "v": "NVIDIA GeForce RTX 3060",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 12,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": null,
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 1
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": {
+          "v": [],
+          "src": "s1"
+        },
+        "required12v2x6RatingW": null,
+        "boardPowerW": null,
+        "psuGuidance": {
+          "v": {
+            "watts": 650,
+            "kind": "recommended",
+            "wording": "Recommended PSU: 650W",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": null,
+        "coolerDesign": null,
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "ASUS",
+          "title": "DUAL-RTX3060-O12G-V2 tech specs",
+          "url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx3060-o12g-v2/techspec/",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.lengthMm",
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.required12v2x6RatingW",
+          "specs.boardPowerW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.pcieInterface",
+          "specs.coolerDesign",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Accessories: Speedsetup manual, Collection card (no power adapter). Board power and PCIe lane count are not stated. ASUS notes that its PSU recommendation \"is based on a fully overclocked GPU and CPU system configuration\". ASUS lists \"Dimensions\" as \"7.87 \" x 4.84 \" x 1.496 \" Inch / 20 x 12.3 x3.8 Centimeter\" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown, so the case-length check returns Needs Verification. The stated slot width is used for thickness checks."
+      }
+    },
+    {
+      "id": "asus-dual-geforce-rtx-4060-oc",
+      "kind": "gpu",
+      "manufacturer": "ASUS",
+      "model": "Dual GeForce RTX 4060 OC Edition 8GB GDDR6",
+      "partNumbers": [
+        "DUAL-RTX4060-O8G"
+      ],
+      "revision": null,
+      "series": "Dual",
+      "specs": {
+        "gpuChip": {
+          "v": "NVIDIA GeForce RTX 4060",
+          "src": "s1"
+        },
+        "memoryGB": {
+          "v": 8,
+          "src": "s1"
+        },
+        "memoryType": {
+          "v": "GDDR6",
+          "src": "s1"
+        },
+        "lengthMm": null,
+        "heightMm": null,
+        "thicknessMm": null,
+        "slotWidth": {
+          "v": 2.5,
+          "src": "s1"
+        },
+        "powerConnectors": {
+          "v": [
+            {
+              "type": "8-pin PCIe",
+              "count": 1
+            }
+          ],
+          "src": "s1"
+        },
+        "includedAdapters": {
+          "v": [],
+          "src": "s1"
+        },
+        "required12v2x6RatingW": null,
+        "boardPowerW": null,
+        "psuGuidance": {
+          "v": {
+            "watts": 550,
+            "kind": "recommended",
+            "wording": "Recommended PSU: 550W",
+            "appliesTo": "this-model"
+          },
+          "src": "s1"
+        },
+        "pcieCableGuidance": null,
+        "chipVendorPsuReference": null,
+        "pcieInterface": null,
+        "coolerDesign": null,
+        "fanCount": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "ASUS",
+          "title": "DUAL-RTX4060-O8G tech specs",
+          "url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx4060-o8g/techspec/",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.lengthMm",
+          "specs.heightMm",
+          "specs.thicknessMm",
+          "specs.required12v2x6RatingW",
+          "specs.boardPowerW",
+          "specs.pcieCableGuidance",
+          "specs.chipVendorPsuReference",
+          "specs.pcieInterface",
+          "specs.coolerDesign",
+          "specs.fanCount"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Accessories: Collection Card, Speedsetup Manual, Thank you Card (no power adapter). Board power and PCIe lane count are not stated. ASUS notes that its PSU recommendation \"is based on a fully overclocked GPU and CPU system configuration\". ASUS lists \"Dimensions\" as \"227.2 x 123.24 x 49.6 mm\" without axis labels. Because ASUS doesn't say which value is the length, length, height and thickness are all recorded as unknown, so the case-length check returns Needs Verification. The stated slot width is used for thickness checks."
+      }
     }
   ]
 }

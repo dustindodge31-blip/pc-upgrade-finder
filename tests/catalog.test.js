@@ -202,9 +202,10 @@ test("D3 (0.1.3): Seasonic FOCUS GX PCIe counts are unknown, so card power conne
     assert.equal(e.specs.epsConnectors.v, 2, "the EPS count is on the model's own row and stays");
     for (const gpu of data.gpu) {
       const c = run({ gpu: P(gpu.id), psu: P(psu) }).by["gpu-power-connectors"];
-      if (gpu.specs.powerConnectors.v.length === 0) continue;
+      const pcs = gpu.specs.powerConnectors; // null = the card's connectors are unknown (e.g. RTX 30 Founders Edition 12-pin)
+      if (pcs && pcs.v.length === 0) continue;
       assert.notEqual(c.status, "compatible", `${gpu.id} on ${psu}: ${c.message}`);
-      if (c.status === "needs-verification" && gpu.specs.powerConnectors.v.every((x) => x.type !== "12V-2x6")) assert.equal(c.reasonKind, "data-missing", `${gpu.id} on ${psu}`);
+      if (c.status === "needs-verification" && (!pcs || pcs.v.every((x) => x.type !== "12V-2x6"))) assert.equal(c.reasonKind, "data-missing", `${gpu.id} on ${psu}`);
     }
   }
   // Sapphire PULSE RX 9070 XT (two 8-pin inputs) on the GX-650: previously Compatible, now unconfirmed.
