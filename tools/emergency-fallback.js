@@ -120,7 +120,11 @@ export const PLACEHOLDER_JSON = JSON.stringify({
 
 export const PLACEHOLDER_CSS = `/* ${MARKER}: this stylesheet was withdrawn. */\n`;
 
-const PLACEHOLDERS = { ".html": PLACEHOLDER_HTML, ".js": PLACEHOLDER_JS, ".json": PLACEHOLDER_JSON, ".css": PLACEHOLDER_CSS };
+// robots.txt and sitemap.xml: allow crawling, list no pages.
+export const PLACEHOLDER_TXT = `# ${MARKER}: this file was withdrawn.\nUser-agent: *\nAllow: /\n`;
+export const PLACEHOLDER_XML = `<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${MARKER}: this sitemap was withdrawn. -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n`;
+
+const PLACEHOLDERS = { ".html": PLACEHOLDER_HTML, ".js": PLACEHOLDER_JS, ".json": PLACEHOLDER_JSON, ".css": PLACEHOLDER_CSS, ".txt": PLACEHOLDER_TXT, ".xml": PLACEHOLDER_XML };
 
 /** The placeholder for a release file, chosen by type. Unknown types are refused, so a person decides. */
 export function placeholderFor(path) {

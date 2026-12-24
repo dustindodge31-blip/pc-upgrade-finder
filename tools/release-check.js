@@ -23,6 +23,10 @@ const PUBLIC = join(REPO, "public");
 // Site files a stray root-level copy would expose under the old Cloudflare setting (output dir = repository root).
 const ROOT_SITE_ENTRIES = ["index.html", "404.html", "favicon.svg", "_headers", "assets", "finder", "data"];
 const REQUIRED_PUBLIC = ["index.html", "404.html", "_headers", "favicon.svg"];
+// The site's own production address, used only in canonical links (and in robots.txt and sitemap.xml). It is not an external dependency.
+const SITE_ORIGIN = "https://pc-upgrade-finder.pages.dev/";
+// Google Search Console HTML verification files: served exactly as Google issues them (one line, not an HTML page).
+const GOOGLE_VERIFICATION = /^google[0-9a-f]{16}\.html$/;
 const FORBIDDEN_DIRS = new Set(["tests", "tools", "docs", "node_modules", ".git", ".github", "scratch"]);
 const FORBIDDEN_FILE = /(^\.|\.md$|\.test\.js$|\.log$|^package(-lock)?\.json$|^\.env)/i;
 
@@ -80,6 +84,7 @@ for (const [f, text] of Object.entries(contents)) {
   if (f.endsWith(".css")) for (const m of text.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/gi)) refs.push(m[1]);
   for (const ref of refs) {
     if (f.endsWith(".html") && ref === ANALYTICS.script) continue; // Cloudflare Web Analytics, the one allowed external script
+    if (f.endsWith(".html") && ref.startsWith(SITE_ORIGIN)) continue; // canonical link to this site
     if (/^(https?:)?\/\//i.test(ref)) { external.push(`${f}: ${ref}`); continue; }
     if (/^(mailto:|tel:|data:|#)/i.test(ref)) continue;
     const r = resolveRef(f, ref);
@@ -90,6 +95,7 @@ for (const [f, text] of Object.entries(contents)) {
   if (/\.(html|css|js)$/.test(f)) {
     for (const m of text.matchAll(/https?:\/\/[^\s"'<>)]+/gi)) {
       if (f.endsWith(".html") && m[0] === ANALYTICS.script) continue;
+      if (f.endsWith(".html") && m[0].startsWith(SITE_ORIGIN)) continue;
       if (!f.endsWith(".svg") && !/^http:\/\/www\.w3\.org\//.test(m[0])) external.push(`${f}: ${m[0]}`);
     }
   }
@@ -110,7 +116,7 @@ badAnchors.length ? fail("In-page anchors have targets", badAnchors.join(", ")) 
 // ---------- 5. basic HTML document requirements ----------
 const htmlProblems = [];
 for (const [f, text] of Object.entries(contents)) {
-  if (!f.endsWith(".html")) continue;
+  if (!f.endsWith(".html") || GOOGLE_VERIFICATION.test(f)) continue;
   if (!/^<!DOCTYPE html>/i.test(text.trimStart())) htmlProblems.push(f + ": doctype");
   if (!/<html[^>]*\slang="[a-z-]+"/i.test(text)) htmlProblems.push(f + ": lang");
   if (!/<meta charset="utf-8"/i.test(text)) htmlProblems.push(f + ": charset");

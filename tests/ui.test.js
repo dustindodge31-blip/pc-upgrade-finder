@@ -123,7 +123,7 @@ test("the finder page loads only same-site scripts and styles, with no inline co
   const html = readFileSync(new URL("../public/finder/index.html", import.meta.url), "utf8");
   assert.ok(!/<script(?![^>]*\ssrc=)[^>]*>/i.test(html), "no inline scripts");
   assert.ok(!/\sstyle=/i.test(html), "no inline styles");
-  assert.ok(!/(src|href)=["']https?:/i.test(html.replace(ANALYTICS_SNIPPET, "")), "no external assets apart from Cloudflare Web Analytics");
+  assert.ok(!/(src|href)=["']https?:/i.test(html.replace(ANALYTICS_SNIPPET, "").replace('<link rel="canonical" href="https://pc-upgrade-finder.pages.dev/finder/">', "")), "no external assets apart from Cloudflare Web Analytics (and the page's own canonical link)");
   assert.ok(!/\.(innerHTML|outerHTML)\s*=|insertAdjacentHTML\(|document\.write\(/.test(["app.js", "results.js", "parts.js", "dom.js"].map((f) =>
     readFileSync(new URL("../public/assets/js/finder/ui/" + f, import.meta.url), "utf8")).join("\n")), "UI never injects markup");
 });
