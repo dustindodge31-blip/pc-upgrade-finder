@@ -4,7 +4,7 @@ Changes to `public/data/catalog/`. Each release of catalog data needs approval (
 
 ## 0.1.10 (2026-12-24): Seasonic FOCUS GX PCIe connector counts
 
-Not yet approved for public release.
+Approved for public release on 2026-12-24, as part of catalog 0.1.10.
 
 - **FOCUS GX-650 and GX-850 (follow-up to 0.1.3, publication review issue 9b).**
   - The FOCUS GX datasheet (FOCUS-GX-FX.pdf) was rendered and its connector table read on the page. Each value is printed on the model's own row.
@@ -19,7 +19,7 @@ Not yet approved for public release.
 
 ## 0.1.9 (2026-12-24): expansion batch 5, DDR4 memory kits and older power supplies
 
-Not yet approved for public release.
+Approved for public release on 2026-12-24, as part of catalog 0.1.10.
 
 - **Added memory (10 Kingston FURY Beast DDR4 kits, all 2 modules):**
   - FURY Beast: KF432C16BBK2/16, KF432C16BBK2/32, KF432C16BBK2/64, KF432C16BB1K2/32, KF436C17BBK2/16, KF436C18BBK2/32.
@@ -39,7 +39,7 @@ Not yet approved for public release.
 
 ## 0.1.8 (2026-12-24): B450 maximum memory correction
 
-Not yet approved for public release.
+Approved for public release on 2026-12-24, as part of catalog 0.1.10.
 
 - **PRIME B450-PLUS and TUF B450-PLUS GAMING (review correction).**
   - ASUS's current US spec pages state "4 x DIMM, Max. 128GB". 0.1.7 had used only the 2018 user guides (E14214, E14220), which give 64 GB, because the global spec pages are stubs.
@@ -49,7 +49,7 @@ Not yet approved for public release.
 
 ## 0.1.7 (2026-12-24): expansion batch 4, ASUS AM4 motherboards
 
-Not yet approved for public release.
+Approved for public release on 2026-12-24, as part of catalog 0.1.10.
 
 - **Added (11 boards):** PRIME A520M-K, PRIME B450-PLUS, TUF B450-PLUS GAMING, ROG STRIX B450-F GAMING, PRIME B550-PLUS, PRIME B550M-A, TUF GAMING B550M-PLUS, ROG STRIX B550-F GAMING, ROG STRIX X470-F GAMING, PRIME X570-P, TUF GAMING X570-PLUS.
   - Each uses its own ASUS tech-spec page, English user guide and CPU support list, read on 2026-12-24.
@@ -72,7 +72,7 @@ Not yet approved for public release.
 
 ## 0.1.6 (2026-12-24): expansion batch 3, graphics cards for existing PCs
 
-Not yet approved for public release.
+Approved for public release on 2026-12-24, as part of catalog 0.1.10.
 
 - **Added (25 graphics cards).** Every value was checked on 2026-12-24 against the card maker's own page.
   - **NVIDIA Founders Edition (7):** RTX 3060 Ti, 3070, 3070 Ti, 3080, 4060 Ti, 4070, 4070 SUPER, from NVIDIA's family spec tables (per column).
@@ -94,7 +94,7 @@ Not yet approved for public release.
 
 ## 0.1.5 (2026-12-24): expansion batch 2, AM4 processors and ASUS AM4 support rows
 
-Not yet approved for public release.
+Approved for public release on 2026-12-24, as part of catalog 0.1.10.
 
 - **Added (25):** AMD Ryzen 5 2600, 2600X, Ryzen 7 2700, 2700X, Ryzen 3 2200G, Ryzen 5 2400G, Ryzen 3 3100, 3300X, 3200G, Ryzen 5 3400G, 3600X, Ryzen 7 3700X, 3800X, Ryzen 9 3900X, 3950X, Ryzen 5 4500, 5500, 5600G, 5600GT, 5600X3D, Ryzen 7 5700, 5700G, 5700X3D, 5800X, Ryzen 9 5950X.
   - Each value was checked on 2026-12-24 against AMD's support/downloads page for that processor.
@@ -113,7 +113,7 @@ Not yet approved for public release.
 
 ## 0.1.4 (2026-12-24): expansion batch 1, AM4 processors
 
-Not yet approved for public release.
+Approved for public release on 2026-12-24, as part of catalog 0.1.10.
 
 - **Added (3):** AMD Ryzen 5 3600, Ryzen 5 5600, Ryzen 7 5700X (`amd-ryzen-5-3600`, `amd-ryzen-5-5600`, `amd-ryzen-7-5700x`).
   - Every value was checked on 2026-12-24 against AMD's page for that processor (amd.com support/downloads pages, which carry the full specifications): cores, threads, clocks, L3, TDP, socket, DDR4-3200, PCIe 4.0, no integrated graphics, boxed cooler and part numbers.
