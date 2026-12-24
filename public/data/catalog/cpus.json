@@ -696,6 +696,268 @@
         "flags": [],
         "notes": "Max memory speed: DDR5-5600 with 2 modules; DDR5-3600 with 4 modules. AMD recommends a liquid cooler."
       }
+    },
+    {
+      "id": "amd-ryzen-5-3600",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 5 3600",
+      "partNumbers": [
+        "100-100000031BOX",
+        "100-000000031"
+      ],
+      "revision": null,
+      "series": "Ryzen 3000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 6,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 12,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.6,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.2,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 32,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "AMD Wraith Stealth",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2019-07",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 5 3600 general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3600.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD lists discrete graphics required. PCIe 4.0 x16 is CPU capability; actual operation depends on board."
+      }
+    },
+    {
+      "id": "amd-ryzen-5-5600",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 5 5600",
+      "partNumbers": [
+        "100-100000927BOX",
+        "100-000000927"
+      ],
+      "revision": null,
+      "series": "Ryzen 5000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 6,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 12,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.5,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.4,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 32,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "AMD Wraith Stealth",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2022-04",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 5 5600 general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD lists discrete graphics required. Memory up to DDR4-3200 with two modules; slower specifications with four modules."
+      }
+    },
+    {
+      "id": "amd-ryzen-7-5700x",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 7 5700X",
+      "partNumbers": [
+        "100-100000926WOF",
+        "100-100000926WOZ",
+        "100-000000926"
+      ],
+      "revision": null,
+      "series": "Ryzen 5000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 8,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 16,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.4,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.6,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 32,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "none",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2022-04",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 7 5700X general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700x.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD lists no cooler in the box and requires discrete graphics; official DDR4 speed varies with module configuration."
+      }
     }
   ]
 }

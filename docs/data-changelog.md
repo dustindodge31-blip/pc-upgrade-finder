@@ -2,6 +2,18 @@
 
 Changes to `public/data/catalog/`. Each release of catalog data needs approval (see `docs/catalog-source-report.md`).
 
+## 0.1.4 (2026-12-24): expansion batch 1, AM4 processors
+
+Not yet approved for public release.
+
+- **Added (3):** AMD Ryzen 5 3600, Ryzen 5 5600, Ryzen 7 5700X (`amd-ryzen-5-3600`, `amd-ryzen-5-5600`, `amd-ryzen-7-5700x`).
+  - Every value was checked on 2026-12-24 against AMD's page for that processor (amd.com support/downloads pages, which carry the full specifications): cores, threads, clocks, L3, TDP, socket, DDR4-3200, PCIe 4.0, no integrated graphics, boxed cooler and part numbers.
+  - The ASUS AM4 boards' CPU support lists don't yet have rows for these processors. Their support-list and BIOS checks are therefore Needs Verification ("not on our copy of the list"), never Compatible.
+- **Held back (3):** MSI MAG B550 TOMAHAWK, MSI GeForce RTX 3050 VENTUS 2X 8G and 8G OC, from the batch script.
+  - msi.com refused the requests (HTTP 403), so no value could be checked.
+  - The script also maps MSI's unlabelled card dimensions to length, height and thickness, which review decision 7 doesn't allow.
+- Tests now take the catalog's date and entry counts from the catalog instead of fixed Stage 3 values.
+
 ## 0.1.3 (2026-12-21): final catalog safety corrections
 
 Publication review issues 6, 8, 9a and 9b. Not yet approved for public release.

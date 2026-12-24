@@ -10,6 +10,7 @@
 // Exit code 0 when every check passes, 1 otherwise.
 
 import { mkdir, mkdtemp } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -81,7 +82,9 @@ try {
     coverageRows: T.qa('#coverage-body tbody tr').length,
     homepageLink: T.q('.site-nav a[href="../"]') !== null
   }))()`);
-  check(JSON.stringify(start.options) === JSON.stringify({ cpu: 8, motherboard: 8, memory: 6, gpu: 10, psu: 5 }), "Catalog parts listed in each part list", start.options);
+  const expectCounts = Object.fromEntries([["cpu", "cpus"], ["motherboard", "motherboards"], ["memory", "memory"], ["gpu", "gpus"], ["psu", "psus"]]
+    .map(([k, f]) => [k, JSON.parse(readFileSync(join(REPO, "public", "data", "catalog", f + ".json"), "utf8")).entries.length]));
+  check(JSON.stringify(start.options) === JSON.stringify(expectCounts), "Catalog parts listed in each part list", JSON.stringify(start.options));
   check(start.manualOptions === 5 && start.noGpu, "Every part offers manual entry; graphics card offers 'no graphics card'", start);
   check(start.empty, "Empty state shown before any part is chosen");
   check(/motherboards are ASUS only/.test(start.notice) && /Only ASUS motherboards are in the catalog/.test(start.boardHint) && start.coverageRows === 5,

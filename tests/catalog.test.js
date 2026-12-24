@@ -10,10 +10,10 @@ import { createCatalog, CATALOG_FILES } from "../public/assets/js/finder/data.js
 import { catalogPart, userPart, noGpu, createBuild } from "../public/assets/js/finder/model.js";
 import { evaluateBuild } from "../public/assets/js/finder/engine.js";
 
-const TODAY = "2026-12-21";
 const dir = new URL("../public/data/catalog/", import.meta.url);
 const load = (f) => JSON.parse(readFileSync(new URL(f, dir), "utf8"));
 const data = { meta: load("meta.json") };
+const TODAY = data.meta.updated; // the catalog's own date: every source was retrieved on or before it
 for (const [kind, file] of Object.entries(CATALOG_FILES)) if (kind !== "meta") data[kind] = load(file).entries;
 const catalog = createCatalog(data);
 
@@ -36,7 +36,7 @@ test("the real catalog validates with no errors or warnings", () => {
   const r = validateCatalog(data, { today: TODAY });
   assert.deepEqual(r.errors, []);
   assert.deepEqual(r.warnings, []);
-  assert.equal(r.count, 37);
+  assert.equal(r.count, KINDS.reduce((n, k) => n + data[k].length, 0)); // every entry is checked
 });
 
 test("every catalog value cites a manufacturer source of the right publisher", () => {
@@ -44,7 +44,7 @@ test("every catalog value cites a manufacturer source of the right publisher", (
     assert.ok(!e.synthetic, `${e.id} is not synthetic`);
     for (const s of e.sources) {
       assert.ok(data.meta.manufacturerDomains[s.publisher], `${e.id}/${s.id} publisher ${s.publisher} approved`);
-      assert.equal(s.accessed, TODAY, `${e.id}/${s.id} accessed date`);
+      assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(s.accessed) && s.accessed <= TODAY, `${e.id}/${s.id} accessed date ${s.accessed}`);
       if (s.publisher !== e.manufacturer) {
         // The only cross-publisher citation allowed is a GPU chip vendor's reference figure (D1).
         const cited = Object.entries(e.specs).filter(([, c]) => c && c.src === s.id).map(([k]) => k);

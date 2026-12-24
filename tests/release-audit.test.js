@@ -10,10 +10,10 @@ import { catalogPart, userPart, noGpu, createBuild } from "../public/assets/js/f
 import { evaluateBuild, STATUS, REASON } from "../public/assets/js/finder/engine.js";
 import { recommend, PERFORMANCE_NOTICE, CLASSIFICATION_TEXT } from "../public/assets/js/finder/recommend.js";
 
-const TODAY = "2026-12-21";
 const dir = new URL("../public/data/catalog/", import.meta.url);
 const load = (f) => JSON.parse(readFileSync(new URL(f, dir), "utf8"));
 const data = { meta: load("meta.json") };
+const TODAY = data.meta.updated; // the catalog's own date: every source was retrieved on or before it
 for (const [kind, file] of Object.entries(CATALOG_FILES)) if (kind !== "meta") data[kind] = load(file).entries;
 const catalog = createCatalog(data);
 const all = (kind) => data[kind].map(catalogPart);
@@ -48,7 +48,7 @@ test("catalog sweep: a Compatible verdict always rests on manufacturer data for 
     assertHonest(r, `${cpu.id}/${motherboard.id}/${mem.id}/${gpu.id || "no-gpu"}/${psu.id}`);
     n++; if (r.verdict.status === STATUS.COMPATIBLE) compatible++;
   }
-  assert.equal(n, 8 * 8 * 6 * 11 * 5);
+  assert.equal(n, CPUS.length * BOARDS.length * MEMORY.length * (GPUS.length + 1) * PSUS.length);
   // Without a case and cooler the fit checks are Not checked, so nothing can be fully Compatible.
   assert.equal(compatible, 0, "no build is called Compatible while the case and cooler checks haven't run");
 });

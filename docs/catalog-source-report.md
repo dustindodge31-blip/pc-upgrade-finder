@@ -216,11 +216,11 @@ Controlled-date tests are in `tests/reverification.test.js` (synthetic) and `tes
 
 <!-- GENERATED:START (tools/source-report.js) -->
 
-Generated from `public/data/catalog/` (catalog version 0.1.3). Validation as of 2026-12-21: **37 entries, 0 errors, 0 warnings.**
+Generated from `public/data/catalog/` (catalog version 0.1.4). Validation as of 2026-12-24: **40 entries, 0 errors, 0 warnings.**
 
 | Kind | Entries | Fully verified | Partial | Unknown values |
 |---|---|---|---|---|
-| Processors | 8 | 7 | 1 | 2 |
+| Processors | 11 | 10 | 1 | 2 |
 | Motherboards | 8 | 0 | 8 | 27 |
 | Graphics cards | 10 | 0 | 10 | 80 |
 | Memory kits | 6 | 1 | 5 | 6 |
@@ -331,6 +331,45 @@ Status: **verified**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month win
 Unknown: none.
 
 Notes: Max memory speed: DDR5-5600 with 2 modules; DDR5-3600 with 4 modules. AMD recommends a liquid cooler.
+
+#### AMD Ryzen 5 3600 (`amd-ryzen-5-3600`)
+
+Part numbers: `100-100000031BOX`, `100-000000031`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 5 3600 general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3600.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: AMD lists discrete graphics required. PCIe 4.0 x16 is CPU capability; actual operation depends on board.
+
+#### AMD Ryzen 5 5600 (`amd-ryzen-5-5600`)
+
+Part numbers: `100-100000927BOX`, `100-000000927`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 5 5600 general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: AMD lists discrete graphics required. Memory up to DDR4-3200 with two modules; slower specifications with four modules.
+
+#### AMD Ryzen 7 5700X (`amd-ryzen-7-5700x`)
+
+Part numbers: `100-100000926WOF`, `100-100000926WOZ`, `100-000000926`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 7 5700X general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700x.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: AMD lists no cooler in the box and requires discrete graphics; official DDR4 speed varies with module configuration.
 
 ### Motherboards
 

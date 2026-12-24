@@ -76,9 +76,9 @@ Exact model names, part numbers, verification status, unknown values, the entry-
 
 <!-- GENERATED:START (tools/publication-review.js) -->
 
-Generated from `public/data/catalog/` (catalog version 0.1.3). Validation as of 2026-12-21: **37 entries, 0 errors, 0 warnings.**
+Generated from `public/data/catalog/` (catalog version 0.1.4). Validation as of 2026-12-24: **40 entries, 0 errors, 0 warnings.**
 
-### Processors (8)
+### Processors (11)
 
 | # | Exact model | Part numbers | Status | Unknown values | Must be disclosed | Sources |
 |---|---|---|---|---|---|---|
@@ -90,6 +90,9 @@ Generated from `public/data/catalog/` (catalog version 0.1.3). Validation as of 
 | 6 | AMD Ryzen 5 8600G<br>`amd-ryzen-5-8600g` | 100-100001237BOX, 100-000001237, 100-100001237MPK | partial (2026-12-21) | boxedCooler, launchDate | nothing beyond the general notices | [AMD: AMD Ryzen 5 8600G product specifications](https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8600g.html) |
 | 7 | AMD Ryzen 7 9700X<br>`amd-ryzen-7-9700x` | 100-100001404WOF, 100-000001404 | verified (2026-12-21) | none | nothing beyond the general notices | [AMD: AMD Ryzen 7 9700X product specifications](https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700x.html) |
 | 8 | AMD Ryzen 7 9800X3D<br>`amd-ryzen-7-9800x3d` | 100-100001084WOF, 100-000001084 | verified (2026-12-21) | none | nothing beyond the general notices | [AMD: AMD Ryzen 7 9800X3D product specifications](https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html) |
+| 9 | AMD Ryzen 5 3600<br>`amd-ryzen-5-3600` | 100-100000031BOX, 100-000000031 | verified (2026-12-24) | none | nothing beyond the general notices | [AMD: AMD Ryzen 5 3600 general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3600.html) |
+| 10 | AMD Ryzen 5 5600<br>`amd-ryzen-5-5600` | 100-100000927BOX, 100-000000927 | verified (2026-12-24) | none | nothing beyond the general notices | [AMD: AMD Ryzen 5 5600 general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html) |
+| 11 | AMD Ryzen 7 5700X<br>`amd-ryzen-7-5700x` | 100-100000926WOF, 100-100000926WOZ, 100-000000926 | verified (2026-12-24) | none | nothing beyond the general notices | [AMD: AMD Ryzen 7 5700X general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700x.html) |
 
 ### Motherboards (8)
 
@@ -140,6 +143,6 @@ Generated from `public/data/catalog/` (catalog version 0.1.3). Validation as of 
 | 4 | Seasonic FOCUS GX-650<br>`seasonic-focus-gx-650` | none published | partial (2026-12-21) | atxVersion, pcieConnectors, pcieCableRuns, pcieDaisyChain, officialCables | PCIe connector counts unknown (datasheet values not on the model rows; no second Seasonic source readable): card power checks are Needs Verification (report 5.14) | [Seasonic: FOCUS GX datasheet (FOCUS-GX-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GX-FX.pdf)<br>[Seasonic: FOCUS GX product page](https://seasonic.com/focus-gx/) |
 | 5 | Seasonic FOCUS GX-850<br>`seasonic-focus-gx-850` | none published | partial (2026-12-21) | atxVersion, pcieConnectors, pcieCableRuns, pcieDaisyChain, officialCables | PCIe connector counts unknown (datasheet values not on the model rows; no second Seasonic source readable): card power checks are Needs Verification (report 5.14) | [Seasonic: FOCUS GX datasheet (FOCUS-GX-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GX-FX.pdf)<br>[Seasonic: FOCUS GX product page](https://seasonic.com/focus-gx/) |
 
-**Totals:** 37 entries; 8 fully verified, 29 partial; 51 distinct source URLs; 14 entries carry an entry-specific disclosure.
+**Totals:** 40 entries; 11 fully verified, 29 partial; 54 distinct source URLs; 14 entries carry an entry-specific disclosure.
 
 <!-- GENERATED:END -->
