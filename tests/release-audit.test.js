@@ -222,7 +222,7 @@ test("visitor-entered prices are the only prices, and partial pricing is never p
 
 // ── Catalog safety corrections (catalog 0.1.3, publication review issues 6, 8, 9a and 9b) ──
 const ASUS_ADAPTER_CARDS = GPUS.filter((g) => ((g.fields.includedAdapters && g.fields.includedAdapters.v) || []).some((a) => a.connectorsDocumented !== true));
-const SEASONIC = PSUS.filter((p) => /^seasonic-/.test(p.id));
+const SEASONIC = PSUS.filter((p) => /^seasonic-focus-gx-/.test(p.id)); // decision 9b: FOCUS GX PCIe counts unknown
 const CONFLICTED_BOARDS = BOARDS.filter((b) => (b.documentConflicts || []).length);
 
 test("issue 6/9b sweep: undocumented adapters and unknown Seasonic PCIe counts never give a conclusive card power result", () => {

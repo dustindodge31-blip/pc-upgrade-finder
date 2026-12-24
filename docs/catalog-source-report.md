@@ -216,15 +216,15 @@ Controlled-date tests are in `tests/reverification.test.js` (synthetic) and `tes
 
 <!-- GENERATED:START (tools/source-report.js) -->
 
-Generated from `public/data/catalog/` (catalog version 0.1.8). Validation as of 2026-12-24: **101 entries, 0 errors, 0 warnings.**
+Generated from `public/data/catalog/` (catalog version 0.1.9). Validation as of 2026-12-24: **127 entries, 0 errors, 0 warnings.**
 
 | Kind | Entries | Fully verified | Partial | Unknown values |
 |---|---|---|---|---|
 | Processors | 36 | 26 | 10 | 13 |
 | Motherboards | 19 | 0 | 19 | 79 |
 | Graphics cards | 35 | 0 | 35 | 289 |
-| Memory kits | 6 | 1 | 5 | 6 |
-| Power supplies | 5 | 0 | 5 | 19 |
+| Memory kits | 16 | 11 | 5 | 6 |
+| Power supplies | 21 | 0 | 21 | 91 |
 
 ### Processors
 
@@ -1961,6 +1961,146 @@ Unknown: `heightMm`, `appearance.finish`.
 
 Notes: SPD default 4800 MT/s at 1.10V. The series is described as "a matte black or white body"; the pages do not state this part's colour, so finish is unknown even though the part number ends in W.
 
+#### Kingston FURY Beast KF432C16BBK2/16 (`kingston-kf432c16bbk2-16`)
+
+Part numbers: `KF432C16BBK2/16`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [KF432C16BBK2/16 datasheet](https://www.kingston.com/datasheets/KF432C16BBK2_16.pdf) | datasheet | Kingston | 2026-12-24 | type, moduleCount, capacityPerModuleGB, totalGB, ratedSpeedMTs, profiles, jedecSpeedMTs, timings, voltage, heightMm |
+| [KF432C16BBK2/16 part page](https://www.kingston.com/en/memory/search?partid=KF432C16BBK2/16) | manufacturer-spec | Kingston | 2026-12-24 | moduleType, ecc |
+
+Unknown: none.
+
+Notes: Datasheet: kit of two 8GB DDR4-3200 CL16 288-pin DIMMs (1Rx8); XMP Profile #1 DDR4-3200 CL16-18-18 @ 1.35V; XMP Profile #2 DDR4-3000 CL15-17-17 @ 1.35V; Default (JEDEC) DDR4-2400 CL17-17-17 @ 1.2V, so the rated speed requires XMP. Height 1.34" (34mm) with heatsink. "Non-ECC Unbuffered DIMM (Kit of 2)" from the Kingston part page.
+
+#### Kingston FURY Beast KF432C16BBK2/32 (`kingston-kf432c16bbk2-32`)
+
+Part numbers: `KF432C16BBK2/32`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [KF432C16BBK2/32 datasheet](https://www.kingston.com/datasheets/KF432C16BBK2_32.pdf) | datasheet | Kingston | 2026-12-24 | type, moduleCount, capacityPerModuleGB, totalGB, ratedSpeedMTs, profiles, jedecSpeedMTs, timings, voltage, heightMm |
+| [KF432C16BBK2/32 part page](https://www.kingston.com/en/memory/search?partid=KF432C16BBK2/32) | manufacturer-spec | Kingston | 2026-12-24 | moduleType, ecc |
+
+Unknown: none.
+
+Notes: Datasheet: kit of two 16GB DDR4-3200 CL16 288-pin DIMMs (1Rx8); XMP Profile #1 DDR4-3200 CL16-20-20 @ 1.35V; XMP Profile #2 DDR4-3000 CL16-19-19 @ 1.35V; Default (JEDEC) DDR4-2400 CL17-17-17 @ 1.2V, so the rated speed requires XMP. Height 1.34" (34mm) with heatsink. "Non-ECC Unbuffered DIMM (Kit of 2)" from the Kingston part page.
+
+#### Kingston FURY Beast KF432C16BBK2/64 (`kingston-kf432c16bbk2-64`)
+
+Part numbers: `KF432C16BBK2/64`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [KF432C16BBK2/64 datasheet](https://www.kingston.com/datasheets/KF432C16BBK2_64.pdf) | datasheet | Kingston | 2026-12-24 | type, moduleCount, capacityPerModuleGB, totalGB, ratedSpeedMTs, profiles, jedecSpeedMTs, timings, voltage, heightMm |
+| [KF432C16BBK2/64 part page](https://www.kingston.com/en/memory/search?partid=KF432C16BBK2/64) | manufacturer-spec | Kingston | 2026-12-24 | moduleType, ecc |
+
+Unknown: none.
+
+Notes: Datasheet: kit of two 32GB DDR4-3200 CL16 288-pin DIMMs (2Rx8); XMP Profile #1 DDR4-3200 CL16-20-20 @ 1.35V; Default (JEDEC) DDR4-2400 CL17-17-17 @ 1.2V, so the rated speed requires XMP. Height 1.34" (34mm) with heatsink. "Non-ECC Unbuffered DIMM (Kit of 2)" from the Kingston part page.
+
+#### Kingston FURY Beast KF432C16BB1K2/32 (`kingston-kf432c16bb1k2-32`)
+
+Part numbers: `KF432C16BB1K2/32`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [KF432C16BB1K2/32 datasheet](https://www.kingston.com/datasheets/KF432C16BB1K2_32.pdf) | datasheet | Kingston | 2026-12-24 | type, moduleCount, capacityPerModuleGB, totalGB, ratedSpeedMTs, profiles, jedecSpeedMTs, timings, voltage, heightMm |
+| [KF432C16BB1K2/32 part page](https://www.kingston.com/en/memory/search?partid=KF432C16BB1K2/32) | manufacturer-spec | Kingston | 2026-12-24 | moduleType, ecc |
+
+Unknown: none.
+
+Notes: Datasheet: kit of two 16GB DDR4-3200 CL16 288-pin DIMMs (2Rx8); XMP Profile #1 DDR4-3200 CL16-18-18 @ 1.35V; Default (JEDEC) DDR4-2400 CL17-17-17 @ 1.2V, so the rated speed requires XMP. Height 1.34" (34mm) with heatsink. "Non-ECC Unbuffered DIMM (Kit of 2)" from the Kingston part page.
+
+#### Kingston FURY Beast KF436C17BBK2/16 (`kingston-kf436c17bbk2-16`)
+
+Part numbers: `KF436C17BBK2/16`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [KF436C17BBK2/16 datasheet](https://www.kingston.com/datasheets/KF436C17BBK2_16.pdf) | datasheet | Kingston | 2026-12-24 | type, moduleCount, capacityPerModuleGB, totalGB, ratedSpeedMTs, profiles, jedecSpeedMTs, timings, voltage, heightMm |
+| [KF436C17BBK2/16 part page](https://www.kingston.com/en/memory/search?partid=KF436C17BBK2/16) | manufacturer-spec | Kingston | 2026-12-24 | moduleType, ecc |
+
+Unknown: none.
+
+Notes: Datasheet: kit of two 8GB DDR4-3600 CL17 288-pin DIMMs (1Rx8); XMP Profile #1 DDR4-3600 CL17-21-21 @ 1.35V; XMP Profile #2 DDR4-3000 CL15-17-17 @ 1.35V; Default (JEDEC) DDR4-2400 CL17-17-17 @ 1.2V, so the rated speed requires XMP. Height 1.34" (34mm) with heatsink. "Non-ECC Unbuffered DIMM (Kit of 2)" from the Kingston part page.
+
+#### Kingston FURY Beast KF436C18BBK2/32 (`kingston-kf436c18bbk2-32`)
+
+Part numbers: `KF436C18BBK2/32`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [KF436C18BBK2/32 datasheet](https://www.kingston.com/datasheets/KF436C18BBK2_32.pdf) | datasheet | Kingston | 2026-12-24 | type, moduleCount, capacityPerModuleGB, totalGB, ratedSpeedMTs, profiles, jedecSpeedMTs, timings, voltage, heightMm |
+| [KF436C18BBK2/32 part page](https://www.kingston.com/en/memory/search?partid=KF436C18BBK2/32) | manufacturer-spec | Kingston | 2026-12-24 | moduleType, ecc |
+
+Unknown: none.
+
+Notes: Datasheet: kit of two 16GB DDR4-3600 CL18 288-pin DIMMs (1Rx8); XMP Profile #1 DDR4-3600 CL18-22-22 @ 1.35V; XMP Profile #2 DDR4-3000 CL16-18-18 @ 1.35V; Default (JEDEC) DDR4-2400 CL17-17-17 @ 1.2V, so the rated speed requires XMP. Height 1.34" (34mm) with heatsink. "Non-ECC Unbuffered DIMM (Kit of 2)" from the Kingston part page.
+
+#### Kingston FURY Beast RGB KF432C16BBAK2/16 (`kingston-kf432c16bbak2-16`)
+
+Part numbers: `KF432C16BBAK2/16`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [KF432C16BBAK2/16 datasheet](https://www.kingston.com/datasheets/KF432C16BBAK2_16.pdf) | datasheet | Kingston | 2026-12-24 | type, moduleCount, capacityPerModuleGB, totalGB, ratedSpeedMTs, profiles, jedecSpeedMTs, timings, voltage, heightMm |
+| [KF432C16BBAK2/16 part page](https://www.kingston.com/en/memory/search?partid=KF432C16BBAK2/16) | manufacturer-spec | Kingston | 2026-12-24 | moduleType, ecc |
+
+Unknown: none.
+
+Notes: Datasheet: kit of two 8GB DDR4-3200 CL16 288-pin DIMMs (1Rx8); XMP Profile #1 DDR4-3200 CL16-18-18 @ 1.35V; Default (JEDEC) DDR4-2400 CL17-17-17 @ 1.2V, so the rated speed requires XMP. Height 1.62" (41.2mm) with heatsink. "Non-ECC Unbuffered DIMM (Kit of 2)" from the Kingston part page.
+
+#### Kingston FURY Beast RGB KF432C16BBAK2/32 (`kingston-kf432c16bbak2-32`)
+
+Part numbers: `KF432C16BBAK2/32`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [KF432C16BBAK2/32 datasheet](https://www.kingston.com/datasheets/KF432C16BBAK2_32.pdf) | datasheet | Kingston | 2026-12-24 | type, moduleCount, capacityPerModuleGB, totalGB, ratedSpeedMTs, profiles, jedecSpeedMTs, timings, voltage, heightMm |
+| [KF432C16BBAK2/32 part page](https://www.kingston.com/en/memory/search?partid=KF432C16BBAK2/32) | manufacturer-spec | Kingston | 2026-12-24 | moduleType, ecc |
+
+Unknown: none.
+
+Notes: Datasheet: kit of two 16GB DDR4-3200 CL16 288-pin DIMMs (1Rx8); XMP Profile #1 DDR4-3200 CL16-20-20 @ 1.35V; Default (JEDEC) DDR4-2400 CL17-17-17 @ 1.2V, so the rated speed requires XMP. Height 1.62" (41.2mm) with heatsink. "Non-ECC Unbuffered DIMM (Kit of 2)" from the Kingston part page.
+
+#### Kingston FURY Beast RGB KF436C17BBAK2/16 (`kingston-kf436c17bbak2-16`)
+
+Part numbers: `KF436C17BBAK2/16`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [KF436C17BBAK2/16 datasheet](https://www.kingston.com/datasheets/KF436C17BBAK2_16.pdf) | datasheet | Kingston | 2026-12-24 | type, moduleCount, capacityPerModuleGB, totalGB, ratedSpeedMTs, profiles, jedecSpeedMTs, timings, voltage, heightMm |
+| [KF436C17BBAK2/16 part page](https://www.kingston.com/en/memory/search?partid=KF436C17BBAK2/16) | manufacturer-spec | Kingston | 2026-12-24 | moduleType, ecc |
+
+Unknown: none.
+
+Notes: Datasheet: kit of two 8GB DDR4-3600 CL17 288-pin DIMMs (1Rx8); XMP Profile #1 DDR4-3600 CL17-21-21 @ 1.35V; Default (JEDEC) DDR4-2400 CL17-17-17 @ 1.2V, so the rated speed requires XMP. Height 1.62" (41.2mm) with heatsink. "Non-ECC Unbuffered DIMM (Kit of 2)" from the Kingston part page.
+
+#### Kingston FURY Beast RGB KF436C18BBAK2/32 (`kingston-kf436c18bbak2-32`)
+
+Part numbers: `KF436C18BBAK2/32`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [KF436C18BBAK2/32 datasheet](https://www.kingston.com/datasheets/KF436C18BBAK2_32.pdf) | datasheet | Kingston | 2026-12-24 | type, moduleCount, capacityPerModuleGB, totalGB, ratedSpeedMTs, profiles, jedecSpeedMTs, timings, voltage, heightMm |
+| [KF436C18BBAK2/32 part page](https://www.kingston.com/en/memory/search?partid=KF436C18BBAK2/32) | manufacturer-spec | Kingston | 2026-12-24 | moduleType, ecc |
+
+Unknown: none.
+
+Notes: Datasheet: kit of two 16GB DDR4-3600 CL18 288-pin DIMMs (1Rx8); XMP Profile #1 DDR4-3600 CL18-22-22 @ 1.35V; Default (JEDEC) DDR4-2400 CL17-17-17 @ 1.2V, so the rated speed requires XMP. Height 1.62" (41.2mm) with heatsink. "Non-ECC Unbuffered DIMM (Kit of 2)" from the Kingston part page.
+
 ### Power supplies
 
 #### Corsair RMx Series RM850x (ATX 3.1) (`corsair-rm850x-2024`)
@@ -2027,5 +2167,213 @@ Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month wind
 Unknown: `atxVersion`, `pcieConnectors`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`.
 
 Notes: Datasheet connector table: EPS 12V/ATX 12V (8P/4P): 2, printed on the model's own row. PCIe connector and cable counts are unknown (catalog 0.1.3): the datasheet's PCI-E (8P/6P) values are not printed on the model rows, so which value belongs to the GX-850 is an inference from their order, and no second Seasonic source could be read to confirm it (the product page's cable tabs are rendered by scripts and the page now returns HTTP 403). No 12V-2x6 cable or column is listed. This is the original FOCUS GX, not the FOCUS GX ATX 3.1 models. No ATX version or daisy-chain guidance is stated.
+
+#### Seasonic FOCUS GM-650 (`seasonic-focus-gm-650`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [FOCUS GM datasheet (FOCUS-GM-FM.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GM-FM.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, lengthMm, efficiencyRating |
+| [FOCUS GM product page](https://seasonic.com/focus-gm/) | manufacturer-spec | Seasonic | 2026-12-24 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`.
+
+Notes: Datasheet connector table, read on the rendered page with each value on the FOCUS GM-650 row: EPS 12V / ATX 12V (8P / 4P): 1; PCI-E column: 4 (8P / 6P connectors). No 12V-2x6 cable or column is listed. Dimensions: 140 mm (L) x 150 mm (W) x 86 mm (H) on the datasheet and product page. Neither source states an ATX version (the product page says "ATX 12 V") or whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" and modularity "Semi-Modular" from the product page.
+
+#### Seasonic FOCUS GM-750 (`seasonic-focus-gm-750`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [FOCUS GM datasheet (FOCUS-GM-FM.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GM-FM.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, lengthMm, efficiencyRating |
+| [FOCUS GM product page](https://seasonic.com/focus-gm/) | manufacturer-spec | Seasonic | 2026-12-24 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`.
+
+Notes: Datasheet connector table, read on the rendered page with each value on the FOCUS GM-750 row: EPS 12V / ATX 12V (8P / 4P): 1; PCI-E column: 4 (8P / 6P connectors). No 12V-2x6 cable or column is listed. Dimensions: 140 mm (L) x 150 mm (W) x 86 mm (H) on the datasheet and product page. Neither source states an ATX version (the product page says "ATX 12 V") or whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" and modularity "Semi-Modular" from the product page.
+
+#### Seasonic FOCUS GM-850 (`seasonic-focus-gm-850`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [FOCUS GM datasheet (FOCUS-GM-FM.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GM-FM.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, lengthMm, efficiencyRating |
+| [FOCUS GM product page](https://seasonic.com/focus-gm/) | manufacturer-spec | Seasonic | 2026-12-24 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`.
+
+Notes: Datasheet connector table, read on the rendered page with each value on the FOCUS GM-850 row: EPS 12V / ATX 12V (8P / 4P): 1; PCI-E column: 6 (8P / 6P connectors). No 12V-2x6 cable or column is listed. Dimensions: 140 mm (L) x 150 mm (W) x 86 mm (H) on the datasheet and product page. Neither source states an ATX version (the product page says "ATX 12 V") or whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" and modularity "Semi-Modular" from the product page.
+
+#### Seasonic FOCUS PLUS Gold SSR-650FX (`seasonic-ssr-650fx`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [FOCUS PLUS Gold (FX) datasheet (FOCUS-PLUS-Gold-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-PLUS-Gold-FX.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, lengthMm, efficiencyRating |
+| [FOCUS PLUS Gold (FX) product page](https://seasonic.com/focus-plus-gold/) | manufacturer-spec | Seasonic | 2026-12-24 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`.
+
+Notes: Datasheet connector table, read on the rendered page with each value on the SSR-650FX row: EPS 12V / ATX 12V (8P / 4P): 1; PCI-E column: 4 (2 cables) (8P / 6P connectors). The datasheet states the number of PCIe cables but not how the connectors are split across them, so the cable arrangement is left unknown. No 12V-2x6 cable or column is listed. Dimensions: 140 mm (L) x 150 mm (W) x 86 mm (H) on the datasheet and product page. Neither source states an ATX version (the product page says "ATX 12 V") or whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" and modularity "Fully Modular" from the product page.
+
+#### Seasonic FOCUS PLUS Gold SSR-750FX (`seasonic-ssr-750fx`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [FOCUS PLUS Gold (FX) datasheet (FOCUS-PLUS-Gold-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-PLUS-Gold-FX.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, lengthMm, efficiencyRating |
+| [FOCUS PLUS Gold (FX) product page](https://seasonic.com/focus-plus-gold/) | manufacturer-spec | Seasonic | 2026-12-24 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`.
+
+Notes: Datasheet connector table, read on the rendered page with each value on the SSR-750FX row: EPS 12V / ATX 12V (8P / 4P): 2; PCI-E column: 4 (2 cables) (8P / 6P connectors). The datasheet states the number of PCIe cables but not how the connectors are split across them, so the cable arrangement is left unknown. No 12V-2x6 cable or column is listed. Dimensions: 140 mm (L) x 150 mm (W) x 86 mm (H) on the datasheet and product page. Neither source states an ATX version (the product page says "ATX 12 V") or whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" and modularity "Fully Modular" from the product page.
+
+#### Seasonic FOCUS PLUS Gold SSR-850FX (`seasonic-ssr-850fx`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [FOCUS PLUS Gold (FX) datasheet (FOCUS-PLUS-Gold-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-PLUS-Gold-FX.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, lengthMm, efficiencyRating |
+| [FOCUS PLUS Gold (FX) product page](https://seasonic.com/focus-plus-gold/) | manufacturer-spec | Seasonic | 2026-12-24 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`.
+
+Notes: Datasheet connector table, read on the rendered page with each value on the SSR-850FX row: EPS 12V / ATX 12V (8P / 4P): 2; PCI-E column: 6 (3 cables) (8P / 6P connectors). The datasheet states the number of PCIe cables but not how the connectors are split across them, so the cable arrangement is left unknown. No 12V-2x6 cable or column is listed. Dimensions: 140 mm (L) x 150 mm (W) x 86 mm (H) on the datasheet and product page. Neither source states an ATX version (the product page says "ATX 12 V") or whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" and modularity "Fully Modular" from the product page.
+
+#### Seasonic CORE GM-650 (`seasonic-core-gm-650`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [CORE GM datasheet (CORE-GM-LM.pdf)](https://seasonic.com/wp-content/uploads/2024/04/CORE-GM-LM.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, lengthMm, efficiencyRating |
+| [CORE GM product page](https://seasonic.com/core-gm/) | manufacturer-spec | Seasonic | 2026-12-24 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`.
+
+Notes: Datasheet connector table, read on the rendered page with each value on the CORE GM-650 row: EPS 12V / ATX 12V (8P / 4P): 1; PCI-E column: 4 (2 cables) (8P / 6P connectors). The datasheet states the number of PCIe cables but not how the connectors are split across them, so the cable arrangement is left unknown. No 12V-2x6 cable or column is listed. Dimensions: 140 mm (L) x 150 mm (W) x 86 mm (H) on the datasheet and product page. Neither source states an ATX version (the product page says "ATX 12 V") or whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" and modularity "Semi-Modular" from the product page.
+
+#### Seasonic CORE GC-650 (`seasonic-core-gc-650`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [CORE GC datasheet (CORE-GC-LC.pdf)](https://seasonic.com/wp-content/uploads/2024/04/CORE-GC-LC.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, lengthMm, efficiencyRating |
+| [CORE GC product page](https://seasonic.com/core-gc/) | manufacturer-spec | Seasonic | 2026-12-24 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`.
+
+Notes: Datasheet connector table, read on the rendered page with each value on the CORE GC-650 row: EPS 12V / ATX 12V (8P / 4P): 1; PCI-E column: 4 (2 cables) (8P / 6P connectors). The datasheet states the number of PCIe cables but not how the connectors are split across them, so the cable arrangement is left unknown. No 12V-2x6 cable or column is listed. Dimensions: 140 mm (L) x 150 mm (W) x 86 mm (H) on the datasheet and product page. Neither source states an ATX version (the product page says "ATX 12 V") or whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" and modularity "Fixed Cables" from the product page.
+
+#### Seasonic S12III SSR-550GB3 (`seasonic-ssr-550gb3`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [S12III datasheet (S12III-GB3.pdf)](https://seasonic.com/wp-content/uploads/2024/04/S12III-GB3.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, efficiencyRating |
+| [S12III product page](https://seasonic.com/s12iii/) | manufacturer-spec | Seasonic | 2026-12-24 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`, `lengthMm`.
+
+Notes: Datasheet connector table, read on the rendered page with each value on the SSR-550GB3 row: EPS 12V / ATX 12V (8P / 4P): 1; PCI-E column: 2 (8P / 6P connectors). No 12V-2x6 cable or column is listed. Length is unknown: the datasheet gives "Dimensions: 150 mm (L) x 140 mm (W) x 86 mm (H)" while the product page gives "140 mm (L) x 150 mm (W) x 86 mm (H)". Neither source states an ATX version (the product page says "ATX 12 V") or whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" and modularity "Fixed Cables" from the product page.
+
+#### Seasonic S12III SSR-650GB3 (`seasonic-ssr-650gb3`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [S12III datasheet (S12III-GB3.pdf)](https://seasonic.com/wp-content/uploads/2024/04/S12III-GB3.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, efficiencyRating |
+| [S12III product page](https://seasonic.com/s12iii/) | manufacturer-spec | Seasonic | 2026-12-24 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`, `lengthMm`.
+
+Notes: Datasheet connector table, read on the rendered page with each value on the SSR-650GB3 row: EPS 12V / ATX 12V (8P / 4P): 1; PCI-E column: 4 (8P / 6P connectors). No 12V-2x6 cable or column is listed. Length is unknown: the datasheet gives "Dimensions: 150 mm (L) x 140 mm (W) x 86 mm (H)" while the product page gives "140 mm (L) x 150 mm (W) x 86 mm (H)". Neither source states an ATX version (the product page says "ATX 12 V") or whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" and modularity "Fixed Cables" from the product page.
+
+#### Seasonic G12 GM-650 (`seasonic-g12-gm-650`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [G12 GM datasheet (G12-GM.pdf)](https://seasonic.com/wp-content/uploads/2024/04/G12-GM.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, efficiencyRating |
+| [G12 GM product page](https://seasonic.com/g12-gm/) | manufacturer-spec | Seasonic | 2026-12-24 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`, `lengthMm`.
+
+Notes: Datasheet connector table, read on the rendered page with each value on the G12 GM-650 row: EPS 12V / ATX 12V (8P / 4P): 2; PCI-E (attached) (8P / 6P) and PCI-E (modular) (8P / 6P) columns: 1 attached + 1 modular (8P / 6P connectors). No 12V-2x6 cable or column is listed. Length is unknown: the datasheet gives "Dimensions: 150 mm (L) x 140 mm (W) x 86 mm (H)" but also "Compact ATX Size [140 mm deep]", and the product page gives "140 mm (L) x 150 mm (W) x 86 mm (H)". Neither source states an ATX version (the product page says "ATX 12 V") or whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" and modularity "Semi-Modular" from the product page.
+
+#### Seasonic G12 GM-750 (`seasonic-g12-gm-750`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [G12 GM datasheet (G12-GM.pdf)](https://seasonic.com/wp-content/uploads/2024/04/G12-GM.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, efficiencyRating |
+| [G12 GM product page](https://seasonic.com/g12-gm/) | manufacturer-spec | Seasonic | 2026-12-24 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`, `lengthMm`.
+
+Notes: Datasheet connector table, read on the rendered page with each value on the G12 GM-750 row: EPS 12V / ATX 12V (8P / 4P): 2; PCI-E (attached) (8P / 6P) and PCI-E (modular) (8P / 6P) columns: 2 attached + 1 modular (8P / 6P connectors). No 12V-2x6 cable or column is listed. Length is unknown: the datasheet gives "Dimensions: 150 mm (L) x 140 mm (W) x 86 mm (H)" but also "Compact ATX Size [140 mm deep]", and the product page gives "140 mm (L) x 150 mm (W) x 86 mm (H)". Neither source states an ATX version (the product page says "ATX 12 V") or whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" and modularity "Semi-Modular" from the product page.
+
+#### Seasonic G12 GC-650 (`seasonic-g12-gc-650`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [G12 GC datasheet (G12-GC.pdf)](https://seasonic.com/wp-content/uploads/2024/04/G12-GC.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, efficiencyRating |
+| [G12 GC product page](https://seasonic.com/g12-gc/) | manufacturer-spec | Seasonic | 2026-12-24 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`, `lengthMm`.
+
+Notes: Datasheet connector table, read on the rendered page with each value on the G12 GC-650 row: EPS 12V / ATX 12V (8P / 4P): 1; PCI-E column: 4 (8P / 6P connectors). No 12V-2x6 cable or column is listed. Length is unknown: the datasheet gives "Dimensions: 150 mm (L) x 140 mm (W) x 86 mm (H)" but also "Compact ATX Size [140 mm deep]", and the product page gives "140 mm (L) x 150 mm (W) x 86 mm (H)". Neither source states an ATX version (the product page says "ATX 12 V") or whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" and modularity "Fixed Cables" from the product page.
+
+#### Seasonic G12 GC-750 (`seasonic-g12-gc-750`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [G12 GC datasheet (G12-GC.pdf)](https://seasonic.com/wp-content/uploads/2024/04/G12-GC.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, efficiencyRating |
+| [G12 GC product page](https://seasonic.com/g12-gc/) | manufacturer-spec | Seasonic | 2026-12-24 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`, `lengthMm`.
+
+Notes: Datasheet connector table, read on the rendered page with each value on the G12 GC-750 row: EPS 12V / ATX 12V (8P / 4P): 2; PCI-E column: 4 (8P / 6P connectors). No 12V-2x6 cable or column is listed. Length is unknown: the datasheet gives "Dimensions: 150 mm (L) x 140 mm (W) x 86 mm (H)" but also "Compact ATX Size [140 mm deep]", and the product page gives "140 mm (L) x 150 mm (W) x 86 mm (H)". Neither source states an ATX version (the product page says "ATX 12 V") or whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" and modularity "Fixed Cables" from the product page.
+
+#### Seasonic B12 BC-650 (`seasonic-b12-bc-650`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [B12 BC datasheet (B12-BC.pdf)](https://seasonic.com/wp-content/uploads/2024/04/B12-BC.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, efficiencyRating |
+| [B12 BC product page](https://seasonic.com/b12-bc/) | manufacturer-spec | Seasonic | 2026-12-24 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`, `lengthMm`.
+
+Notes: Datasheet connector table, read on the rendered page with each value on the B12 BC-650 row: EPS 12V / ATX 12V (8P / 4P): 1; PCI-E column: 4 (8P / 6P connectors). No 12V-2x6 cable or column is listed. Length is unknown: the datasheet gives "Dimensions: 150 mm (L) x 140 mm (W) x 86 mm (H)" but also "Compact ATX Size [140 mm deep]", and the product page gives "140 mm (L) x 150 mm (W) x 86 mm (H)". Neither source states an ATX version (the product page says "ATX 12 V") or whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" and modularity "Fixed Cables" from the product page.
+
+#### Seasonic B12 BC-750 (`seasonic-b12-bc-750`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [B12 BC datasheet (B12-BC.pdf)](https://seasonic.com/wp-content/uploads/2024/04/B12-BC.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, efficiencyRating |
+| [B12 BC product page](https://seasonic.com/b12-bc/) | manufacturer-spec | Seasonic | 2026-12-24 | formFactor, modular |
+
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`, `lengthMm`.
+
+Notes: Datasheet connector table, read on the rendered page with each value on the B12 BC-750 row: EPS 12V / ATX 12V (8P / 4P): 2; PCI-E column: 4 (8P / 6P connectors). No 12V-2x6 cable or column is listed. Length is unknown: the datasheet gives "Dimensions: 150 mm (L) x 140 mm (W) x 86 mm (H)" but also "Compact ATX Size [140 mm deep]", and the product page gives "140 mm (L) x 150 mm (W) x 86 mm (H)". Neither source states an ATX version (the product page says "ATX 12 V") or whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" and modularity "Fixed Cables" from the product page.
 
 <!-- GENERATED:END -->

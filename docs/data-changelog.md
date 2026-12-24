@@ -2,6 +2,26 @@
 
 Changes to `public/data/catalog/`. Each release of catalog data needs approval (see `docs/catalog-source-report.md`).
 
+## 0.1.9 (2026-12-24): expansion batch 5, DDR4 memory kits and older power supplies
+
+Not yet approved for public release.
+
+- **Added memory (10 Kingston FURY Beast DDR4 kits, all 2 modules):**
+  - FURY Beast: KF432C16BBK2/16, KF432C16BBK2/32, KF432C16BBK2/64, KF432C16BB1K2/32, KF436C17BBK2/16, KF436C18BBK2/32.
+  - FURY Beast RGB: KF432C16BBAK2/16, KF432C16BBAK2/32, KF436C17BBAK2/16, KF436C18BBAK2/32.
+  - Sources: each part's Kingston datasheet (speed, timings, voltage, JEDEC default, height) and its Kingston part page ("Non-ECC Unbuffered DIMM (Kit of 2)").
+  - Rated speeds are XMP Profile #1 (Intel XMP 2.0). The JEDEC default is DDR4-2400 on every kit.
+- **Added power supplies (16 Seasonic units):**
+  - FOCUS GM-650/750/850; FOCUS PLUS Gold SSR-650FX/750FX/850FX; CORE GM-650; CORE GC-650; S12III SSR-550GB3/650GB3; G12 GM-650/750; G12 GC-650/750; B12 BC-650/750.
+  - Sources: each series' Seasonic datasheet (connector table, wattage, efficiency, dimensions) and product page (form factor, modularity).
+  - Connector counts were read on the rendered datasheet page, with each value on the model's own row. The text extraction alone does not keep the table rows reliably aligned.
+- **Left unknown:**
+  - ATX version: not stated, only "ATX 12 V".
+  - PCIe daisy-chain guidance and how PCIe connectors are split across cables. Where a datasheet gives a cable count ("4 (2 cables)"), the split is not stated.
+  - Length for S12III, G12 GM, G12 GC and B12 BC: the datasheets give 150 mm (L) x 140 mm (W), while the product pages give 140 mm (L) x 150 mm (W), and the G12/B12 datasheets also say "140 mm deep".
+- The FOCUS GX-650/850 entries are unchanged.
+- No other entries changed.
+
 ## 0.1.8 (2026-12-24): B450 maximum memory correction
 
 Not yet approved for public release.
