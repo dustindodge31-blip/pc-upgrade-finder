@@ -27,6 +27,8 @@ const REQUIRED_PUBLIC = ["index.html", "404.html", "_headers", "favicon.svg"];
 const SITE_ORIGIN = "https://pc-upgrade-finder.pages.dev/";
 // Google Search Console HTML verification files: served exactly as Google issues them (one line, not an HTML page).
 const GOOGLE_VERIFICATION = /^google[0-9a-f]{16}\.html$/;
+// Outbound links people can follow (never loaded by the page): the privacy policy's link to Cloudflare's policy.
+const OUTBOUND_LINKS = new Set(["https://www.cloudflare.com/privacypolicy/"]);
 const FORBIDDEN_DIRS = new Set(["tests", "tools", "docs", "node_modules", ".git", ".github", "scratch"]);
 const FORBIDDEN_FILE = /(^\.|\.md$|\.test\.js$|\.log$|^package(-lock)?\.json$|^\.env)/i;
 
@@ -85,6 +87,7 @@ for (const [f, text] of Object.entries(contents)) {
   for (const ref of refs) {
     if (f.endsWith(".html") && ref === ANALYTICS.script) continue; // Cloudflare Web Analytics, the one allowed external script
     if (f.endsWith(".html") && ref.startsWith(SITE_ORIGIN)) continue; // canonical link to this site
+    if (f.endsWith(".html") && OUTBOUND_LINKS.has(ref)) continue; // a link to follow, not a dependency
     if (/^(https?:)?\/\//i.test(ref)) { external.push(`${f}: ${ref}`); continue; }
     if (/^(mailto:|tel:|data:|#)/i.test(ref)) continue;
     const r = resolveRef(f, ref);
@@ -96,6 +99,7 @@ for (const [f, text] of Object.entries(contents)) {
     for (const m of text.matchAll(/https?:\/\/[^\s"'<>)]+/gi)) {
       if (f.endsWith(".html") && m[0] === ANALYTICS.script) continue;
       if (f.endsWith(".html") && m[0].startsWith(SITE_ORIGIN)) continue;
+      if (f.endsWith(".html") && OUTBOUND_LINKS.has(m[0])) continue;
       if (!f.endsWith(".svg") && !/^http:\/\/www\.w3\.org\//.test(m[0])) external.push(`${f}: ${m[0]}`);
     }
   }

@@ -1,5 +1,7 @@
 # Privacy policy: draft for review (not published)
 
+> Superseded by the page at `public/privacy/index.html` (served at `/privacy/`). Keep that page, not this draft, up to date. The "When advertising is added" notes below still apply.
+
 This draft describes only what the site does today: catalog 0.1.10, Cloudflare Pages hosting and Cloudflare Web Analytics, with no advertising.
 
 It is not legal advice. Before publishing:
