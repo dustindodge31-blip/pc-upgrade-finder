@@ -2,6 +2,21 @@
 
 Changes to `public/data/catalog/`. Each release of catalog data needs approval (see `docs/catalog-source-report.md`).
 
+## 0.1.10 (2026-12-24): Seasonic FOCUS GX PCIe connector counts
+
+Not yet approved for public release.
+
+- **FOCUS GX-650 and GX-850 (follow-up to 0.1.3, publication review issue 9b).**
+  - The FOCUS GX datasheet (FOCUS-GX-FX.pdf) was rendered and its connector table read on the page. Each value is printed on the model's own row.
+  - GX-650: PCI-E (8P / 6P) "4 (2 cables)". GX-850: "6 (3 cables)". EPS is 2 on both, unchanged.
+  - The PCIe connector counts (4 and 6) are now recorded.
+  - The cable counts are in the notes. The cable arrangement (`pcieCableRuns`) stays unknown because the datasheet doesn't say how the connectors are split across the cables.
+  - Daisy-chain guidance stays unknown.
+  - Effect: cards with one PCIe input can now be confirmed on these units. Cards with two or more PCIe inputs stay Needs Verification.
+  - The datasheet covers the original FOCUS GX series, not the separate FOCUS GX ATX 3.1 units.
+  - Datasheet re-read and `verifiedOn` set to 2026-12-24. The product page (the source for form factor and modularity) now returns HTTP 403, so its 2026-12-21 reading stands.
+- No other entries changed.
+
 ## 0.1.9 (2026-12-24): expansion batch 5, DDR4 memory kits and older power supplies
 
 Not yet approved for public release.

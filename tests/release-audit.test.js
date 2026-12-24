@@ -222,17 +222,19 @@ test("visitor-entered prices are the only prices, and partial pricing is never p
 
 // ── Catalog safety corrections (catalog 0.1.3, publication review issues 6, 8, 9a and 9b) ──
 const ASUS_ADAPTER_CARDS = GPUS.filter((g) => ((g.fields.includedAdapters && g.fields.includedAdapters.v) || []).some((a) => a.connectorsDocumented !== true));
-const SEASONIC = PSUS.filter((p) => /^seasonic-focus-gx-/.test(p.id)); // decision 9b: FOCUS GX PCIe counts unknown
+// Power supplies whose PCIe cable split is undocumented: a card with two or more PCIe inputs is never conclusive on them.
+const SEASONIC = PSUS.filter((p) => /^seasonic-/.test(p.id) && !p.fields.pcieCableRuns);
 const CONFLICTED_BOARDS = BOARDS.filter((b) => (b.documentConflicts || []).length);
 
-test("issue 6/9b sweep: undocumented adapters and unknown Seasonic PCIe counts never give a conclusive card power result", () => {
+test("issue 6/9b sweep: undocumented adapters and unknown Seasonic PCIe cable splits never give a conclusive multi-input card power result", () => {
   assert.equal(ASUS_ADAPTER_CARDS.length, 2);
-  assert.equal(SEASONIC.length, 2);
-  for (const p of SEASONIC) assert.equal(p.fields.pcieConnectors ? p.fields.pcieConnectors.v : null, null, `${p.id} PCIe count must stay unknown until confirmed`);
+  assert.ok(SEASONIC.length >= 2 && SEASONIC.some((p) => p.id === "seasonic-focus-gx-650"));
   for (const gpu of GPUS) for (const psu of PSUS) {
     const c = evaluateBuild(createBuild({ gpu, psu }), { today: TODAY }).checks.find((x) => x.id === "gpu-power-connectors");
-    if (SEASONIC.includes(psu) && gpu.fields.powerConnectors && (gpu.fields.powerConnectors.v || []).length)
-      assert.equal(c.status, STATUS.VERIFY, `${gpu.id}/${psu.id}: ${c.message}`);
+    const pcs = gpu.fields.powerConnectors && gpu.fields.powerConnectors.v;
+    const pcieInputs = pcs ? pcs.filter((x) => x.type !== "12V-2x6").reduce((s, x) => s + x.count, 0) : 0;
+    if (SEASONIC.includes(psu) && pcieInputs > 1)
+      assert.notEqual(c.status, STATUS.COMPATIBLE, `${gpu.id}/${psu.id}: ${c.message}`);
     if (ASUS_ADAPTER_CARDS.includes(gpu) && c.status === STATUS.COMPATIBLE)
       assert.doesNotMatch(c.message, /adapter/i, `${gpu.id}/${psu.id} passed on its undocumented adapter`);
   }

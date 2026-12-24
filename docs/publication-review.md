@@ -29,6 +29,12 @@ Review of the 37 hardware entries and the [source report](catalog-source-report.
 
 **Update (final catalog safety corrections, catalog 0.1.3):** the four items marked for action below (6, 8, 9a and 9b) are now implemented as you approved. See section 2b. The table records the review as it was made, so the "What the site does today" column for those four describes the behaviour **before** the corrections.
 
+**Update (catalog 0.1.10, 2026-12-24), issue 9b:**
+- The FOCUS GX datasheet was rendered and its connector table read on the page, where each value sits on the model's own row.
+- GX-650: PCI-E "4 (2 cables)". GX-850: PCI-E "6 (3 cables)".
+- The PCIe connector counts are now recorded. How the connectors are split across the cables, and daisy-chain guidance, stay unknown.
+- Cards with one PCIe input can be confirmed on these units. Cards with two or more stay Needs Verification.
+
 The engine's actual behaviour for each issue was checked against the real catalog on 2026-12-21. **Publish with warning** means the site already avoids an unsupported claim, and the warning is enough. **Block affected claims** means the site currently makes a conclusive claim that rests on an interpretation or on data that can go stale. Those specific results should show Needs Verification until resolved; the rest of the catalog can still be published.
 
 | # | In plain English | What the site does today | Recommendation |
@@ -76,7 +82,7 @@ Exact model names, part numbers, verification status, unknown values, the entry-
 
 <!-- GENERATED:START (tools/publication-review.js) -->
 
-Generated from `public/data/catalog/` (catalog version 0.1.9). Validation as of 2026-12-24: **127 entries, 0 errors, 0 warnings.**
+Generated from `public/data/catalog/` (catalog version 0.1.10). Validation as of 2026-12-24: **127 entries, 0 errors, 0 warnings.**
 
 ### Processors (36)
 
@@ -211,8 +217,8 @@ Generated from `public/data/catalog/` (catalog version 0.1.9). Validation as of 
 | 1 | Corsair RMx Series RM850x (ATX 3.1)<br>`corsair-rm850x-2024` | CP-9020270-NA | partial (2026-12-21) | formFactor, pcieDaisyChain, officialCables | nothing beyond the general notices | [Corsair: RMx Series RM850x Fully Modular Power Supply](https://www.corsair.com/us/en/p/psu/cp-9020270-na/rmx-series-rm850x-fully-modular-power-supply-cp-9020270-na) |
 | 2 | Corsair RMx Series RM1000x (ATX 3.1)<br>`corsair-rm1000x-2024` | CP-9020271-NA | partial (2026-12-21) | formFactor, pcieDaisyChain, officialCables | nothing beyond the general notices | [Corsair: RMx Series RM1000x Fully Modular Power Supply](https://www.corsair.com/us/en/p/psu/cp-9020271-na/rmx-series-rm1000x-fully-modular-power-supply-cp-9020271-na) |
 | 3 | Corsair SF Series SF750 (ATX 3.1)<br>`corsair-sf750-2024` | CP-9020284-NA | partial (2026-12-21) | pcieDaisyChain, officialCables, lengthMm | nothing beyond the general notices | [Corsair: SF Series SF750 Fully Modular 80 PLUS Platinum SFX Power Supply](https://www.corsair.com/us/en/p/psu/cp-9020284-na/sf-series-sf750-fully-modular-80-plus-platinum-sfx-power-supply-cp-9020284-na) |
-| 4 | Seasonic FOCUS GX-650<br>`seasonic-focus-gx-650` | none published | partial (2026-12-21) | atxVersion, pcieConnectors, pcieCableRuns, pcieDaisyChain, officialCables | PCIe connector counts unknown (datasheet values not on the model rows; no second Seasonic source readable): card power checks are Needs Verification (report 5.14) | [Seasonic: FOCUS GX datasheet (FOCUS-GX-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GX-FX.pdf)<br>[Seasonic: FOCUS GX product page](https://seasonic.com/focus-gx/) |
-| 5 | Seasonic FOCUS GX-850<br>`seasonic-focus-gx-850` | none published | partial (2026-12-21) | atxVersion, pcieConnectors, pcieCableRuns, pcieDaisyChain, officialCables | PCIe connector counts unknown (datasheet values not on the model rows; no second Seasonic source readable): card power checks are Needs Verification (report 5.14) | [Seasonic: FOCUS GX datasheet (FOCUS-GX-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GX-FX.pdf)<br>[Seasonic: FOCUS GX product page](https://seasonic.com/focus-gx/) |
+| 4 | Seasonic FOCUS GX-650<br>`seasonic-focus-gx-650` | none published | partial (2026-12-24) | atxVersion, pcieCableRuns, pcieDaisyChain, officialCables | nothing beyond the general notices | [Seasonic: FOCUS GX datasheet (FOCUS-GX-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GX-FX.pdf)<br>[Seasonic: FOCUS GX product page](https://seasonic.com/focus-gx/) |
+| 5 | Seasonic FOCUS GX-850<br>`seasonic-focus-gx-850` | none published | partial (2026-12-24) | atxVersion, pcieCableRuns, pcieDaisyChain, officialCables | nothing beyond the general notices | [Seasonic: FOCUS GX datasheet (FOCUS-GX-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GX-FX.pdf)<br>[Seasonic: FOCUS GX product page](https://seasonic.com/focus-gx/) |
 | 6 | Seasonic FOCUS GM-650<br>`seasonic-focus-gm-650` | none published | partial (2026-12-24) | atxVersion, pcieCableRuns, pcieDaisyChain, officialCables | nothing beyond the general notices | [Seasonic: FOCUS GM datasheet (FOCUS-GM-FM.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GM-FM.pdf)<br>[Seasonic: FOCUS GM product page](https://seasonic.com/focus-gm/) |
 | 7 | Seasonic FOCUS GM-750<br>`seasonic-focus-gm-750` | none published | partial (2026-12-24) | atxVersion, pcieCableRuns, pcieDaisyChain, officialCables | nothing beyond the general notices | [Seasonic: FOCUS GM datasheet (FOCUS-GM-FM.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GM-FM.pdf)<br>[Seasonic: FOCUS GM product page](https://seasonic.com/focus-gm/) |
 | 8 | Seasonic FOCUS GM-850<br>`seasonic-focus-gm-850` | none published | partial (2026-12-24) | atxVersion, pcieCableRuns, pcieDaisyChain, officialCables | nothing beyond the general notices | [Seasonic: FOCUS GM datasheet (FOCUS-GM-FM.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GM-FM.pdf)<br>[Seasonic: FOCUS GM product page](https://seasonic.com/focus-gm/) |
@@ -230,6 +236,6 @@ Generated from `public/data/catalog/` (catalog version 0.1.9). Validation as of 
 | 20 | Seasonic B12 BC-650<br>`seasonic-b12-bc-650` | none published | partial (2026-12-24) | atxVersion, pcieCableRuns, pcieDaisyChain, officialCables, lengthMm | nothing beyond the general notices | [Seasonic: B12 BC datasheet (B12-BC.pdf)](https://seasonic.com/wp-content/uploads/2024/04/B12-BC.pdf)<br>[Seasonic: B12 BC product page](https://seasonic.com/b12-bc/) |
 | 21 | Seasonic B12 BC-750<br>`seasonic-b12-bc-750` | none published | partial (2026-12-24) | atxVersion, pcieCableRuns, pcieDaisyChain, officialCables, lengthMm | nothing beyond the general notices | [Seasonic: B12 BC datasheet (B12-BC.pdf)](https://seasonic.com/wp-content/uploads/2024/04/B12-BC.pdf)<br>[Seasonic: B12 BC product page](https://seasonic.com/b12-bc/) |
 
-**Totals:** 127 entries; 37 fully verified, 90 partial; 173 distinct source URLs; 31 entries carry an entry-specific disclosure.
+**Totals:** 127 entries; 37 fully verified, 90 partial; 173 distinct source URLs; 29 entries carry an entry-specific disclosure.
 
 <!-- GENERATED:END -->

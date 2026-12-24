@@ -216,7 +216,7 @@ Controlled-date tests are in `tests/reverification.test.js` (synthetic) and `tes
 
 <!-- GENERATED:START (tools/source-report.js) -->
 
-Generated from `public/data/catalog/` (catalog version 0.1.9). Validation as of 2026-12-24: **127 entries, 0 errors, 0 warnings.**
+Generated from `public/data/catalog/` (catalog version 0.1.10). Validation as of 2026-12-24: **127 entries, 0 errors, 0 warnings.**
 
 | Kind | Entries | Fully verified | Partial | Unknown values |
 |---|---|---|---|---|
@@ -224,7 +224,7 @@ Generated from `public/data/catalog/` (catalog version 0.1.9). Validation as of 
 | Motherboards | 19 | 0 | 19 | 79 |
 | Graphics cards | 35 | 0 | 35 | 289 |
 | Memory kits | 16 | 11 | 5 | 6 |
-| Power supplies | 21 | 0 | 21 | 91 |
+| Power supplies | 21 | 0 | 21 | 89 |
 
 ### Processors
 
@@ -2144,29 +2144,29 @@ Notes: Cable listing: 2x EPS (4+4), 2x PCIe 8-pin (6+2), 1x "12VHPWR (12+4) pin"
 
 #### Seasonic FOCUS GX-650 (`seasonic-focus-gx-650`)
 
-Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [FOCUS GX datasheet (FOCUS-GX-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GX-FX.pdf) | datasheet | Seasonic | 2026-12-21 | wattage, epsConnectors, cable12v2x6, lengthMm, efficiencyRating |
+| [FOCUS GX datasheet (FOCUS-GX-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GX-FX.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, lengthMm, efficiencyRating |
 | [FOCUS GX product page](https://seasonic.com/focus-gx/) | manufacturer-spec | Seasonic | 2026-12-21 | formFactor, modular |
 
-Unknown: `atxVersion`, `pcieConnectors`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`.
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`.
 
-Notes: Datasheet connector table: EPS 12V/ATX 12V (8P/4P): 2, printed on the model's own row. PCIe connector and cable counts are unknown (catalog 0.1.3): in the datasheet's connector table the PCI-E (8P/6P) values ("6 (3 cables)", "6 (3 cables)", "4 (2 cables)", "4 (2 cables)", "2 (1 cables)") are not printed on the model rows, so which value belongs to the GX-650 is an inference from their order, and no second Seasonic source could be read to confirm it (the product page's cable tabs are rendered by scripts and the page now returns HTTP 403). No 12V-2x6 cable or column is listed. Dimensions: 140 mm (L) x 150 mm (W) x 86 mm (H). The datasheet does not state an ATX version, and neither it nor the multilingual manual says whether both connectors of one PCIe cable may power one graphics card. Form factor "ATX/EPS" from the product page.
+Notes: Datasheet connector table, read on the rendered page (catalog 0.1.10) with each value on the FOCUS GX-650 row: EPS 12V / ATX 12V (8P / 4P): 2; PCI-E (8P / 6P): 4 (2 cables). The PCIe connector count is recorded. The datasheet gives 2 PCIe cables but not how the connectors are split across them, so the cable arrangement stays unknown, and so does whether both connectors of one PCIe cable may power one graphics card (neither the datasheet nor the multilingual manual says). Catalog 0.1.3 had left the PCIe count unknown because the datasheet's text extraction does not keep the PCI-E values on the model rows. This datasheet covers the original FOCUS GX series; the FOCUS GX ATX 3.1 units are separate products and are not covered by this entry. No 12V-2x6 cable or column is listed. Dimensions: 140 mm (L) x 150 mm (W) x 86 mm (H). The datasheet does not state an ATX version. Form factor "ATX/EPS" and modularity from the product page (read 2026-12-21; it now returns HTTP 403).
 
 #### Seasonic FOCUS GX-850 (`seasonic-focus-gx-850`)
 
-Status: **partial**. Verified 2026-12-21; re-verify by 2027-12-21 (12-month window).
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
-| [FOCUS GX datasheet (FOCUS-GX-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GX-FX.pdf) | datasheet | Seasonic | 2026-12-21 | wattage, epsConnectors, cable12v2x6, lengthMm, efficiencyRating |
+| [FOCUS GX datasheet (FOCUS-GX-FX.pdf)](https://seasonic.com/wp-content/uploads/2024/04/FOCUS-GX-FX.pdf) | datasheet | Seasonic | 2026-12-24 | wattage, epsConnectors, pcieConnectors, cable12v2x6, lengthMm, efficiencyRating |
 | [FOCUS GX product page](https://seasonic.com/focus-gx/) | manufacturer-spec | Seasonic | 2026-12-21 | formFactor, modular |
 
-Unknown: `atxVersion`, `pcieConnectors`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`.
+Unknown: `atxVersion`, `pcieCableRuns`, `pcieDaisyChain`, `officialCables`.
 
-Notes: Datasheet connector table: EPS 12V/ATX 12V (8P/4P): 2, printed on the model's own row. PCIe connector and cable counts are unknown (catalog 0.1.3): the datasheet's PCI-E (8P/6P) values are not printed on the model rows, so which value belongs to the GX-850 is an inference from their order, and no second Seasonic source could be read to confirm it (the product page's cable tabs are rendered by scripts and the page now returns HTTP 403). No 12V-2x6 cable or column is listed. This is the original FOCUS GX, not the FOCUS GX ATX 3.1 models. No ATX version or daisy-chain guidance is stated.
+Notes: Datasheet connector table, read on the rendered page (catalog 0.1.10) with each value on the FOCUS GX-850 row: EPS 12V / ATX 12V (8P / 4P): 2; PCI-E (8P / 6P): 6 (3 cables). The PCIe connector count is recorded. The datasheet gives 3 PCIe cables but not how the connectors are split across them, so the cable arrangement stays unknown, and so does whether both connectors of one PCIe cable may power one graphics card (neither the datasheet nor the multilingual manual says). Catalog 0.1.3 had left the PCIe count unknown because the datasheet's text extraction does not keep the PCI-E values on the model rows. This datasheet covers the original FOCUS GX series; the FOCUS GX ATX 3.1 units are separate products and are not covered by this entry. No 12V-2x6 cable or column is listed. Dimensions: 140 mm (L) x 150 mm (W) x 86 mm (H). The datasheet does not state an ATX version. Form factor "ATX/EPS" and modularity from the product page (read 2026-12-21; it now returns HTTP 403).
 
 #### Seasonic FOCUS GM-650 (`seasonic-focus-gm-650`)
 

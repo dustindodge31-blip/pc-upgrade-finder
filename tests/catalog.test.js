@@ -188,31 +188,34 @@ test("D2: documented-optional second CPU connector on real ASUS boards", () => {
 });
 
 // ── D3: PCIe connectors vs cable runs on real power supplies ───────────────
-// Catalog 0.1.3 (publication review issue 9b): the Seasonic FOCUS GX PCIe connector and cable counts are
-// unknown, because the datasheet's PCI-E column isn't printed on the model rows and no second Seasonic
-// source could be read. Every graphics card power check on those units is therefore Needs Verification.
-// D3's daisy-chain paths are covered by synthetic tests (tests/rules.test.js).
-test("D3 (0.1.3): Seasonic FOCUS GX PCIe counts are unknown, so card power connections are never conclusive", () => {
-  for (const psu of ["seasonic-focus-gx-650", "seasonic-focus-gx-850"]) {
+// Catalog 0.1.3 (publication review issue 9b) left the Seasonic FOCUS GX PCIe counts unknown because the datasheet's
+// text extraction doesn't keep the PCI-E column on the model rows. Catalog 0.1.10 records them from the rendered datasheet
+// (GX-650: 4, GX-850: 6). The datasheet gives a cable count but not the split, so pcieCableRuns stays unknown: one-input
+// cards can be confirmed, multi-input cards stay Needs Verification. D3's daisy-chain paths are covered by synthetic tests (tests/rules.test.js).
+test("D3 (0.1.10): Seasonic FOCUS GX PCIe counts are known, the cable split is not, so multi-input cards are never conclusive", () => {
+  for (const [psu, n] of [["seasonic-focus-gx-650", 4], ["seasonic-focus-gx-850", 6]]) {
     const e = catalog.get(psu);
-    assert.equal(e.specs.pcieConnectors, null, `${psu}: pcieConnectors unknown`);
-    assert.equal(e.specs.pcieCableRuns, null, `${psu}: pcieCableRuns unknown`);
-    assert.ok(e.verification.unknownFields.includes("specs.pcieConnectors") && e.verification.unknownFields.includes("specs.pcieCableRuns"));
-    assert.match(e.verification.notes, /not printed on the model rows/);
-    assert.equal(e.specs.epsConnectors.v, 2, "the EPS count is on the model's own row and stays");
+    assert.equal(e.specs.pcieConnectors.v, n, `${psu}: pcieConnectors from the rendered datasheet`);
+    assert.equal(e.specs.pcieCableRuns, null, `${psu}: pcieCableRuns unknown (split across cables not documented)`);
+    assert.equal(e.specs.pcieDaisyChain, null);
+    assert.ok(e.verification.unknownFields.includes("specs.pcieCableRuns") && !e.verification.unknownFields.includes("specs.pcieConnectors"));
+    assert.equal(e.specs.epsConnectors.v, 2, "the EPS count is unchanged");
     for (const gpu of data.gpu) {
-      const c = run({ gpu: P(gpu.id), psu: P(psu) }).by["gpu-power-connectors"];
       const pcs = gpu.specs.powerConnectors; // null = the card's connectors are unknown (e.g. RTX 30 Founders Edition 12-pin)
       if (pcs && pcs.v.length === 0) continue;
-      assert.notEqual(c.status, "compatible", `${gpu.id} on ${psu}: ${c.message}`);
-      if (c.status === "needs-verification" && (!pcs || pcs.v.every((x) => x.type !== "12V-2x6"))) assert.equal(c.reasonKind, "data-missing", `${gpu.id} on ${psu}`);
+      const c = run({ gpu: P(gpu.id), psu: P(psu) }).by["gpu-power-connectors"];
+      const pcieInputs = pcs ? pcs.v.filter((x) => x.type !== "12V-2x6").reduce((s, x) => s + x.count, 0) : null;
+      if (pcieInputs === null || pcieInputs > 1) assert.notEqual(c.status, "compatible", `${gpu.id} on ${psu}: ${c.message}`);
     }
   }
-  // Sapphire PULSE RX 9070 XT (two 8-pin inputs) on the GX-650: previously Compatible, now unconfirmed.
-  expect(run({ gpu: P("sapphire-pulse-rx-9070-xt"), psu: P("seasonic-focus-gx-650") }).by["gpu-power-connectors"], "needs-verification", { reason: "data-missing" });
+  // Sapphire PULSE RX 9070 XT (two 8-pin inputs) on the GX-650: still unconfirmed, because the cable split is unknown.
+  expect(run({ gpu: P("sapphire-pulse-rx-9070-xt"), psu: P("seasonic-focus-gx-650") }).by["gpu-power-connectors"], "needs-verification", { message: /split across cables isn't recorded/ });
+  // A 12V-2x6 card whose included adapter takes two PCIe inputs (RTX 4070 FE) is not confirmed either.
+  assert.notEqual(run({ gpu: P("nvidia-geforce-rtx-4070-founders-edition"), psu: P("seasonic-focus-gx-650") }).by["gpu-power-connectors"].status, "compatible");
+  // A one-input card (Sapphire PULSE RX 9060 XT, one 8-pin) is now confirmed on the GX-650.
+  expect(run({ gpu: P("sapphire-pulse-rx-9060-xt-oc-16gb"), psu: P("seasonic-focus-gx-650") }).by["gpu-power-connectors"], "compatible");
   // Other power supplies are unaffected: the three-input PowerColor card on the SF750 (2 PCIe connectors) is still a documented conflict.
   expect(run({ gpu: P("powercolor-red-devil-spectral-white-rx-9070-xt"), psu: P("corsair-sf750-2024") }).by["gpu-power-connectors"], "incompatible", { message: /3 PCIe 8-pin\/6-pin inputs needed; the power supply has 2/ });
-  // The EPS check on the Seasonic units still uses the unambiguous EPS count.
   expect(run({ motherboard: P("asus-prime-x870-p-wifi"), psu: P("seasonic-focus-gx-650") }).by["cpu-power-connectors"], "compatible");
 });
 
