@@ -12,6 +12,7 @@
 import { readFile, readdir, stat } from "node:fs/promises";
 import { join, relative, resolve, dirname, extname, posix, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ANALYTICS } from "./lib/analytics.js";
 
 const args = process.argv.slice(2);
 const TRANSITIONAL = args.includes("--transitional");
@@ -78,6 +79,7 @@ for (const [f, text] of Object.entries(contents)) {
   if (f.endsWith(".html")) for (const m of text.matchAll(/\s(?:href|src)\s*=\s*"([^"]*)"/gi)) refs.push(m[1]);
   if (f.endsWith(".css")) for (const m of text.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/gi)) refs.push(m[1]);
   for (const ref of refs) {
+    if (f.endsWith(".html") && ref === ANALYTICS.script) continue; // Cloudflare Web Analytics, the one allowed external script
     if (/^(https?:)?\/\//i.test(ref)) { external.push(`${f}: ${ref}`); continue; }
     if (/^(mailto:|tel:|data:|#)/i.test(ref)) continue;
     const r = resolveRef(f, ref);
@@ -87,6 +89,7 @@ for (const [f, text] of Object.entries(contents)) {
   // Any other absolute URL in page code or styles is an external dependency.
   if (/\.(html|css|js)$/.test(f)) {
     for (const m of text.matchAll(/https?:\/\/[^\s"'<>)]+/gi)) {
+      if (f.endsWith(".html") && m[0] === ANALYTICS.script) continue;
       if (!f.endsWith(".svg") && !/^http:\/\/www\.w3\.org\//.test(m[0])) external.push(`${f}: ${m[0]}`);
     }
   }
@@ -127,8 +130,17 @@ for (const h of ["Content-Security-Policy", "X-Content-Type-Options", "Referrer-
   if (!new RegExp("^\\s+" + h + ":", "mi").test(headersText)) hp.push("missing " + h);
 }
 const csp = (headersText.match(/^\s+Content-Security-Policy:\s*(.+)$/mi) || [])[1] || "";
-if (/https?:|\*\.|'unsafe-inline'|'unsafe-eval'/i.test(csp)) hp.push("CSP allows external or unsafe sources: " + csp);
-hp.length ? fail("_headers security headers", hp.join("; ")) : pass("_headers security headers", "CSP self-only, interest-cohort absent");
+// The only external sources allowed: the Cloudflare Web Analytics script (script-src) and its beacon (connect-src).
+const allowedExtra = { "script-src": ANALYTICS.scriptOrigin, "connect-src": ANALYTICS.beaconOrigin };
+const analyticsAllowed = [];
+const cspRest = csp.split(";").map((d) => {
+  const [name, ...vals] = d.trim().split(/\s+/);
+  const keep = vals.filter((v) => { if (allowedExtra[name] === v) { analyticsAllowed.push(name); return false; } return true; });
+  return [name, ...keep].join(" ");
+}).join("; ");
+if (/https?:|\*\.|'unsafe-inline'|'unsafe-eval'/i.test(cspRest)) hp.push("CSP allows external or unsafe sources: " + csp);
+hp.length ? fail("_headers security headers", hp.join("; "))
+  : pass("_headers security headers", (analyticsAllowed.length ? "CSP self-only except Cloudflare Web Analytics" : "CSP self-only") + ", interest-cohort absent");
 
 // ---------- 7. data files: valid JSON; URLs only as source references; no synthetic data ----------
 // Catalog entries cite manufacturer pages as reference information. Those URLs may only appear

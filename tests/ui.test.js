@@ -123,13 +123,14 @@ test("the finder page loads only same-site scripts and styles, with no inline co
   const html = readFileSync(new URL("../public/finder/index.html", import.meta.url), "utf8");
   assert.ok(!/<script(?![^>]*\ssrc=)[^>]*>/i.test(html), "no inline scripts");
   assert.ok(!/\sstyle=/i.test(html), "no inline styles");
-  assert.ok(!/(src|href)="https?:/i.test(html), "no external assets");
+  assert.ok(!/(src|href)=["']https?:/i.test(html.replace(ANALYTICS_SNIPPET, "")), "no external assets apart from Cloudflare Web Analytics");
   assert.ok(!/\.(innerHTML|outerHTML)\s*=|insertAdjacentHTML\(|document\.write\(/.test(["app.js", "results.js", "parts.js", "dom.js"].map((f) =>
     readFileSync(new URL("../public/assets/js/finder/ui/" + f, import.meta.url), "utf8")).join("\n")), "UI never injects markup");
 });
 
 // ── Price display (final pre-release review) ───────────────────────────────
 import { money, priceLines } from "../public/assets/js/finder/ui/plans.js";
+import { ANALYTICS_SNIPPET } from "../tools/lib/analytics.js";
 
 const priceOf = (over) => ({ subtotal: 0, pricedCount: 0, itemCount: 3, missing: [], unpricedRequired: [], possibleExtras: [], fullyPriced: false, budget: null, remainingBudget: null, ...over });
 const allText = (L) => [L.subtotal, L.count, L.budget, ...L.warnings].filter(Boolean).join(" ");
@@ -186,4 +187,13 @@ test("price lines: a budget with no prices asks for prices and still warns about
   assert.equal(L.subtotal, null);
   assert.equal(L.budget, "Budget $500 · enter prices to compare");
   assert.ok(L.warnings.some((w) => /Shipping, taxes/.test(w)));
+});
+
+test("every public page carries the Cloudflare Web Analytics snippet exactly once, just before </body>", () => {
+  for (const f of ["index.html", "finder/index.html", "404.html"]) {
+    const html = readFileSync(new URL("../public/" + f, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+    assert.equal(html.split("static.cloudflareinsights.com").length - 1, 1, f + ": one analytics script");
+    assert.equal(html.split(ANALYTICS_SNIPPET).length - 1, 1, f + ": the exact official snippet");
+    assert.match(html, new RegExp(ANALYTICS_SNIPPET.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*</body>"), f + ": placed before </body>");
+  }
 });

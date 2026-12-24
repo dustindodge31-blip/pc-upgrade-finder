@@ -9,6 +9,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { startServer, parseHeadersFile } from "../tools/lib/static-server.js";
+import { ANALYTICS, ANALYTICS_SNIPPET } from "../tools/lib/analytics.js";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = join(REPO, "tools", "release-check.js");
@@ -87,6 +88,35 @@ test("fails when _headers still contains interest-cohort", () =>
 test("fails when the CSP allows an external or unsafe source", () =>
   expectFailure((r, pub) => writeFile(join(pub, "_headers"), GOOD_HEADERS.replace("script-src 'self'", "script-src 'self' https://cdn.example.com")),
     /FAIL\s+_headers security headers.*CSP allows/));
+
+// Cloudflare Web Analytics is the single allowed external resource: exactly its script, and exactly its two
+// origins in the matching CSP directives. Anything broader still fails.
+const ANALYTICS_HEADERS = GOOD_HEADERS.replace("script-src 'self'; style-src 'self'",
+  `script-src 'self' ${ANALYTICS.scriptOrigin}; style-src 'self'; connect-src 'self' ${ANALYTICS.beaconOrigin}`);
+
+test("allows the Cloudflare Web Analytics snippet and its two CSP origins", async () => {
+  const repo = await fixture(async (r, pub) => {
+    await writeFile(join(pub, "_headers"), ANALYTICS_HEADERS);
+    await writeFile(join(pub, "index.html"), page(ANALYTICS_SNIPPET));
+  });
+  try {
+    const r = runCheck(repo);
+    assert.equal(r.code, 0, r.out);
+    assert.match(r.out, /PASS\s+_headers security headers\s+CSP self-only except Cloudflare Web Analytics/);
+  } finally { await rm(repo, { recursive: true, force: true }); }
+});
+
+test("fails when an analytics origin is in the wrong CSP directive", () =>
+  expectFailure((r, pub) => writeFile(join(pub, "_headers"), GOOD_HEADERS.replace("script-src 'self'", `script-src 'self' ${ANALYTICS.beaconOrigin}`)),
+    /FAIL\s+_headers security headers.*CSP allows/));
+
+test("fails when the CSP allows another source next to the analytics origins", () =>
+  expectFailure((r, pub) => writeFile(join(pub, "_headers"), ANALYTICS_HEADERS.replace(ANALYTICS.scriptOrigin, ANALYTICS.scriptOrigin + " https://cdn.example.com")),
+    /FAIL\s+_headers security headers.*CSP allows/));
+
+test("fails when a page loads a different script from the analytics host", () =>
+  expectFailure((r, pub) => writeFile(join(pub, "index.html"), page(ANALYTICS_SNIPPET.replace("beacon.min.js", "other.js"))),
+    /FAIL\s+No external URLs.*static\.cloudflareinsights\.com\/other\.js/));
 
 test("fails when a page references a missing file", () =>
   expectFailure((r, pub) => writeFile(join(pub, "index.html"), page("", '<script src="assets/missing.js" defer></script>')),

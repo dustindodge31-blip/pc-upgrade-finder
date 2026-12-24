@@ -23,6 +23,7 @@ import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { startServer } from "./lib/static-server.js";
 import { launchBrowser, comparePng, sleep } from "./lib/browser.js";
+import { isAnalyticsUrl, ANALYTICS } from "./lib/analytics.js";
 
 const REPO = resolve(join(dirname(fileURLToPath(import.meta.url)), ".."));
 const args = process.argv.slice(2);
@@ -270,9 +271,23 @@ try {
   check(engine.socket === "Incompatible · based on your entries" && engine.display === "incompatible" && engine.verdict === "incompatible", "Engine evaluates a visitor-entered build in the browser", `${engine.socket}; verdict ${engine.verdict}`);
   check(Number.isInteger(engine.catalogSize), "Catalog JSON loads from the same site", `${engine.catalogSize} entries`);
 
+  // ---------- 5b. Cloudflare Web Analytics: one official snippet per page, allowed by the CSP ----------
+  for (const path of ["/", "/finder/", "/this-page-does-not-exist"]) {
+    await open(path);
+    const a = await ev(`(() => { const s = [...document.querySelectorAll('script[src*="cloudflareinsights"]')];
+      return { n: s.length, src: s[0]?.getAttribute("src"), type: s[0]?.type, token: s[0] ? JSON.parse(s[0].dataset.cfBeacon || "{}").token : null,
+        last: s[0] ? s[0] === [...document.body.children].filter((e) => e.tagName === "SCRIPT").pop() : false,
+        loaded: performance.getEntriesByType("resource").some((e) => e.name === "${ANALYTICS.script}" && e.responseStatus === 200) }; })()`);
+    const csp = (await fetch(new URL(path, BASE))).headers.get("content-security-policy") || "";
+    const allowed = new RegExp(`script-src [^;]*${ANALYTICS.scriptOrigin.replace(/[.]/g, "\\.")}`).test(csp) && new RegExp(`connect-src [^;]*${ANALYTICS.beaconOrigin.replace(/[.]/g, "\\.")}`).test(csp);
+    check(a.n === 1 && a.src === ANALYTICS.script && a.type === "module" && a.token === ANALYTICS.token && a.last && allowed,
+      `Cloudflare Web Analytics on ${path}: one script with the site token, last in the body, allowed by the CSP`, `${a.n} script(s)`);
+    console.log(`INFO  Analytics script on ${path}: ${a.loaded ? "loaded (HTTP 200)" : "not loaded (unreachable from this network or blocked); the page still works"}`);
+  }
+
   // ---------- 6. Every request stays on this site ----------
   const origin = new URL(BASE).origin;
-  const offsite = [...new Set(requests)].filter((u) => !u.startsWith(origin) && !/^(data|about|blob):/.test(u));
+  const offsite = [...new Set(requests)].filter((u) => !u.startsWith(origin) && !/^(data|about|blob):/.test(u) && !isAnalyticsUrl(u)); // Cloudflare Web Analytics is the one allowed exception
   check(offsite.length === 0, "No requests to other sites", offsite.length ? offsite.join(", ") : `${requests.length} requests, all same-origin`);
 
   // ---------- 7. Console must be clean across everything above ----------

@@ -11,6 +11,7 @@ import { writeFile, rm, mkdtemp } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { isAnalyticsUrl, BEACON_BLOCK_PATTERNS } from "./analytics.js";
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -57,7 +58,10 @@ export async function launchBrowser(options = {}) {
     if (m.method === "Runtime.exceptionThrown") problems.push("exception: " + (m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text));
     if (m.method === "Runtime.consoleAPICalled" && ["error", "warning", "assert"].includes(m.params.type))
       problems.push("console." + m.params.type + ": " + m.params.args.map((a) => a.value ?? a.description).join(" "));
-    if (m.method === "Log.entryAdded" && ["error", "warning"].includes(m.params.entry.level) && !(options.ignoreLog && options.ignoreLog(m.params.entry)))
+    // Cloudflare Web Analytics may be unreachable (tracker-blocking DNS or extensions) and its beacon is blocked
+    // in tests; neither is a site error. Any other failed request still counts.
+    if (m.method === "Log.entryAdded" && ["error", "warning"].includes(m.params.entry.level) && !isAnalyticsUrl(m.params.entry.url || "")
+      && !(options.ignoreLog && options.ignoreLog(m.params.entry)))
       problems.push("log: " + m.params.entry.text + (m.params.entry.url ? " (" + m.params.entry.url + ")" : ""));
   });
   const send = (method, params = {}) => new Promise((r) => { const i = ++msgId; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
@@ -105,6 +109,7 @@ export async function launchBrowser(options = {}) {
   await send("Log.enable");
   await send("Page.enable");
   await send("Network.enable");
+  await send("Network.setBlockedURLs", { urls: BEACON_BLOCK_PATTERNS }); // tests never send analytics page views
   return { send, ev, viewport, reducedMotion, open, until, screenshot, key, close, problems, requests };
 }
 

@@ -334,5 +334,5 @@ Full rollback to Phase 1 at any point: roll back to the Phase 1 deployment. Roll
 ## 7. What stays unchanged throughout
 
 - Midnight Optic Studio: no step touches its repository, project or website.
-- No new services, accounts, analytics, ads or paid APIs.
-- The site only ever requests its own files.
+- No new services, accounts, ads or paid APIs. The one approved exception (2026-12-24) is Cloudflare Web Analytics.
+- The site only ever requests its own files, apart from the Cloudflare Web Analytics script (static.cloudflareinsights.com) and its page-view beacon (cloudflareinsights.com).

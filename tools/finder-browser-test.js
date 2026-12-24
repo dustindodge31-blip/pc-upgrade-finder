@@ -15,6 +15,7 @@ import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { startServer } from "./lib/static-server.js";
 import { launchBrowser, sleep } from "./lib/browser.js";
+import { isAnalyticsUrl } from "./lib/analytics.js";
 
 const REPO = resolve(join(dirname(fileURLToPath(import.meta.url)), ".."));
 const args = process.argv.slice(2);
@@ -532,7 +533,7 @@ try {
 
   // ---------- 10. Privacy and safety ----------
   const origin = new URL(URL_).origin;
-  const offsite = [...new Set(b.requests)].filter((u) => !u.startsWith(origin) && !/^(data|about|blob):/.test(u));
+  const offsite = [...new Set(b.requests)].filter((u) => !u.startsWith(origin) && !/^(data|about|blob):/.test(u) && !isAnalyticsUrl(u)); // Cloudflare Web Analytics is the one allowed exception
   check(offsite.length === 0, "No requests to other sites (manufacturer links are never fetched)", offsite.length ? offsite.join(", ") : `${b.requests.length} requests, all same-origin`);
   const storage = await b.ev("({ cookies: document.cookie, local: localStorage.length, session: sessionStorage.length })");
   check(!storage.cookies && storage.local === 0 && storage.session === 0, "Nothing stored in the browser (no cookies or storage)", storage);
