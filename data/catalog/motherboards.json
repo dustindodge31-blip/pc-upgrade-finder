@@ -2133,8 +2133,8 @@
           "src": "s2"
         },
         "maxMemoryGB": {
-          "v": 64,
-          "src": "s2"
+          "v": 128,
+          "src": "s4"
         },
         "maxMemoryPerSlotGB": null,
         "eccSupport": null,
@@ -2187,6 +2187,14 @@
           "publisher": "ASUS",
           "title": "ASUS PRIME B450-PLUS CPU support list",
           "url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b450-plus/helpdesk_cpu/?model2Name=PRIME-B450-PLUS",
+          "accessed": "2026-12-24"
+        },
+        {
+          "id": "s4",
+          "type": "manufacturer-spec",
+          "publisher": "ASUS",
+          "title": "ASUS PRIME B450-PLUS tech specs (ASUS US site)",
+          "url": "https://www.asus.com/us/motherboards-components/motherboards/prime/prime-b450-plus/techspec/",
           "accessed": "2026-12-24"
         }
       ],
@@ -2444,6 +2452,14 @@
           }
         ]
       },
+      "documentConflicts": [
+        {
+          "field": "maxMemoryGB",
+          "value": 64,
+          "src": "s2",
+          "statement": "The user guide (E14214) gives 64 GB as the maximum memory; the current ASUS US spec page gives 128 GB."
+        }
+      ],
       "verification": {
         "verifiedOn": "2026-12-24",
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
@@ -2457,7 +2473,7 @@
         ],
         "reverifyWindowMonths": 6,
         "flags": [],
-        "notes": "ASUS's current tech-spec page for this board lists only CPU, chipset, storage, OS and form factor; memory, power and slot values are from the 2018 user guide (E14214), which predates Ryzen 3000/5000 support (the CPU support list adds them). Maximum memory is the guide's 64 GB. Manual: \"** ECC memory(ECC mode) support varies by CPU.\" (ECC recorded as unknown). Manual: \"DO NOT forget to connect the 8-pin EATX +12V power plug.\" The manual doesn't mention BIOS FlashBack, so it is unknown."
+        "notes": "ASUS's current global tech-spec page for this board lists only CPU, chipset, storage, OS and form factor; memory, power and slot values are from the 2018 user guide (E14214), which predates Ryzen 3000/5000 support (the CPU support list adds them). Maximum memory: the current ASUS US spec page states \"4 x DIMM, Max. 128GB\"; the 2018 user guide (E14214) states 64 GB. Both values are recorded: totals above 64 GB return Needs Verification while the two documents disagree. Manual: \"** ECC memory(ECC mode) support varies by CPU.\" (ECC recorded as unknown). Manual: \"DO NOT forget to connect the 8-pin EATX +12V power plug.\" The manual doesn't mention BIOS FlashBack, so it is unknown."
       }
     },
     {
@@ -4496,8 +4512,8 @@
           "src": "s2"
         },
         "maxMemoryGB": {
-          "v": 64,
-          "src": "s2"
+          "v": 128,
+          "src": "s4"
         },
         "maxMemoryPerSlotGB": null,
         "eccSupport": null,
@@ -4550,6 +4566,14 @@
           "publisher": "ASUS",
           "title": "ASUS TUF B450-PLUS GAMING CPU support list",
           "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-b450-plus-gaming/helpdesk_cpu/?model2Name=TUF-B450-PLUS-GAMING",
+          "accessed": "2026-12-24"
+        },
+        {
+          "id": "s4",
+          "type": "manufacturer-spec",
+          "publisher": "ASUS",
+          "title": "ASUS TUF B450-PLUS GAMING tech specs (ASUS US site)",
+          "url": "https://www.asus.com/us/motherboards-components/motherboards/tuf-gaming/tuf-b450-plus-gaming/techspec/",
           "accessed": "2026-12-24"
         }
       ],
@@ -4807,6 +4831,14 @@
           }
         ]
       },
+      "documentConflicts": [
+        {
+          "field": "maxMemoryGB",
+          "value": 64,
+          "src": "s2",
+          "statement": "The user guide (E14220) gives 64 GB as the maximum memory; the current ASUS US spec page gives 128 GB."
+        }
+      ],
       "verification": {
         "verifiedOn": "2026-12-24",
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
@@ -4820,7 +4852,7 @@
         ],
         "reverifyWindowMonths": 6,
         "flags": [],
-        "notes": "ASUS's current tech-spec page for this board lists only CPU, chipset, storage, OS and form factor; memory, power and slot values are from the 2018 user guide (E14220), which predates Ryzen 3000/5000 support (the CPU support list adds them). Maximum memory is the guide's 64 GB. ASUS serves this board's user guide from a folder named TUF_B450M-PLUS_GAMING; the document itself is the TUF B450-PLUS GAMING guide. Manual: \"** ECC memory(ECC mode) support varies by CPU.\" (ECC recorded as unknown). Manual: \"DO NOT forget to connect the 8-pin EATX +12V power plug.\" The manual doesn't mention BIOS FlashBack, so it is unknown."
+        "notes": "ASUS's current global tech-spec page for this board lists only CPU, chipset, storage, OS and form factor; memory, power and slot values are from the 2018 user guide (E14220), which predates Ryzen 3000/5000 support (the CPU support list adds them). Maximum memory: the current ASUS US spec page states \"4 x DIMM, Max. 128GB\"; the 2018 user guide (E14220) states 64 GB. Both values are recorded: totals above 64 GB return Needs Verification while the two documents disagree. ASUS serves this board's user guide from a folder named TUF_B450M-PLUS_GAMING; the document itself is the TUF B450-PLUS GAMING guide. Manual: \"** ECC memory(ECC mode) support varies by CPU.\" (ECC recorded as unknown). Manual: \"DO NOT forget to connect the 8-pin EATX +12V power plug.\" The manual doesn't mention BIOS FlashBack, so it is unknown."
       }
     },
     {

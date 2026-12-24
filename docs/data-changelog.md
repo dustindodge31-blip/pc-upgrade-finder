@@ -2,6 +2,16 @@
 
 Changes to `public/data/catalog/`. Each release of catalog data needs approval (see `docs/catalog-source-report.md`).
 
+## 0.1.8 (2026-12-24): B450 maximum memory correction
+
+Not yet approved for public release.
+
+- **PRIME B450-PLUS and TUF B450-PLUS GAMING (review correction).**
+  - ASUS's current US spec pages state "4 x DIMM, Max. 128GB". 0.1.7 had used only the 2018 user guides (E14214, E14220), which give 64 GB, because the global spec pages are stubs.
+  - Maximum memory is now 128 GB, citing the US spec page (new source s4). The guides' 64 GB is kept as a document conflict (`documentConflicts`).
+  - Totals above 64 GB and up to 128 GB return Needs Verification ("documents disagree"), never Incompatible or Compatible.
+- No other values changed.
+
 ## 0.1.7 (2026-12-24): expansion batch 4, ASUS AM4 motherboards
 
 Not yet approved for public release.

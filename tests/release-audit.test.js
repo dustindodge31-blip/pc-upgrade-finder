@@ -239,7 +239,7 @@ test("issue 6/9b sweep: undocumented adapters and unknown Seasonic PCIe counts n
 });
 
 test("issue 9a sweep: totals above the lower documented maximum are Needs Verification, never a conflict, below the recorded maximum", () => {
-  assert.deepEqual(CONFLICTED_BOARDS.map((b) => b.id).sort(), ["asus-prime-a620m-a", "asus-rog-strix-b450-f-gaming", "asus-tuf-gaming-b650-plus-wifi"]);
+  assert.deepEqual(CONFLICTED_BOARDS.map((b) => b.id).sort(), ["asus-prime-a620m-a", "asus-prime-b450-plus", "asus-rog-strix-b450-f-gaming", "asus-tuf-b450-plus-gaming", "asus-tuf-gaming-b650-plus-wifi"]);
   let disputed = 0;
   for (const motherboard of CONFLICTED_BOARDS) {
     const max = motherboard.fields.maxMemoryGB.v, slots = motherboard.fields.memorySlots.v;

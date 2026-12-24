@@ -216,7 +216,7 @@ Controlled-date tests are in `tests/reverification.test.js` (synthetic) and `tes
 
 <!-- GENERATED:START (tools/source-report.js) -->
 
-Generated from `public/data/catalog/` (catalog version 0.1.7). Validation as of 2026-12-24: **101 entries, 0 errors, 0 warnings.**
+Generated from `public/data/catalog/` (catalog version 0.1.8). Validation as of 2026-12-24: **101 entries, 0 errors, 0 warnings.**
 
 | Kind | Entries | Fully verified | Partial | Unknown values |
 |---|---|---|---|---|
@@ -985,8 +985,9 @@ Status: **partial**. Verified 2026-12-24; re-verify by 2027-06-24 (6-month windo
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
 | [ASUS PRIME B450-PLUS tech specs](https://www.asus.com/motherboards-components/motherboards/prime/prime-b450-plus/techspec/) | manufacturer-spec | ASUS | 2026-12-24 | socket, chipset, formFactor |
-| [PRIME B450-PLUS user guide (E14214)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/PRIME_B450-PLUS/E14214_PRIME_B450-PLUS_UM_WEB_060418.pdf) | manual-pdf | ASUS | 2026-12-24 | memoryType, memoryModuleType, memorySlots, maxMemoryGB, cpuPowerConnectors, secondaryCpuPower, primaryPcieSlot |
+| [PRIME B450-PLUS user guide (E14214)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/PRIME_B450-PLUS/E14214_PRIME_B450-PLUS_UM_WEB_060418.pdf) | manual-pdf | ASUS | 2026-12-24 | memoryType, memoryModuleType, memorySlots, cpuPowerConnectors, secondaryCpuPower, primaryPcieSlot |
 | [ASUS PRIME B450-PLUS CPU support list](https://www.asus.com/motherboards-components/motherboards/prime/prime-b450-plus/helpdesk_cpu/?model2Name=PRIME-B450-PLUS) | cpu-support-list | ASUS | 2026-12-24 | biosVendorScheme, cpuSupport |
+| [ASUS PRIME B450-PLUS tech specs (ASUS US site)](https://www.asus.com/us/motherboards-components/motherboards/prime/prime-b450-plus/techspec/) | manufacturer-spec | ASUS | 2026-12-24 | maxMemoryGB |
 
 Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosFlashback`, `biosBoardCode`, `stillReceivingBiosUpdates`.
 
@@ -1024,7 +1025,7 @@ Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosFlashback`, `biosBoardCode`, `
 | `amd-ryzen-7-5800x` | 2409 |  |
 | `amd-ryzen-9-5950x` | 2409 |  |
 
-Notes: ASUS's current tech-spec page for this board lists only CPU, chipset, storage, OS and form factor; memory, power and slot values are from the 2018 user guide (E14214), which predates Ryzen 3000/5000 support (the CPU support list adds them). Maximum memory is the guide's 64 GB. Manual: "** ECC memory(ECC mode) support varies by CPU." (ECC recorded as unknown). Manual: "DO NOT forget to connect the 8-pin EATX +12V power plug." The manual doesn't mention BIOS FlashBack, so it is unknown.
+Notes: ASUS's current global tech-spec page for this board lists only CPU, chipset, storage, OS and form factor; memory, power and slot values are from the 2018 user guide (E14214), which predates Ryzen 3000/5000 support (the CPU support list adds them). Maximum memory: the current ASUS US spec page states "4 x DIMM, Max. 128GB"; the 2018 user guide (E14214) states 64 GB. Both values are recorded: totals above 64 GB return Needs Verification while the two documents disagree. Manual: "** ECC memory(ECC mode) support varies by CPU." (ECC recorded as unknown). Manual: "DO NOT forget to connect the 8-pin EATX +12V power plug." The manual doesn't mention BIOS FlashBack, so it is unknown.
 
 #### ASUS PRIME B550-PLUS (`asus-prime-b550-plus`)
 
@@ -1299,8 +1300,9 @@ Status: **partial**. Verified 2026-12-24; re-verify by 2027-06-24 (6-month windo
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
 | [ASUS TUF B450-PLUS GAMING tech specs](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-b450-plus-gaming/techspec/) | manufacturer-spec | ASUS | 2026-12-24 | socket, chipset, formFactor |
-| [TUF B450-PLUS GAMING user guide (E14220)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_B450M-PLUS_GAMING/E14220_TUF_B450-PLUS_GAMING_UM_WEB_060418.pdf) | manual-pdf | ASUS | 2026-12-24 | memoryType, memoryModuleType, memorySlots, maxMemoryGB, cpuPowerConnectors, secondaryCpuPower, primaryPcieSlot |
+| [TUF B450-PLUS GAMING user guide (E14220)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_B450M-PLUS_GAMING/E14220_TUF_B450-PLUS_GAMING_UM_WEB_060418.pdf) | manual-pdf | ASUS | 2026-12-24 | memoryType, memoryModuleType, memorySlots, cpuPowerConnectors, secondaryCpuPower, primaryPcieSlot |
 | [ASUS TUF B450-PLUS GAMING CPU support list](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-b450-plus-gaming/helpdesk_cpu/?model2Name=TUF-B450-PLUS-GAMING) | cpu-support-list | ASUS | 2026-12-24 | biosVendorScheme, cpuSupport |
+| [ASUS TUF B450-PLUS GAMING tech specs (ASUS US site)](https://www.asus.com/us/motherboards-components/motherboards/tuf-gaming/tuf-b450-plus-gaming/techspec/) | manufacturer-spec | ASUS | 2026-12-24 | maxMemoryGB |
 
 Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosFlashback`, `biosBoardCode`, `stillReceivingBiosUpdates`.
 
@@ -1338,7 +1340,7 @@ Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosFlashback`, `biosBoardCode`, `
 | `amd-ryzen-7-5800x` | 2409 |  |
 | `amd-ryzen-9-5950x` | 2409 |  |
 
-Notes: ASUS's current tech-spec page for this board lists only CPU, chipset, storage, OS and form factor; memory, power and slot values are from the 2018 user guide (E14220), which predates Ryzen 3000/5000 support (the CPU support list adds them). Maximum memory is the guide's 64 GB. ASUS serves this board's user guide from a folder named TUF_B450M-PLUS_GAMING; the document itself is the TUF B450-PLUS GAMING guide. Manual: "** ECC memory(ECC mode) support varies by CPU." (ECC recorded as unknown). Manual: "DO NOT forget to connect the 8-pin EATX +12V power plug." The manual doesn't mention BIOS FlashBack, so it is unknown.
+Notes: ASUS's current global tech-spec page for this board lists only CPU, chipset, storage, OS and form factor; memory, power and slot values are from the 2018 user guide (E14220), which predates Ryzen 3000/5000 support (the CPU support list adds them). Maximum memory: the current ASUS US spec page states "4 x DIMM, Max. 128GB"; the 2018 user guide (E14220) states 64 GB. Both values are recorded: totals above 64 GB return Needs Verification while the two documents disagree. ASUS serves this board's user guide from a folder named TUF_B450M-PLUS_GAMING; the document itself is the TUF B450-PLUS GAMING guide. Manual: "** ECC memory(ECC mode) support varies by CPU." (ECC recorded as unknown). Manual: "DO NOT forget to connect the 8-pin EATX +12V power plug." The manual doesn't mention BIOS FlashBack, so it is unknown.
 
 #### ASUS TUF GAMING B550M-PLUS (`asus-tuf-gaming-b550m-plus`)
 
