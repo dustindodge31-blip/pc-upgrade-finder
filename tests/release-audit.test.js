@@ -238,23 +238,25 @@ test("issue 6/9b sweep: undocumented adapters and unknown Seasonic PCIe counts n
   }
 });
 
-test("issue 9a sweep: totals above 128 GB on the two ASUS boards are Needs Verification, never a conflict, below the recorded maximum", () => {
-  assert.deepEqual(CONFLICTED_BOARDS.map((b) => b.id).sort(), ["asus-prime-a620m-a", "asus-tuf-gaming-b650-plus-wifi"]);
+test("issue 9a sweep: totals above the lower documented maximum are Needs Verification, never a conflict, below the recorded maximum", () => {
+  assert.deepEqual(CONFLICTED_BOARDS.map((b) => b.id).sort(), ["asus-prime-a620m-a", "asus-rog-strix-b450-f-gaming", "asus-tuf-gaming-b650-plus-wifi"]);
   let disputed = 0;
   for (const motherboard of CONFLICTED_BOARDS) {
     const max = motherboard.fields.maxMemoryGB.v, slots = motherboard.fields.memorySlots.v;
+    const lower = data.motherboard.find((e) => e.id === motherboard.id).documentConflicts.find((d) => d.field === "maxMemoryGB").value;
+    const type = motherboard.fields.memoryType.v, socket = motherboard.fields.socket.v;
     for (const per of [16, 32, 48, 64]) for (const count of [1, 2, 4].filter((n) => n <= slots)) {
       const total = per * count;
-      const memory = [userPart("memory", { type: "DDR5", moduleType: "UDIMM", ecc: false, moduleCount: count, capacityPerModuleGB: per, totalGB: total })];
-      const c = evaluateBuild(createBuild({ cpu: CPUS.find((x) => x.fields.socket.v === "AM5"), motherboard, memory }), { today: TODAY }).checks.find((x) => x.id === "memory-slots-capacity");
+      const memory = [userPart("memory", { type, moduleType: "UDIMM", ecc: false, moduleCount: count, capacityPerModuleGB: per, totalGB: total })];
+      const c = evaluateBuild(createBuild({ cpu: CPUS.find((x) => x.fields.socket.v === socket), motherboard, memory }), { today: TODAY }).checks.find((x) => x.id === "memory-slots-capacity");
       if (motherboard.fields.maxMemoryPerSlotGB && per > motherboard.fields.maxMemoryPerSlotGB.v) continue;
-      if (total > 128 && total <= max) {
+      if (total > lower && total <= max) {
         assert.equal(c.status, STATUS.VERIFY, `${motherboard.id} ${total} GB: ${c.message}`);
         assert.equal(c.reasonKind, REASON.AMBIGUOUS);
         assert.match(c.message, /documents disagree/);
         disputed++;
       }
-      if (total <= 128) assert.notEqual(c.status, STATUS.INCOMPATIBLE, `${motherboard.id} ${total} GB`);
+      if (total <= lower) assert.notEqual(c.status, STATUS.INCOMPATIBLE, `${motherboard.id} ${total} GB`);
     }
   }
   assert.ok(disputed >= 2, `${disputed} disputed capacities checked`);

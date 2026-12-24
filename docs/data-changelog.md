@@ -2,6 +2,29 @@
 
 Changes to `public/data/catalog/`. Each release of catalog data needs approval (see `docs/catalog-source-report.md`).
 
+## 0.1.7 (2026-12-24): expansion batch 4, ASUS AM4 motherboards
+
+Not yet approved for public release.
+
+- **Added (11 boards):** PRIME A520M-K, PRIME B450-PLUS, TUF B450-PLUS GAMING, ROG STRIX B450-F GAMING, PRIME B550-PLUS, PRIME B550M-A, TUF GAMING B550M-PLUS, ROG STRIX B550-F GAMING, ROG STRIX X470-F GAMING, PRIME X570-P, TUF GAMING X570-PLUS.
+  - Each uses its own ASUS tech-spec page, English user guide and CPU support list, read on 2026-12-24.
+  - Only the base model is covered; the WI-FI variants have their own pages and lists.
+- **CPU support.**
+  - Every AM4 processor in the catalog was matched by exact model against each board's own list. Nothing is carried over between similar boards.
+  - The minimum BIOS is recorded as ASUS lists it. All matched rows apply to all PCB revisions ("ALL").
+  - Processors a board's list doesn't include get no row (Needs Verification):
+    - the B550 and A520 boards: the Ryzen 2000 series;
+    - PRIME B550-PLUS, PRIME B550M-A and ROG STRIX B550-F GAMING: the 3200G;
+    - ROG STRIX B550-F GAMING: also the 3400G.
+  - TUF GAMING B550M-PLUS shows "ALL" in the BIOS column for the 3200G and 3400G; this is recorded as an unclear value, never as the initial BIOS.
+- **Documents.**
+  - ASUS's current spec pages for PRIME B450-PLUS, TUF B450-PLUS GAMING and TUF GAMING X570-PLUS list only CPU, chipset, storage, OS and form factor. Memory, power and slot values for these come from their user guides, which predate later CPU support.
+  - ROG STRIX B450-F GAMING: the spec page gives 128 GB maximum memory and the 2018 user guide gives 64 GB. Both are recorded (`documentConflicts`), so totals above 64 GB return Needs Verification.
+  - PRIME X570-P, TUF GAMING X570-PLUS and ROG STRIX B550-F GAMING have an 8-pin plus an optional 4-pin CPU power connector, per their manuals.
+  - ECC is unknown wherever ASUS says support "varies by CPU". ROG STRIX B450-F GAMING is "Non-ECC" only.
+  - BIOS FlashBack is recorded only where documented (ROG STRIX B550-F GAMING, TUF GAMING B550M-PLUS); elsewhere it is unknown.
+- No schema, rule or domain changes.
+
 ## 0.1.6 (2026-12-24): expansion batch 3, graphics cards for existing PCs
 
 Not yet approved for public release.

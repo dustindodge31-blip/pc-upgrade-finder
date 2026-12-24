@@ -216,12 +216,12 @@ Controlled-date tests are in `tests/reverification.test.js` (synthetic) and `tes
 
 <!-- GENERATED:START (tools/source-report.js) -->
 
-Generated from `public/data/catalog/` (catalog version 0.1.6). Validation as of 2026-12-24: **90 entries, 0 errors, 0 warnings.**
+Generated from `public/data/catalog/` (catalog version 0.1.7). Validation as of 2026-12-24: **101 entries, 0 errors, 0 warnings.**
 
 | Kind | Entries | Fully verified | Partial | Unknown values |
 |---|---|---|---|---|
 | Processors | 36 | 26 | 10 | 13 |
-| Motherboards | 8 | 0 | 8 | 27 |
+| Motherboards | 19 | 0 | 19 | 79 |
 | Graphics cards | 35 | 0 | 35 | 289 |
 | Memory kits | 6 | 1 | 5 | 6 |
 | Power supplies | 5 | 0 | 5 | 19 |
@@ -935,6 +935,500 @@ Unknown: `maxMemoryPerSlotGB`, `biosBoardCode`, `stillReceivingBiosUpdates`.
 | `amd-ryzen-7-9800x3d` | unknown | ASUS shows "all" in the "Validated since BIOS" column for this processor. ASUS does not define "all", and on some boards uses it for processors released after the board launched, so it is not treated as the initial BIOS: the minimum version is unknown. ASUS lists this processor 2 times; every row gives "all". |
 
 Notes: Manual: "CAUTION! Ensure to connect the 8-pin power plug, or connect both the 8-pin power plugs." (the second connector is optional).
+
+#### ASUS PRIME A520M-K (`asus-prime-a520m-k`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-06-24 (6-month window). CPU support list checked 2026-12-24; re-check by 2027-06-24.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS PRIME A520M-K tech specs](https://www.asus.com/motherboards-components/motherboards/prime/prime-a520m-k/techspec/) | manufacturer-spec | ASUS | 2026-12-24 | socket, chipset, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, primaryPcieSlot |
+| [PRIME A520M-K user guide (E16800)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/PRIME_A520M-K/E16800_PRIME_A520M-K_UM_WEB.pdf) | manual-pdf | ASUS | 2026-12-24 | cpuPowerConnectors, secondaryCpuPower |
+| [ASUS PRIME A520M-K CPU support list](https://www.asus.com/motherboards-components/motherboards/prime/prime-a520m-k/helpdesk_cpu/?model2Name=PRIME-A520M-K) | cpu-support-list | ASUS | 2026-12-24 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosFlashback`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-5600x` | 1004 |  |
+| `amd-ryzen-7-5800x3d` | 2423 |  |
+| `amd-ryzen-9-5900x` | 1004 |  |
+| `amd-ryzen-5-3600` | 0403 |  |
+| `amd-ryzen-5-5600` | 2423 |  |
+| `amd-ryzen-7-5700x` | 2423 |  |
+| `amd-ryzen-3-3100` | 0305 |  |
+| `amd-ryzen-3-3300x` | 0305 |  |
+| `amd-ryzen-3-3200g` | 2803 |  |
+| `amd-ryzen-5-3400g` | 2803 |  |
+| `amd-ryzen-5-3600x` | 0403 |  |
+| `amd-ryzen-7-3700x` | 0403 |  |
+| `amd-ryzen-7-3800x` | 0403 |  |
+| `amd-ryzen-9-3900x` | 0403 |  |
+| `amd-ryzen-9-3950x` | 0403 |  |
+| `amd-ryzen-5-4500` | 2423 |  |
+| `amd-ryzen-5-5500` | 2423 |  |
+| `amd-ryzen-5-5600g` | 1401 |  |
+| `amd-ryzen-5-5600gt` | 2803 |  |
+| `amd-ryzen-5-5600x3d` | 2803 |  |
+| `amd-ryzen-7-5700` | 2423 |  |
+| `amd-ryzen-7-5700g` | 1401 |  |
+| `amd-ryzen-7-5700x3d` | 2803 |  |
+| `amd-ryzen-7-5800x` | 1004 |  |
+| `amd-ryzen-9-5950x` | 1004 |  |
+
+Notes: Spec page: "*ECC memory(ECC mode) support varies by CPU." (ECC recorded as unknown). Manual: "Ensure to connect the 8-pin power plug." The spec page and manual don't mention BIOS FlashBack, so it is unknown.
+
+#### ASUS PRIME B450-PLUS (`asus-prime-b450-plus`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-06-24 (6-month window). CPU support list checked 2026-12-24; re-check by 2027-06-24.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS PRIME B450-PLUS tech specs](https://www.asus.com/motherboards-components/motherboards/prime/prime-b450-plus/techspec/) | manufacturer-spec | ASUS | 2026-12-24 | socket, chipset, formFactor |
+| [PRIME B450-PLUS user guide (E14214)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/PRIME_B450-PLUS/E14214_PRIME_B450-PLUS_UM_WEB_060418.pdf) | manual-pdf | ASUS | 2026-12-24 | memoryType, memoryModuleType, memorySlots, maxMemoryGB, cpuPowerConnectors, secondaryCpuPower, primaryPcieSlot |
+| [ASUS PRIME B450-PLUS CPU support list](https://www.asus.com/motherboards-components/motherboards/prime/prime-b450-plus/helpdesk_cpu/?model2Name=PRIME-B450-PLUS) | cpu-support-list | ASUS | 2026-12-24 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosFlashback`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-5600x` | 2409 |  |
+| `amd-ryzen-7-5800x3d` | 3211 |  |
+| `amd-ryzen-9-5900x` | 2409 |  |
+| `amd-ryzen-5-3600` | 1201 |  |
+| `amd-ryzen-5-5600` | 3211 |  |
+| `amd-ryzen-7-5700x` | 3211 |  |
+| `amd-ryzen-5-2600` | 0318 |  |
+| `amd-ryzen-5-2600x` | 0318 |  |
+| `amd-ryzen-7-2700` | 0318 |  |
+| `amd-ryzen-7-2700x` | 0318 |  |
+| `amd-ryzen-3-2200g` | 0318 |  |
+| `amd-ryzen-5-2400g` | 0318 |  |
+| `amd-ryzen-3-3100` | 1607 |  |
+| `amd-ryzen-3-3300x` | 1607 |  |
+| `amd-ryzen-3-3200g` | 1201 |  |
+| `amd-ryzen-5-3400g` | 1201 |  |
+| `amd-ryzen-5-3600x` | 1201 |  |
+| `amd-ryzen-7-3700x` | 1201 |  |
+| `amd-ryzen-7-3800x` | 1201 |  |
+| `amd-ryzen-9-3900x` | 1201 |  |
+| `amd-ryzen-9-3950x` | 1201 |  |
+| `amd-ryzen-5-4500` | 3211 |  |
+| `amd-ryzen-5-5500` | 3211 |  |
+| `amd-ryzen-5-5600g` | 2409 |  |
+| `amd-ryzen-5-5600gt` | 3802 |  |
+| `amd-ryzen-5-5600x3d` | 3802 |  |
+| `amd-ryzen-7-5700` | 3211 |  |
+| `amd-ryzen-7-5700g` | 2409 |  |
+| `amd-ryzen-7-5700x3d` | 3802 |  |
+| `amd-ryzen-7-5800x` | 2409 |  |
+| `amd-ryzen-9-5950x` | 2409 |  |
+
+Notes: ASUS's current tech-spec page for this board lists only CPU, chipset, storage, OS and form factor; memory, power and slot values are from the 2018 user guide (E14214), which predates Ryzen 3000/5000 support (the CPU support list adds them). Maximum memory is the guide's 64 GB. Manual: "** ECC memory(ECC mode) support varies by CPU." (ECC recorded as unknown). Manual: "DO NOT forget to connect the 8-pin EATX +12V power plug." The manual doesn't mention BIOS FlashBack, so it is unknown.
+
+#### ASUS PRIME B550-PLUS (`asus-prime-b550-plus`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-06-24 (6-month window). CPU support list checked 2026-12-24; re-check by 2027-06-24.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS PRIME B550-PLUS tech specs](https://www.asus.com/motherboards-components/motherboards/prime/prime-b550-plus/techspec/) | manufacturer-spec | ASUS | 2026-12-24 | socket, chipset, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, primaryPcieSlot |
+| [PRIME B550-PLUS user guide (E16536)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/PRIME_B550-PLUS/E16536_PRIME_B550-PLUS_UM_WEB_051420.pdf) | manual-pdf | ASUS | 2026-12-24 | cpuPowerConnectors, secondaryCpuPower |
+| [ASUS PRIME B550-PLUS CPU support list](https://www.asus.com/motherboards-components/motherboards/prime/prime-b550-plus/helpdesk_cpu/?model2Name=PRIME-B550-PLUS) | cpu-support-list | ASUS | 2026-12-24 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosFlashback`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-5600x` | 1004 |  |
+| `amd-ryzen-7-5800x3d` | 2423 |  |
+| `amd-ryzen-9-5900x` | 1004 |  |
+| `amd-ryzen-5-3600` | 0320 |  |
+| `amd-ryzen-5-5600` | 2423 |  |
+| `amd-ryzen-7-5700x` | 2423 |  |
+| `amd-ryzen-3-3100` | 0320 |  |
+| `amd-ryzen-3-3300x` | 0320 |  |
+| `amd-ryzen-5-3400g` | 1804 |  |
+| `amd-ryzen-5-3600x` | 0320 |  |
+| `amd-ryzen-7-3700x` | 0320 |  |
+| `amd-ryzen-7-3800x` | 0320 |  |
+| `amd-ryzen-9-3900x` | 0320 |  |
+| `amd-ryzen-9-3950x` | 0320 |  |
+| `amd-ryzen-5-4500` | 2423 |  |
+| `amd-ryzen-5-5500` | 2423 |  |
+| `amd-ryzen-5-5600g` | 1401 |  |
+| `amd-ryzen-5-5600gt` | 2803 |  |
+| `amd-ryzen-5-5600x3d` | 2803 |  |
+| `amd-ryzen-7-5700` | 2423 |  |
+| `amd-ryzen-7-5700g` | 1401 |  |
+| `amd-ryzen-7-5700x3d` | 2803 |  |
+| `amd-ryzen-7-5800x` | 1004 |  |
+| `amd-ryzen-9-5950x` | 1004 |  |
+
+Notes: Spec page lists "ECC and non-ECC, Un-buffered Memory"; the manual says "*ECC Memory (ECC mode) support varies by CPU." (ECC recorded as unknown). PCIe 4.0 x16 applies to Ryzen 5000/3000 processors; 3.0 x16 with Ryzen 4000 G-Series. Manual: "Ensure to connect the 8-pin power plug." The spec page and manual don't mention BIOS FlashBack, so it is unknown.
+
+#### ASUS PRIME B550M-A (`asus-prime-b550m-a`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-06-24 (6-month window). CPU support list checked 2026-12-24; re-check by 2027-06-24.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS PRIME B550M-A tech specs](https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-a/techspec/) | manufacturer-spec | ASUS | 2026-12-24 | socket, chipset, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, primaryPcieSlot |
+| [PRIME B550M-A user guide (E16550)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/PRIME_B550M-A/E16550_PRIME_B550M-A_UM_WEB.pdf) | manual-pdf | ASUS | 2026-12-24 | cpuPowerConnectors, secondaryCpuPower |
+| [ASUS PRIME B550M-A CPU support list](https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-a/helpdesk_cpu/?model2Name=PRIME-B550M-A) | cpu-support-list | ASUS | 2026-12-24 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosFlashback`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-5600x` | 1212 |  |
+| `amd-ryzen-7-5800x3d` | 2423 |  |
+| `amd-ryzen-9-5900x` | 1212 |  |
+| `amd-ryzen-5-3600` | 0307 |  |
+| `amd-ryzen-5-5600` | 2423 |  |
+| `amd-ryzen-7-5700x` | 2423 |  |
+| `amd-ryzen-3-3100` | 0307 |  |
+| `amd-ryzen-3-3300x` | 0307 |  |
+| `amd-ryzen-5-3400g` | 3636 |  |
+| `amd-ryzen-5-3600x` | 0307 |  |
+| `amd-ryzen-7-3700x` | 0307 |  |
+| `amd-ryzen-7-3800x` | 0307 |  |
+| `amd-ryzen-9-3900x` | 0307 |  |
+| `amd-ryzen-9-3950x` | 0307 |  |
+| `amd-ryzen-5-4500` | 2423 |  |
+| `amd-ryzen-5-5500` | 2423 |  |
+| `amd-ryzen-5-5600g` | 1401 |  |
+| `amd-ryzen-5-5600gt` | 2803 |  |
+| `amd-ryzen-5-5600x3d` | 2803 |  |
+| `amd-ryzen-7-5700` | 2423 |  |
+| `amd-ryzen-7-5700g` | 1401 |  |
+| `amd-ryzen-7-5700x3d` | 2803 |  |
+| `amd-ryzen-7-5800x` | 1212 |  |
+| `amd-ryzen-9-5950x` | 1212 |  |
+
+Notes: This entry is the PRIME B550M-A, not the PRIME B550M-A (WI-FI) or other variants. Spec page: "ECC Memory (ECC mode) support varies by CPU." (ECC recorded as unknown). PCIe 4.0 x16 applies to Ryzen 5000/3000 processors; 3.0 x16 with Ryzen 5000 G/4000 G-Series. Manual: "Ensure to connect the 8-pin power plug." The spec page and manual don't mention BIOS FlashBack, so it is unknown.
+
+#### ASUS PRIME X570-P (`asus-prime-x570-p`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-06-24 (6-month window). CPU support list checked 2026-12-24; re-check by 2027-06-24.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS PRIME X570-P tech specs](https://www.asus.com/motherboards-components/motherboards/prime/prime-x570-p/techspec/) | manufacturer-spec | ASUS | 2026-12-24 | socket, chipset, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, primaryPcieSlot |
+| [PRIME X570-P user guide (E17441)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/PRIME_X570-P/E17441_PRIME_X570-P_UM_v3_WEB.pdf) | manual-pdf | ASUS | 2026-12-24 | cpuPowerConnectors, secondaryCpuPower |
+| [ASUS PRIME X570-P CPU support list](https://www.asus.com/motherboards-components/motherboards/prime/prime-x570-p/helpdesk_cpu/?model2Name=PRIME-X570-P) | cpu-support-list | ASUS | 2026-12-24 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosFlashback`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-5600x` | 2606 |  |
+| `amd-ryzen-7-5800x3d` | 4021 |  |
+| `amd-ryzen-9-5900x` | 2606 |  |
+| `amd-ryzen-5-3600` | 0704 |  |
+| `amd-ryzen-5-5600` | 4021 |  |
+| `amd-ryzen-7-5700x` | 4021 |  |
+| `amd-ryzen-5-2600` | 0704 |  |
+| `amd-ryzen-5-2600x` | 0704 |  |
+| `amd-ryzen-7-2700` | 0704 |  |
+| `amd-ryzen-7-2700x` | 0704 |  |
+| `amd-ryzen-3-2200g` | 1404 |  |
+| `amd-ryzen-5-2400g` | 1404 |  |
+| `amd-ryzen-3-3100` | 0602 |  |
+| `amd-ryzen-3-3300x` | 0602 |  |
+| `amd-ryzen-3-3200g` | 0704 |  |
+| `amd-ryzen-5-3400g` | 0704 |  |
+| `amd-ryzen-5-3600x` | 0704 |  |
+| `amd-ryzen-7-3700x` | 0706 |  |
+| `amd-ryzen-7-3800x` | 0706 |  |
+| `amd-ryzen-9-3900x` | 0602 |  |
+| `amd-ryzen-9-3950x` | 0602 |  |
+| `amd-ryzen-5-4500` | 4021 |  |
+| `amd-ryzen-5-5500` | 4021 |  |
+| `amd-ryzen-5-5600g` | 3001 |  |
+| `amd-ryzen-5-5600gt` | 4403 |  |
+| `amd-ryzen-5-5600x3d` | 4403 |  |
+| `amd-ryzen-7-5700` | 4021 |  |
+| `amd-ryzen-7-5700g` | 3001 |  |
+| `amd-ryzen-7-5700x3d` | 4403 |  |
+| `amd-ryzen-7-5800x` | 2606 |  |
+| `amd-ryzen-9-5950x` | 2606 |  |
+
+Notes: Spec page: "ECC Memory (ECC mode) support varies by CPU." (ECC recorded as unknown) and "* The maximum memory capacity supported vary depending on the CPU you installed." PCIe 4.0 x16 applies to Ryzen 5000/3000 processors; other processors run the slot at PCIe 3.0. Manual: "Ensure to connect the 8-pin power plug, or both the 8-pin and 4-pin power plugs." (the 4-pin connector is optional). The spec page and manual don't mention BIOS FlashBack, so it is unknown.
+
+#### ASUS ROG STRIX B450-F GAMING (`asus-rog-strix-b450-f-gaming`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-06-24 (6-month window). CPU support list checked 2026-12-24; re-check by 2027-06-24.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS ROG STRIX B450-F GAMING tech specs](https://rog.asus.com/motherboards/rog-strix/rog-strix-b450-f-gaming-model/spec/) | manufacturer-spec | ASUS | 2026-12-24 | socket, chipset, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, eccSupport |
+| [ROG STRIX B450-F GAMING user guide (E14401)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/ROG_STRIX_B450_F_GAMING/E14401_ROG_STRIX_B450-F_GAMING_UM_WEB.pdf) | manual-pdf | ASUS | 2026-12-24 | cpuPowerConnectors, secondaryCpuPower, primaryPcieSlot |
+| [ASUS ROG STRIX B450-F GAMING CPU support list](https://www.asus.com/supportonly/rog%20strix%20b450-f%20gaming/helpdesk_cpu/) | cpu-support-list | ASUS | 2026-12-24 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `biosFlashback`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-5600x` | 4007 |  |
+| `amd-ryzen-7-5800x3d` | 4801 |  |
+| `amd-ryzen-9-5900x` | 4007 |  |
+| `amd-ryzen-5-3600` | 2301 |  |
+| `amd-ryzen-5-5600` | 4801 |  |
+| `amd-ryzen-7-5700x` | 4801 |  |
+| `amd-ryzen-5-2600` | 0207 |  |
+| `amd-ryzen-5-2600x` | 0207 |  |
+| `amd-ryzen-7-2700` | 0207 |  |
+| `amd-ryzen-7-2700x` | 0207 |  |
+| `amd-ryzen-3-2200g` | 0207 |  |
+| `amd-ryzen-5-2400g` | 0207 |  |
+| `amd-ryzen-3-3100` | 3003 |  |
+| `amd-ryzen-3-3300x` | 3003 |  |
+| `amd-ryzen-3-3200g` | 2605 |  |
+| `amd-ryzen-5-3400g` | 2605 |  |
+| `amd-ryzen-5-3600x` | 2301 |  |
+| `amd-ryzen-7-3700x` | 2301 |  |
+| `amd-ryzen-7-3800x` | 2301 |  |
+| `amd-ryzen-9-3900x` | 2301 |  |
+| `amd-ryzen-9-3950x` | 2704 |  |
+| `amd-ryzen-5-4500` | 4801 |  |
+| `amd-ryzen-5-5500` | 4801 |  |
+| `amd-ryzen-5-5600g` | 4402 |  |
+| `amd-ryzen-5-5600gt` | 5302 |  |
+| `amd-ryzen-5-5600x3d` | 5102 |  |
+| `amd-ryzen-7-5700` | 4801 |  |
+| `amd-ryzen-7-5700g` | 4402 |  |
+| `amd-ryzen-7-5700x3d` | 5302 |  |
+| `amd-ryzen-7-5800x` | 4007 |  |
+| `amd-ryzen-9-5950x` | 4007 |  |
+
+Notes: Maximum memory: the current spec page states 128 GB; the 2018 user guide (E14401) states 64 GB. Both values are recorded: totals above 64 GB return Needs Verification while the two documents disagree. Spec page and manual: non-ECC memory only ("Non-ECC, Un-buffered Memory"). Manual: "Ensure to connect the 8-pin power plug." The spec page and manual don't mention BIOS FlashBack, so it is unknown.
+
+#### ASUS ROG STRIX B550-F GAMING (`asus-rog-strix-b550-f-gaming`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-06-24 (6-month window). CPU support list checked 2026-12-24; re-check by 2027-06-24.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS ROG STRIX B550-F GAMING tech specs](https://rog.asus.com/motherboards/rog-strix/rog-strix-b550-f-gaming-model/spec/) | manufacturer-spec | ASUS | 2026-12-24 | socket, formFactor, memoryModuleType, memorySlots, maxMemoryGB, cpuPowerConnectors, primaryPcieSlot, biosFlashback |
+| [ROG STRIX B550-F GAMING user guide (E16609)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/ROG_STRIX_B550-F_GAMING/E16609_ROG_STRIX_B550-F_GAMING_UM_WEB.pdf) | manual-pdf | ASUS | 2026-12-24 | chipset, memoryType, secondaryCpuPower |
+| [ASUS ROG STRIX B550-F GAMING CPU support list](https://www.asus.com/supportonly/rog%20strix%20b550-f%20gaming/helpdesk_cpu/) | cpu-support-list | ASUS | 2026-12-24 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-5600x` | 1004 |  |
+| `amd-ryzen-7-5800x3d` | 2423 |  |
+| `amd-ryzen-9-5900x` | 1004 |  |
+| `amd-ryzen-5-3600` | 0315 |  |
+| `amd-ryzen-5-5600` | 2423 |  |
+| `amd-ryzen-7-5700x` | 2423 |  |
+| `amd-ryzen-3-3100` | 0315 |  |
+| `amd-ryzen-3-3300x` | 0315 |  |
+| `amd-ryzen-5-3600x` | 0315 |  |
+| `amd-ryzen-7-3700x` | 0315 |  |
+| `amd-ryzen-7-3800x` | 0315 |  |
+| `amd-ryzen-9-3900x` | 0315 |  |
+| `amd-ryzen-9-3950x` | 0315 |  |
+| `amd-ryzen-5-4500` | 2423 |  |
+| `amd-ryzen-5-5500` | 2423 |  |
+| `amd-ryzen-5-5600g` | 1401 |  |
+| `amd-ryzen-5-5600gt` | 2803 |  |
+| `amd-ryzen-5-5600x3d` | 2803 |  |
+| `amd-ryzen-7-5700` | 2423 |  |
+| `amd-ryzen-7-5700g` | 1401 |  |
+| `amd-ryzen-7-5700x3d` | 2803 |  |
+| `amd-ryzen-7-5800x` | 1004 |  |
+| `amd-ryzen-9-5950x` | 1004 |  |
+
+Notes: This entry is the ROG STRIX B550-F GAMING, not the ROG STRIX B550-F GAMING (WI-FI) or WIFI II, which have their own CPU support lists. Spec page: "*ECC memory(ECC mode) support varies by CPU." (ECC recorded as unknown). The spec page does not repeat the chipset or memory type in its memory section; both are from the user guide. Manual: "Ensure to connect the 8-pin power plug, or connect both the 8-pin and 4-pin power plugs." (the 4-pin connector is optional). The manual also says to connect both "when running CrossFireX mode", and an installation figure caption reads "Ensure to connect the 8-pin or 4-pin power plug." PCIe 4.0 x16 applies to Ryzen 5000 and 3000 Series and 5000/4000 G-Series processors as listed on the spec page.
+
+#### ASUS ROG STRIX X470-F GAMING (`asus-rog-strix-x470-f-gaming`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-06-24 (6-month window). CPU support list checked 2026-12-24; re-check by 2027-06-24.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS ROG STRIX X470-F GAMING tech specs](https://rog.asus.com/motherboards/rog-strix/rog-strix-x470-f-gaming-model/spec/) | manufacturer-spec | ASUS | 2026-12-24 | socket, chipset, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, primaryPcieSlot |
+| [ROG STRIX X470-F GAMING user guide (E14093)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/ROG_STRIX-X470-F-GAMING/E14093_ROG_STRIX_X470-F_GAMING_UM_V2_WEB.pdf) | manual-pdf | ASUS | 2026-12-24 | cpuPowerConnectors, secondaryCpuPower |
+| [ASUS ROG STRIX X470-F GAMING CPU support list](https://www.asus.com/supportonly/rog%20strix%20x470-f%20gaming/helpdesk_cpu/) | cpu-support-list | ASUS | 2026-12-24 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosFlashback`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-5600x` | 5809 |  |
+| `amd-ryzen-7-5800x3d` | 5861 |  |
+| `amd-ryzen-9-5900x` | 5809 |  |
+| `amd-ryzen-5-3600` | 4804 |  |
+| `amd-ryzen-5-5600` | 5861 |  |
+| `amd-ryzen-7-5700x` | 5861 |  |
+| `amd-ryzen-5-2600` | 0225 |  |
+| `amd-ryzen-5-2600x` | 0225 |  |
+| `amd-ryzen-7-2700` | 0225 |  |
+| `amd-ryzen-7-2700x` | 0225 |  |
+| `amd-ryzen-3-2200g` | 0220 |  |
+| `amd-ryzen-5-2400g` | 0220 |  |
+| `amd-ryzen-3-3100` | 5007 |  |
+| `amd-ryzen-3-3300x` | 5007 |  |
+| `amd-ryzen-3-3200g` | 4804 |  |
+| `amd-ryzen-5-3400g` | 4804 |  |
+| `amd-ryzen-5-3600x` | 4804 |  |
+| `amd-ryzen-7-3700x` | 4804 |  |
+| `amd-ryzen-7-3800x` | 4804 |  |
+| `amd-ryzen-9-3900x` | 4804 |  |
+| `amd-ryzen-9-3950x` | 4804 |  |
+| `amd-ryzen-5-4500` | 5861 |  |
+| `amd-ryzen-5-5500` | 5861 |  |
+| `amd-ryzen-5-5600g` | 5809 |  |
+| `amd-ryzen-5-5600gt` | 6042 |  |
+| `amd-ryzen-5-5600x3d` | 6042 |  |
+| `amd-ryzen-7-5700` | 5861 |  |
+| `amd-ryzen-7-5700g` | 5809 |  |
+| `amd-ryzen-7-5700x3d` | 6042 |  |
+| `amd-ryzen-7-5800x` | 5809 |  |
+| `amd-ryzen-9-5950x` | 5809 |  |
+
+Notes: Spec page and user guide (E14093) both give 64 GB maximum memory. Neither document states ECC support, so it is unknown. Manual: "Ensure to connect the 8-pin power plug." The spec page and manual don't mention BIOS FlashBack, so it is unknown.
+
+#### ASUS TUF B450-PLUS GAMING (`asus-tuf-b450-plus-gaming`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-06-24 (6-month window). CPU support list checked 2026-12-24; re-check by 2027-06-24.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS TUF B450-PLUS GAMING tech specs](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-b450-plus-gaming/techspec/) | manufacturer-spec | ASUS | 2026-12-24 | socket, chipset, formFactor |
+| [TUF B450-PLUS GAMING user guide (E14220)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_B450M-PLUS_GAMING/E14220_TUF_B450-PLUS_GAMING_UM_WEB_060418.pdf) | manual-pdf | ASUS | 2026-12-24 | memoryType, memoryModuleType, memorySlots, maxMemoryGB, cpuPowerConnectors, secondaryCpuPower, primaryPcieSlot |
+| [ASUS TUF B450-PLUS GAMING CPU support list](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-b450-plus-gaming/helpdesk_cpu/?model2Name=TUF-B450-PLUS-GAMING) | cpu-support-list | ASUS | 2026-12-24 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosFlashback`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-5600x` | 2409 |  |
+| `amd-ryzen-7-5800x3d` | 3211 |  |
+| `amd-ryzen-9-5900x` | 2409 |  |
+| `amd-ryzen-5-3600` | 1201 |  |
+| `amd-ryzen-5-5600` | 3211 |  |
+| `amd-ryzen-7-5700x` | 3211 |  |
+| `amd-ryzen-5-2600` | 0221 |  |
+| `amd-ryzen-5-2600x` | 0221 |  |
+| `amd-ryzen-7-2700` | 0221 |  |
+| `amd-ryzen-7-2700x` | 0221 |  |
+| `amd-ryzen-3-2200g` | 0221 |  |
+| `amd-ryzen-5-2400g` | 0221 |  |
+| `amd-ryzen-3-3100` | 1607 |  |
+| `amd-ryzen-3-3300x` | 1607 |  |
+| `amd-ryzen-3-3200g` | 1201 |  |
+| `amd-ryzen-5-3400g` | 1201 |  |
+| `amd-ryzen-5-3600x` | 1201 |  |
+| `amd-ryzen-7-3700x` | 1201 |  |
+| `amd-ryzen-7-3800x` | 1201 |  |
+| `amd-ryzen-9-3900x` | 1201 |  |
+| `amd-ryzen-9-3950x` | 1201 |  |
+| `amd-ryzen-5-4500` | 3211 |  |
+| `amd-ryzen-5-5500` | 3211 |  |
+| `amd-ryzen-5-5600g` | 2409 |  |
+| `amd-ryzen-5-5600gt` | 3802 |  |
+| `amd-ryzen-5-5600x3d` | 3802 |  |
+| `amd-ryzen-7-5700` | 3211 |  |
+| `amd-ryzen-7-5700g` | 2409 |  |
+| `amd-ryzen-7-5700x3d` | 3802 |  |
+| `amd-ryzen-7-5800x` | 2409 |  |
+| `amd-ryzen-9-5950x` | 2409 |  |
+
+Notes: ASUS's current tech-spec page for this board lists only CPU, chipset, storage, OS and form factor; memory, power and slot values are from the 2018 user guide (E14220), which predates Ryzen 3000/5000 support (the CPU support list adds them). Maximum memory is the guide's 64 GB. ASUS serves this board's user guide from a folder named TUF_B450M-PLUS_GAMING; the document itself is the TUF B450-PLUS GAMING guide. Manual: "** ECC memory(ECC mode) support varies by CPU." (ECC recorded as unknown). Manual: "DO NOT forget to connect the 8-pin EATX +12V power plug." The manual doesn't mention BIOS FlashBack, so it is unknown.
+
+#### ASUS TUF GAMING B550M-PLUS (`asus-tuf-gaming-b550m-plus`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-06-24 (6-month window). CPU support list checked 2026-12-24; re-check by 2027-06-24.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS TUF GAMING B550M-PLUS tech specs](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550m-plus/techspec/) | manufacturer-spec | ASUS | 2026-12-24 | socket, chipset, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, primaryPcieSlot, biosFlashback |
+| [TUF GAMING B550M-PLUS user guide (E17265)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_B550M-PLUS/E17265_TUF_GAMING_B550M-PLUS_UM_v2_WEB.pdf) | manual-pdf | ASUS | 2026-12-24 | cpuPowerConnectors, secondaryCpuPower |
+| [ASUS TUF GAMING B550M-PLUS CPU support list](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550m-plus/helpdesk_cpu/?model2Name=TUF-GAMING-B550M-PLUS) | cpu-support-list | ASUS | 2026-12-24 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-5600x` | 1004 |  |
+| `amd-ryzen-7-5800x3d` | 2423 |  |
+| `amd-ryzen-9-5900x` | 1004 |  |
+| `amd-ryzen-5-3600` | 0318 |  |
+| `amd-ryzen-5-5600` | 2423 |  |
+| `amd-ryzen-7-5700x` | 2423 |  |
+| `amd-ryzen-3-3100` | 0318 |  |
+| `amd-ryzen-3-3300x` | 0318 |  |
+| `amd-ryzen-3-3200g` | unknown | ASUS shows "ALL" in the BIOS column for this processor; the minimum version is unknown. |
+| `amd-ryzen-5-3400g` | unknown | ASUS shows "ALL" in the BIOS column for this processor; the minimum version is unknown. |
+| `amd-ryzen-5-3600x` | 0318 |  |
+| `amd-ryzen-7-3700x` | 0318 |  |
+| `amd-ryzen-7-3800x` | 0318 |  |
+| `amd-ryzen-9-3900x` | 0318 |  |
+| `amd-ryzen-9-3950x` | 0318 |  |
+| `amd-ryzen-5-4500` | 2423 |  |
+| `amd-ryzen-5-5500` | 2423 |  |
+| `amd-ryzen-5-5600g` | 1401 |  |
+| `amd-ryzen-5-5600gt` | 2803 |  |
+| `amd-ryzen-5-5600x3d` | 2803 |  |
+| `amd-ryzen-7-5700` | 2423 |  |
+| `amd-ryzen-7-5700g` | 1401 |  |
+| `amd-ryzen-7-5700x3d` | 2803 |  |
+| `amd-ryzen-7-5800x` | 1004 |  |
+| `amd-ryzen-9-5950x` | 1004 |  |
+
+Notes: This entry is the TUF GAMING B550M-PLUS, not the TUF GAMING B550M-PLUS (WI-FI) or WIFI II. Spec page: "ECC Memory (ECC mode) support varies by CPU." (ECC recorded as unknown). PCIe 4.0 x16 applies to Ryzen 5000/3000 processors; 3.0 x16 with Ryzen 5000 G/4000 G-Series. Manual: "Ensure to connect the 8-pin power plug."
+
+#### ASUS TUF GAMING X570-PLUS (`asus-tuf-gaming-x570-plus`)
+
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-06-24 (6-month window). CPU support list checked 2026-12-24; re-check by 2027-06-24.
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [ASUS TUF GAMING X570-PLUS tech specs](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-x570-plus/techspec/) | manufacturer-spec | ASUS | 2026-12-24 | socket, chipset, formFactor |
+| [TUF GAMING X570-PLUS user guide (E15235)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_X570-PLUS/E15235_TUF_GAMING_X570-PLUS_UM_WEB.pdf) | manual-pdf | ASUS | 2026-12-24 | memoryType, memoryModuleType, memorySlots, maxMemoryGB, cpuPowerConnectors, secondaryCpuPower, primaryPcieSlot |
+| [ASUS TUF GAMING X570-PLUS CPU support list](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-x570-plus/helpdesk_cpu/?model2Name=TUF-GAMING-X570-PLUS) | cpu-support-list | ASUS | 2026-12-24 | biosVendorScheme, cpuSupport |
+
+Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosFlashback`, `biosBoardCode`, `stillReceivingBiosUpdates`.
+
+| Processor | Minimum BIOS | Note |
+|---|---|---|
+| `amd-ryzen-5-5600x` | 2607 |  |
+| `amd-ryzen-7-5800x3d` | 4021 |  |
+| `amd-ryzen-9-5900x` | 2607 |  |
+| `amd-ryzen-5-3600` | 0704 |  |
+| `amd-ryzen-5-5600` | 4021 |  |
+| `amd-ryzen-7-5700x` | 4021 |  |
+| `amd-ryzen-5-2600` | 0704 |  |
+| `amd-ryzen-5-2600x` | 0704 |  |
+| `amd-ryzen-7-2700` | 0704 |  |
+| `amd-ryzen-7-2700x` | 0704 |  |
+| `amd-ryzen-3-2200g` | 1404 |  |
+| `amd-ryzen-5-2400g` | 1404 |  |
+| `amd-ryzen-3-3100` | 0602 |  |
+| `amd-ryzen-3-3300x` | 0602 |  |
+| `amd-ryzen-3-3200g` | 0704 |  |
+| `amd-ryzen-5-3400g` | 0704 |  |
+| `amd-ryzen-5-3600x` | 0704 |  |
+| `amd-ryzen-7-3700x` | 0704 |  |
+| `amd-ryzen-7-3800x` | 0704 |  |
+| `amd-ryzen-9-3900x` | 0602 |  |
+| `amd-ryzen-9-3950x` | 0602 |  |
+| `amd-ryzen-5-4500` | 4021 |  |
+| `amd-ryzen-5-5500` | 4021 |  |
+| `amd-ryzen-5-5600g` | 3001 |  |
+| `amd-ryzen-5-5600gt` | 4403 |  |
+| `amd-ryzen-5-5600x3d` | 4403 |  |
+| `amd-ryzen-7-5700` | 4021 |  |
+| `amd-ryzen-7-5700g` | 3001 |  |
+| `amd-ryzen-7-5700x3d` | 4403 |  |
+| `amd-ryzen-7-5800x` | 2607 |  |
+| `amd-ryzen-9-5950x` | 2607 |  |
+
+Notes: This entry is the TUF GAMING X570-PLUS, not the TUF GAMING X570-PLUS (WI-FI). ASUS's current tech-spec page lists only CPU, chipset, storage, OS and form factor; the other values are from the 2019 user guide (E15235), which predates Ryzen 5000 support (the CPU support list adds it). Manual: "ECC Memory (ECC mode) support varies by CPU." (ECC recorded as unknown). The primary slot is listed as "PCIe 4.0/3.0 x16" for 3rd Gen Ryzen; 2nd Gen Ryzen runs it at PCIe 3.0 x16. Manual: "Ensure to connect the 8-pin power plug, or both the 8-pin and 4-pin power plugs." (the 4-pin connector is optional). The manual doesn't mention BIOS FlashBack, so it is unknown.
 
 ### Graphics cards
 
