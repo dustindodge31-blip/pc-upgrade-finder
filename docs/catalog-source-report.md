@@ -216,11 +216,11 @@ Controlled-date tests are in `tests/reverification.test.js` (synthetic) and `tes
 
 <!-- GENERATED:START (tools/source-report.js) -->
 
-Generated from `public/data/catalog/` (catalog version 0.1.4). Validation as of 2026-12-24: **40 entries, 0 errors, 0 warnings.**
+Generated from `public/data/catalog/` (catalog version 0.1.5). Validation as of 2026-12-24: **65 entries, 0 errors, 0 warnings.**
 
 | Kind | Entries | Fully verified | Partial | Unknown values |
 |---|---|---|---|---|
-| Processors | 11 | 10 | 1 | 2 |
+| Processors | 36 | 26 | 10 | 13 |
 | Motherboards | 8 | 0 | 8 | 27 |
 | Graphics cards | 10 | 0 | 10 | 80 |
 | Memory kits | 6 | 1 | 5 | 6 |
@@ -371,17 +371,342 @@ Unknown: none.
 
 Notes: AMD lists no cooler in the box and requires discrete graphics; official DDR4 speed varies with module configuration.
 
+#### AMD Ryzen 5 2600 (`amd-ryzen-5-2600`)
+
+Part numbers: `YD2600BBAFBOX`, `YD2600BBM6IAF`, `YD2600BBAFMPK`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 5 2600 general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-5-2600.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: AMD lists "Discrete Graphics Card Required".
+
+#### AMD Ryzen 5 2600X (`amd-ryzen-5-2600x`)
+
+Part numbers: `YD260XBCAFBOX`, `YD260XBCM6IAF`, `YD260XBCAFMPK`. 
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 5 2600X general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-5-2600x.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, launchDate |
+
+Unknown: `boxedCooler`.
+
+Notes: AMD lists "Discrete Graphics Card Required". The AMD page lists no thermal solution, so the boxed cooler is unknown.
+
+#### AMD Ryzen 7 2700 (`amd-ryzen-7-2700`)
+
+Part numbers: `YD2700BBAFBOX`, `YD2700BBM88AF`, `YD2700BBAFMPK`. 
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 7 2700 general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-7-2700.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, launchDate |
+
+Unknown: `boxedCooler`.
+
+Notes: AMD lists "Discrete Graphics Card Required". The AMD page lists no thermal solution, so the boxed cooler is unknown.
+
+#### AMD Ryzen 7 2700X (`amd-ryzen-7-2700x`)
+
+Part numbers: `YD270XBGAFBOX`, `YD270XBGM88AF`, `YD270XBGAFMPK`. 
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 7 2700X general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-7-2700x.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, launchDate |
+
+Unknown: `boxedCooler`.
+
+Notes: AMD lists "Discrete Graphics Card Required". The AMD page lists no thermal solution, so the boxed cooler is unknown.
+
+#### AMD Ryzen 3 2200G (`amd-ryzen-3-2200g`)
+
+Part numbers: `YD2200C5FBBOX`, `YD2200C5M4MFB`, `YD2200C5FBMPK`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 3 2200G general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-3-2200g.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: Graphics: Radeon Vega 8 Graphics. cTDP 46-65 W.
+
+#### AMD Ryzen 5 2400G (`amd-ryzen-5-2400g`)
+
+Part numbers: `YD2400C5FBBOX`, `YD2400C5M4MFB`, `YD2400C5FBMPK`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 5 2400G general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-5-2400g.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: Graphics: Radeon RX Vega 11 Graphics. cTDP 46-65 W.
+
+#### AMD Ryzen 3 3100 (`amd-ryzen-3-3100`)
+
+Part numbers: `100-100000284BOX`, `100-000000284`, `100-100000284MPK`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 3 3100 general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-3-3100.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: AMD lists "Discrete Graphics Card Required".
+
+#### AMD Ryzen 3 3300X (`amd-ryzen-3-3300x`)
+
+Part numbers: `100-100000159BOX`, `100-000000159`, `100-100000159MPK`. 
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 3 3300X general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-3-3300x.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration |
+
+Unknown: `boxedCooler`, `launchDate`.
+
+Notes: AMD lists "Discrete Graphics Card Required". The AMD page lists no thermal solution, so the boxed cooler is unknown. The AMD page gives no launch date, so it is unknown.
+
+#### AMD Ryzen 3 3200G (`amd-ryzen-3-3200g`)
+
+Part numbers: `YD3200C5FHBOX`, `YD3200C5M4MFH`, `YD3200C5FHMPK`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 3 3200G general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-3-3200g.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: Graphics: Radeon Vega 8 Graphics. cTDP 45-65 W.
+
+#### AMD Ryzen 5 3400G (`amd-ryzen-5-3400g`)
+
+Part numbers: `YD3400C5FHSBX`, `YD3400C5M4MFH`, `YD3400C5FHSPK`. 
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 5 3400G general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3400g.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, launchDate |
+
+Unknown: `officialMemorySpeedMTs`, `boxedCooler`.
+
+Notes: Max memory speed by configuration: 2x1R DDR4-2933, 2x2R DDR4-2667, 4x1R DDR4-2133, 4x2R DDR4-1866. AMD gives no single memory speed (it differs between 2x1R and 2x2R), so the official speed is unknown. Graphics: Radeon RX Vega 11 Graphics. The AMD page lists no thermal solution, so the boxed cooler is unknown. cTDP 45-65 W. AMD marks some product IDs with a footnote asterisk; the asterisk is not part of the ID.
+
+#### AMD Ryzen 5 3600X (`amd-ryzen-5-3600x`)
+
+Part numbers: `100-100000022BOX`, `100-000000022`, `100-100000022MPK`. 
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 5 3600X general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3600x.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, launchDate |
+
+Unknown: `boxedCooler`.
+
+Notes: AMD lists "Discrete Graphics Card Required". The AMD page lists no thermal solution, so the boxed cooler is unknown.
+
+#### AMD Ryzen 7 3700X (`amd-ryzen-7-3700x`)
+
+Part numbers: `100-100000071BOX`, `100-000000071`, `100-100000071MPK`. 
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 7 3700X general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-7-3700x.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, launchDate |
+
+Unknown: `boxedCooler`.
+
+Notes: AMD lists "Discrete Graphics Card Required". The AMD page lists no thermal solution, so the boxed cooler is unknown.
+
+#### AMD Ryzen 7 3800X (`amd-ryzen-7-3800x`)
+
+Part numbers: `100-100000025BOX`, `100-000000025`, `100-100000025MPK`. 
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 7 3800X general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-7-3800x.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, launchDate |
+
+Unknown: `boxedCooler`.
+
+Notes: AMD lists "Discrete Graphics Card Required". The AMD page lists no thermal solution, so the boxed cooler is unknown.
+
+#### AMD Ryzen 9 3900X (`amd-ryzen-9-3900x`)
+
+Part numbers: `100-100000023BOX`, `100-000000023`, `100-100000023MPK`. 
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 9 3900X general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-9-3900x.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, launchDate |
+
+Unknown: `boxedCooler`.
+
+Notes: AMD lists "Discrete Graphics Card Required". The AMD page lists no thermal solution, so the boxed cooler is unknown.
+
+#### AMD Ryzen 9 3950X (`amd-ryzen-9-3950x`)
+
+Part numbers: `100-100000051WOF`, `100-000000051`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 9 3950X general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-9-3950x.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: Max memory speed by configuration: 2x1R DDR4-3200, 2x2R DDR4-3200, 4x1R DDR4-2933, 4x2R DDR4-2667. AMD lists "Discrete Graphics Card Required". AMD: cooler not included, liquid cooling recommended.
+
+#### AMD Ryzen 5 4500 (`amd-ryzen-5-4500`)
+
+Part numbers: `100-100000644BOX`, `100-000000644`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 5 4500 general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-4000-series/amd-ryzen-5-4500.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: Max memory speed by configuration: 2x1R DDR4-3200, 2x2R DDR4-3200, 4x1R DDR4-2933, 4x2R DDR4-2667. AMD lists "Discrete Graphics Card Required".
+
+#### AMD Ryzen 5 5500 (`amd-ryzen-5-5500`)
+
+Part numbers: `100-100000457BOX`, `100-000000457`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 5 5500 general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5500.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: Max memory speed by configuration: 2x1R DDR4-3200, 2x2R DDR4-3200, 4x1R DDR4-2933, 4x2R DDR4-2667. AMD lists "Discrete Graphics Card Required".
+
+#### AMD Ryzen 5 5600G (`amd-ryzen-5-5600g`)
+
+Part numbers: `100-100000252BOX`, `100-000000252`, `100-100000252MPK`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 5 5600G general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600g.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: Graphics: Radeon Graphics. cTDP 45-65 W.
+
+#### AMD Ryzen 5 5600GT (`amd-ryzen-5-5600gt`)
+
+Part numbers: `100-100001488BOX`, `100-000001488`, `100-100001488MPK`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 5 5600GT general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600gt.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: Max memory speed by configuration: 2x1R DDR4-3200, 2x2R DDR4-3200, 4x1R DDR4-2933, 4x2R DDR4-2667. Graphics: Radeon Graphics. cTDP 45-65 W.
+
+#### AMD Ryzen 5 5600X3D (`amd-ryzen-5-5600x3d`)
+
+Part numbers: `100-100001176WOF`, `100-000001176`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 5 5600X3D general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600x3d.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: Max memory speed by configuration: 2x1R DDR4-3200, 2x2R DDR4-3200, 4x1R DDR4-2933, 4x2R DDR4-2667. AMD lists "Discrete Graphics Card Required".
+
+#### AMD Ryzen 7 5700 (`amd-ryzen-7-5700`)
+
+Part numbers: `100-100000743SBX`, `100-000000743`, `100-100000743SPK`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 7 5700 general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: Max memory speed by configuration: 2x1R DDR4-3200, 2x2R DDR4-3200, 4x1R DDR4-2933, 4x2R DDR4-2667. AMD lists "Discrete Graphics Card Required". cTDP 45-65 W. AMD marks some product IDs with a footnote asterisk; the asterisk is not part of the ID.
+
+#### AMD Ryzen 7 5700G (`amd-ryzen-7-5700g`)
+
+Part numbers: `100-100000263BOX`, `100-000000263`, `100-100000263MPK`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 7 5700G general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700g.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: Graphics: Radeon Graphics. cTDP 45-65 W.
+
+#### AMD Ryzen 7 5700X3D (`amd-ryzen-7-5700x3d`)
+
+Part numbers: `100-100001503WOF`, `100-000001503`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 7 5700X3D general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700x3d.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: Max memory speed by configuration: 2x1R DDR4-3200, 2x2R DDR4-3200, 4x1R DDR4-2933, 4x2R DDR4-2667. AMD lists "Discrete Graphics Card Required".
+
+#### AMD Ryzen 7 5800X (`amd-ryzen-7-5800x`)
+
+Part numbers: `100-100000063WOF`, `100-000000063`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 7 5800X general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5800x.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: AMD lists "Discrete Graphics Card Required".
+
+#### AMD Ryzen 9 5950X (`amd-ryzen-9-5950x`)
+
+Part numbers: `100-100000059WOF`, `100-000000059`. 
+Status: **verified**. Verified 2026-12-24; re-verify by 2027-12-24 (12-month window).
+
+| Source | Type | Publisher | Accessed | Cited for |
+|---|---|---|---|---|
+| [AMD Ryzen 9 5950X general specifications](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-9-5950x.html) | manufacturer-spec | AMD | 2026-12-24 | socket, memoryTypes, officialMemorySpeedMTs, cores, threads, baseClockGHz, boostClockGHz, l3CacheMB, defaultTdpW, integratedGraphics, pcieGeneration, boxedCooler, launchDate |
+
+Unknown: none.
+
+Notes: AMD lists "Discrete Graphics Card Required".
+
 ### Motherboards
 
 #### ASUS PRIME B450M-A II (`asus-prime-b450m-a-ii`)
 
-Status: **partial**. Verified 2026-12-21; re-verify by 2027-06-21 (6-month window). CPU support list checked 2026-12-21; re-check by 2027-06-21.
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-06-24 (6-month window). CPU support list checked 2026-12-24; re-check by 2027-06-24.
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
 | [ASUS PRIME B450M-A II tech specs](https://www.asus.com/motherboards-components/motherboards/prime/prime-b450m-a-ii/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | chipset |
 | [PRIME B450M-A II user guide (E17196)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/PRIME_B450M-A_II/E17196_PRIME_B450M-A_II_UM_WEB.pdf) | manual-pdf | ASUS | 2026-12-21 | socket, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, cpuPowerConnectors, secondaryCpuPower, primaryPcieSlot, biosFlashback |
-| [ASUS PRIME B450M-A II CPU support list](https://www.asus.com/motherboards-components/motherboards/prime/prime-b450m-a-ii/helpdesk_cpu/?model2Name=PRIME-B450M-A-II) | cpu-support-list | ASUS | 2026-12-21 | biosVendorScheme, cpuSupport |
+| [ASUS PRIME B450M-A II CPU support list](https://www.asus.com/motherboards-components/motherboards/prime/prime-b450m-a-ii/helpdesk_cpu/?model2Name=PRIME-B450M-A-II) | cpu-support-list | ASUS | 2026-12-24 | biosVendorScheme, cpuSupport |
 
 Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosBoardCode`, `stillReceivingBiosUpdates`.
 
@@ -390,18 +715,46 @@ Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosBoardCode`, `stillReceivingBio
 | `amd-ryzen-5-5600x` | 2409 |  |
 | `amd-ryzen-7-5800x3d` | 3211 |  |
 | `amd-ryzen-9-5900x` | 2409 |  |
+| `amd-ryzen-5-3600` | 0310 |  |
+| `amd-ryzen-5-5600` | 3211 |  |
+| `amd-ryzen-7-5700x` | 3211 |  |
+| `amd-ryzen-5-2600` | 0310 |  |
+| `amd-ryzen-5-2600x` | 0310 |  |
+| `amd-ryzen-7-2700` | 0310 |  |
+| `amd-ryzen-7-2700x` | 0310 |  |
+| `amd-ryzen-3-2200g` | 0310 |  |
+| `amd-ryzen-5-2400g` | 0310 |  |
+| `amd-ryzen-3-3100` | 0310 |  |
+| `amd-ryzen-3-3300x` | 0310 |  |
+| `amd-ryzen-3-3200g` | 0310 |  |
+| `amd-ryzen-5-3400g` | 0310 |  |
+| `amd-ryzen-5-3600x` | 0310 |  |
+| `amd-ryzen-7-3700x` | 0310 |  |
+| `amd-ryzen-7-3800x` | 0310 |  |
+| `amd-ryzen-9-3900x` | 0310 |  |
+| `amd-ryzen-9-3950x` | 0310 |  |
+| `amd-ryzen-5-4500` | 3211 |  |
+| `amd-ryzen-5-5500` | 3211 |  |
+| `amd-ryzen-5-5600g` | 2409 |  |
+| `amd-ryzen-5-5600gt` | 3802 |  |
+| `amd-ryzen-5-5600x3d` | 3802 |  |
+| `amd-ryzen-7-5700` | 3211 |  |
+| `amd-ryzen-7-5700g` | 2409 |  |
+| `amd-ryzen-7-5700x3d` | 3802 |  |
+| `amd-ryzen-7-5800x` | 2409 |  |
+| `amd-ryzen-9-5950x` | 2409 |  |
 
-Notes: The manual (E17196) predates Ryzen 5000 support and lists only 1st-3rd Gen Ryzen; the current spec page and CPU support list add Ryzen 5000 Series. Manual: "mATX Form Factor", "Ensure to connect the 8-pin power plug.", "*ECC memory (ECC mode) support varies by CPU" (ECC recorded as unknown).
+Notes: The manual (E17196) predates Ryzen 5000 support and lists only 1st-3rd Gen Ryzen; the current spec page and CPU support list add Ryzen 5000 Series. Manual: "mATX Form Factor", "Ensure to connect the 8-pin power plug.", "*ECC memory (ECC mode) support varies by CPU" (ECC recorded as unknown). CPU support list re-read on 2026-12-24; other values as verified on 2026-12-21.
 
 #### ASUS TUF GAMING B550-PLUS (`asus-tuf-gaming-b550-plus`)
 
-Status: **partial**. Verified 2026-12-21; re-verify by 2027-06-21 (6-month window). CPU support list checked 2026-12-21; re-check by 2027-06-21.
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-06-24 (6-month window). CPU support list checked 2026-12-24; re-check by 2027-06-24.
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
 | [ASUS TUF GAMING B550-PLUS tech specs](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus/techspec/) | manufacturer-spec | ASUS | 2026-12-21 | socket, chipset, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, primaryPcieSlot, biosFlashback |
 | [TUF GAMING B550-PLUS user guide (E16576)](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_B550-PLUS/E16576_TUF_GAMING_B550-PLUS_UM_WEB.pdf) | manual-pdf | ASUS | 2026-12-21 | cpuPowerConnectors, secondaryCpuPower |
-| [ASUS TUF GAMING B550-PLUS CPU support list](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus/helpdesk_cpu/?model2Name=TUF-GAMING-B550-PLUS) | cpu-support-list | ASUS | 2026-12-21 | biosVendorScheme, cpuSupport |
+| [ASUS TUF GAMING B550-PLUS CPU support list](https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus/helpdesk_cpu/?model2Name=TUF-GAMING-B550-PLUS) | cpu-support-list | ASUS | 2026-12-24 | biosVendorScheme, cpuSupport |
 
 Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosBoardCode`, `stillReceivingBiosUpdates`.
 
@@ -410,17 +763,37 @@ Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosBoardCode`, `stillReceivingBio
 | `amd-ryzen-5-5600x` | 1004 |  |
 | `amd-ryzen-7-5800x3d` | 2423 |  |
 | `amd-ryzen-9-5900x` | 1004 |  |
+| `amd-ryzen-5-3600` | 0242 |  |
+| `amd-ryzen-5-5600` | 2423 |  |
+| `amd-ryzen-7-5700x` | 2423 |  |
+| `amd-ryzen-3-3100` | 0242 |  |
+| `amd-ryzen-3-3300x` | 0242 |  |
+| `amd-ryzen-5-3600x` | 0242 |  |
+| `amd-ryzen-7-3700x` | 0242 |  |
+| `amd-ryzen-7-3800x` | 0242 |  |
+| `amd-ryzen-9-3900x` | 0242 |  |
+| `amd-ryzen-9-3950x` | 0242 |  |
+| `amd-ryzen-5-4500` | 2423 |  |
+| `amd-ryzen-5-5500` | 2423 |  |
+| `amd-ryzen-5-5600g` | 1401 |  |
+| `amd-ryzen-5-5600gt` | 2803 |  |
+| `amd-ryzen-5-5600x3d` | 2803 |  |
+| `amd-ryzen-7-5700` | 2423 |  |
+| `amd-ryzen-7-5700g` | 1401 |  |
+| `amd-ryzen-7-5700x3d` | 2803 |  |
+| `amd-ryzen-7-5800x` | 1004 |  |
+| `amd-ryzen-9-5950x` | 1004 |  |
 
-Notes: Spec page: "ECC Memory (ECC mode) support varies by CPU" (ECC recorded as unknown). PCIe 4.0 x16 applies to Ryzen 5000/3000 processors. Manual: "Ensure to connect the 8-pin power plug."
+Notes: Spec page: "ECC Memory (ECC mode) support varies by CPU" (ECC recorded as unknown). PCIe 4.0 x16 applies to Ryzen 5000/3000 processors. Manual: "Ensure to connect the 8-pin power plug." CPU support list re-read on 2026-12-24; other values as verified on 2026-12-21.
 
 #### ASUS ROG STRIX B550-I GAMING (`asus-rog-strix-b550-i-gaming`)
 
-Status: **partial**. Verified 2026-12-21; re-verify by 2027-06-21 (6-month window). CPU support list checked 2026-12-21; re-check by 2027-06-21.
+Status: **partial**. Verified 2026-12-24; re-verify by 2027-06-24 (6-month window). CPU support list checked 2026-12-24; re-check by 2027-06-24.
 
 | Source | Type | Publisher | Accessed | Cited for |
 |---|---|---|---|---|
 | [ASUS ROG STRIX B550-I GAMING tech specs](https://rog.asus.com/motherboards/rog-strix/rog-strix-b550-i-gaming-model/spec/) | manufacturer-spec | ASUS | 2026-12-21 | socket, chipset, formFactor, memoryType, memoryModuleType, memorySlots, maxMemoryGB, cpuPowerConnectors, secondaryCpuPower, primaryPcieSlot, biosFlashback |
-| [ASUS ROG STRIX B550-I GAMING CPU support list](https://www.asus.com/supportonly/rog%20strix%20b550-i%20gaming/helpdesk_cpu/) | cpu-support-list | ASUS | 2026-12-21 | biosVendorScheme, cpuSupport |
+| [ASUS ROG STRIX B550-I GAMING CPU support list](https://www.asus.com/supportonly/rog%20strix%20b550-i%20gaming/helpdesk_cpu/) | cpu-support-list | ASUS | 2026-12-24 | biosVendorScheme, cpuSupport |
 
 Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosBoardCode`, `stillReceivingBiosUpdates`.
 
@@ -429,8 +802,30 @@ Unknown: `maxMemoryPerSlotGB`, `eccSupport`, `biosBoardCode`, `stillReceivingBio
 | `amd-ryzen-5-5600x` | 1202 |  |
 | `amd-ryzen-7-5800x3d` | 2603 |  |
 | `amd-ryzen-9-5900x` | 1202 |  |
+| `amd-ryzen-5-3600` | 0205 |  |
+| `amd-ryzen-5-5600` | 2603 |  |
+| `amd-ryzen-7-5700x` | 2603 |  |
+| `amd-ryzen-3-3100` | 0205 |  |
+| `amd-ryzen-3-3300x` | 0205 |  |
+| `amd-ryzen-3-3200g` | 2003 |  |
+| `amd-ryzen-5-3400g` | 2003 |  |
+| `amd-ryzen-5-3600x` | 0205 |  |
+| `amd-ryzen-7-3700x` | 0205 |  |
+| `amd-ryzen-7-3800x` | 0205 |  |
+| `amd-ryzen-9-3900x` | 0205 |  |
+| `amd-ryzen-9-3950x` | 0205 |  |
+| `amd-ryzen-5-4500` | 2603 |  |
+| `amd-ryzen-5-5500` | 2603 |  |
+| `amd-ryzen-5-5600g` | 2403 |  |
+| `amd-ryzen-5-5600gt` | 3402 |  |
+| `amd-ryzen-5-5600x3d` | 3002 |  |
+| `amd-ryzen-7-5700` | 2603 |  |
+| `amd-ryzen-7-5700g` | 2403 |  |
+| `amd-ryzen-7-5700x3d` | 3402 |  |
+| `amd-ryzen-7-5800x` | 1202 |  |
+| `amd-ryzen-9-5950x` | 1202 |  |
 
-Notes: Spec page: "ECC Memory (ECC mode) support varies by CPU" (ECC recorded as unknown). PCIe 4.0 x16 applies to Ryzen 5000/3000 processors; 3.0 with Ryzen 4000 G-Series.
+Notes: Spec page: "ECC Memory (ECC mode) support varies by CPU" (ECC recorded as unknown). PCIe 4.0 x16 applies to Ryzen 5000/3000 processors; 3.0 with Ryzen 4000 G-Series. CPU support list re-read on 2026-12-24; other values as verified on 2026-12-21.
 
 #### ASUS PRIME A620M-A (`asus-prime-a620m-a`)
 

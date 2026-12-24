@@ -93,12 +93,12 @@
           "publisher": "ASUS",
           "title": "ASUS PRIME B450M-A II CPU support list",
           "url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b450m-a-ii/helpdesk_cpu/?model2Name=PRIME-B450M-A-II",
-          "accessed": "2026-12-21"
+          "accessed": "2026-12-24"
         }
       ],
       "cpuSupport": {
         "src": "s3",
-        "listCheckedOn": "2026-12-21",
+        "listCheckedOn": "2026-12-24",
         "entries": [
           {
             "cpuId": "amd-ryzen-5-5600x",
@@ -123,11 +123,235 @@
               "2409"
             ],
             "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-3600",
+            "minBios": "0310",
+            "listedAs": [
+              "0310"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-5600",
+            "minBios": "3211",
+            "listedAs": [
+              "3211"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5700x",
+            "minBios": "3211",
+            "listedAs": [
+              "3211"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-2600",
+            "minBios": "0310",
+            "listedAs": [
+              "0310"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-2600x",
+            "minBios": "0310",
+            "listedAs": [
+              "0310"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-2700",
+            "minBios": "0310",
+            "listedAs": [
+              "0310"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-2700x",
+            "minBios": "0310",
+            "listedAs": [
+              "0310"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-3-2200g",
+            "minBios": "0310",
+            "listedAs": [
+              "0310"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-2400g",
+            "minBios": "0310",
+            "listedAs": [
+              "0310"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-3-3100",
+            "minBios": "0310",
+            "listedAs": [
+              "0310"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-3-3300x",
+            "minBios": "0310",
+            "listedAs": [
+              "0310"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-3-3200g",
+            "minBios": "0310",
+            "listedAs": [
+              "0310"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-3400g",
+            "minBios": "0310",
+            "listedAs": [
+              "0310"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-3600x",
+            "minBios": "0310",
+            "listedAs": [
+              "0310"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-3700x",
+            "minBios": "0310",
+            "listedAs": [
+              "0310"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-3800x",
+            "minBios": "0310",
+            "listedAs": [
+              "0310"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-9-3900x",
+            "minBios": "0310",
+            "listedAs": [
+              "0310"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-9-3950x",
+            "minBios": "0310",
+            "listedAs": [
+              "0310"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-4500",
+            "minBios": "3211",
+            "listedAs": [
+              "3211"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-5500",
+            "minBios": "3211",
+            "listedAs": [
+              "3211"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-5600g",
+            "minBios": "2409",
+            "listedAs": [
+              "2409"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-5600gt",
+            "minBios": "3802",
+            "listedAs": [
+              "3802"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-5600x3d",
+            "minBios": "3802",
+            "listedAs": [
+              "3802"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5700",
+            "minBios": "3211",
+            "listedAs": [
+              "3211"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5700g",
+            "minBios": "2409",
+            "listedAs": [
+              "2409"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5700x3d",
+            "minBios": "3802",
+            "listedAs": [
+              "3802"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5800x",
+            "minBios": "2409",
+            "listedAs": [
+              "2409"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-9-5950x",
+            "minBios": "2409",
+            "listedAs": [
+              "2409"
+            ],
+            "notes": null
           }
         ]
       },
       "verification": {
-        "verifiedOn": "2026-12-21",
+        "verifiedOn": "2026-12-24",
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
         "status": "partial",
         "unknownFields": [
@@ -138,7 +362,7 @@
         ],
         "reverifyWindowMonths": 6,
         "flags": [],
-        "notes": "The manual (E17196) predates Ryzen 5000 support and lists only 1st-3rd Gen Ryzen; the current spec page and CPU support list add Ryzen 5000 Series. Manual: \"mATX Form Factor\", \"Ensure to connect the 8-pin power plug.\", \"*ECC memory (ECC mode) support varies by CPU\" (ECC recorded as unknown)."
+        "notes": "The manual (E17196) predates Ryzen 5000 support and lists only 1st-3rd Gen Ryzen; the current spec page and CPU support list add Ryzen 5000 Series. Manual: \"mATX Form Factor\", \"Ensure to connect the 8-pin power plug.\", \"*ECC memory (ECC mode) support varies by CPU\" (ECC recorded as unknown). CPU support list re-read on 2026-12-24; other values as verified on 2026-12-21."
       }
     },
     {
@@ -232,12 +456,12 @@
           "publisher": "ASUS",
           "title": "ASUS TUF GAMING B550-PLUS CPU support list",
           "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus/helpdesk_cpu/?model2Name=TUF-GAMING-B550-PLUS",
-          "accessed": "2026-12-21"
+          "accessed": "2026-12-24"
         }
       ],
       "cpuSupport": {
         "src": "s3",
-        "listCheckedOn": "2026-12-21",
+        "listCheckedOn": "2026-12-24",
         "entries": [
           {
             "cpuId": "amd-ryzen-5-5600x",
@@ -262,11 +486,171 @@
               "1004"
             ],
             "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-3600",
+            "minBios": "0242",
+            "listedAs": [
+              "0242"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-5600",
+            "minBios": "2423",
+            "listedAs": [
+              "2423"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5700x",
+            "minBios": "2423",
+            "listedAs": [
+              "2423"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-3-3100",
+            "minBios": "0242",
+            "listedAs": [
+              "0242"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-3-3300x",
+            "minBios": "0242",
+            "listedAs": [
+              "0242"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-3600x",
+            "minBios": "0242",
+            "listedAs": [
+              "0242"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-3700x",
+            "minBios": "0242",
+            "listedAs": [
+              "0242"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-3800x",
+            "minBios": "0242",
+            "listedAs": [
+              "0242"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-9-3900x",
+            "minBios": "0242",
+            "listedAs": [
+              "0242"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-9-3950x",
+            "minBios": "0242",
+            "listedAs": [
+              "0242"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-4500",
+            "minBios": "2423",
+            "listedAs": [
+              "2423"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-5500",
+            "minBios": "2423",
+            "listedAs": [
+              "2423"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-5600g",
+            "minBios": "1401",
+            "listedAs": [
+              "1401"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-5600gt",
+            "minBios": "2803",
+            "listedAs": [
+              "2803"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-5600x3d",
+            "minBios": "2803",
+            "listedAs": [
+              "2803"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5700",
+            "minBios": "2423",
+            "listedAs": [
+              "2423"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5700g",
+            "minBios": "1401",
+            "listedAs": [
+              "1401"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5700x3d",
+            "minBios": "2803",
+            "listedAs": [
+              "2803"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5800x",
+            "minBios": "1004",
+            "listedAs": [
+              "1004"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-9-5950x",
+            "minBios": "1004",
+            "listedAs": [
+              "1004"
+            ],
+            "notes": null
           }
         ]
       },
       "verification": {
-        "verifiedOn": "2026-12-21",
+        "verifiedOn": "2026-12-24",
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
         "status": "partial",
         "unknownFields": [
@@ -277,7 +661,7 @@
         ],
         "reverifyWindowMonths": 6,
         "flags": [],
-        "notes": "Spec page: \"ECC Memory (ECC mode) support varies by CPU\" (ECC recorded as unknown). PCIe 4.0 x16 applies to Ryzen 5000/3000 processors. Manual: \"Ensure to connect the 8-pin power plug.\""
+        "notes": "Spec page: \"ECC Memory (ECC mode) support varies by CPU\" (ECC recorded as unknown). PCIe 4.0 x16 applies to Ryzen 5000/3000 processors. Manual: \"Ensure to connect the 8-pin power plug.\" CPU support list re-read on 2026-12-24; other values as verified on 2026-12-21."
       }
     },
     {
@@ -363,12 +747,12 @@
           "publisher": "ASUS",
           "title": "ASUS ROG STRIX B550-I GAMING CPU support list",
           "url": "https://www.asus.com/supportonly/rog%20strix%20b550-i%20gaming/helpdesk_cpu/",
-          "accessed": "2026-12-21"
+          "accessed": "2026-12-24"
         }
       ],
       "cpuSupport": {
         "src": "s3",
-        "listCheckedOn": "2026-12-21",
+        "listCheckedOn": "2026-12-24",
         "entries": [
           {
             "cpuId": "amd-ryzen-5-5600x",
@@ -393,11 +777,187 @@
               "1202"
             ],
             "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-3600",
+            "minBios": "0205",
+            "listedAs": [
+              "0205"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-5600",
+            "minBios": "2603",
+            "listedAs": [
+              "2603"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5700x",
+            "minBios": "2603",
+            "listedAs": [
+              "2603"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-3-3100",
+            "minBios": "0205",
+            "listedAs": [
+              "0205"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-3-3300x",
+            "minBios": "0205",
+            "listedAs": [
+              "0205"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-3-3200g",
+            "minBios": "2003",
+            "listedAs": [
+              "2003"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-3400g",
+            "minBios": "2003",
+            "listedAs": [
+              "2003"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-3600x",
+            "minBios": "0205",
+            "listedAs": [
+              "0205"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-3700x",
+            "minBios": "0205",
+            "listedAs": [
+              "0205"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-3800x",
+            "minBios": "0205",
+            "listedAs": [
+              "0205"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-9-3900x",
+            "minBios": "0205",
+            "listedAs": [
+              "0205"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-9-3950x",
+            "minBios": "0205",
+            "listedAs": [
+              "0205"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-4500",
+            "minBios": "2603",
+            "listedAs": [
+              "2603"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-5500",
+            "minBios": "2603",
+            "listedAs": [
+              "2603"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-5600g",
+            "minBios": "2403",
+            "listedAs": [
+              "2403"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-5600gt",
+            "minBios": "3402",
+            "listedAs": [
+              "3402"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-5-5600x3d",
+            "minBios": "3002",
+            "listedAs": [
+              "3002"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5700",
+            "minBios": "2603",
+            "listedAs": [
+              "2603"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5700g",
+            "minBios": "2403",
+            "listedAs": [
+              "2403"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5700x3d",
+            "minBios": "3402",
+            "listedAs": [
+              "3402"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-7-5800x",
+            "minBios": "1202",
+            "listedAs": [
+              "1202"
+            ],
+            "notes": null
+          },
+          {
+            "cpuId": "amd-ryzen-9-5950x",
+            "minBios": "1202",
+            "listedAs": [
+              "1202"
+            ],
+            "notes": null
           }
         ]
       },
       "verification": {
-        "verifiedOn": "2026-12-21",
+        "verifiedOn": "2026-12-24",
         "method": "Values transcribed from the cited manufacturer pages and documents; each value cites its source.",
         "status": "partial",
         "unknownFields": [
@@ -408,7 +968,7 @@
         ],
         "reverifyWindowMonths": 6,
         "flags": [],
-        "notes": "Spec page: \"ECC Memory (ECC mode) support varies by CPU\" (ECC recorded as unknown). PCIe 4.0 x16 applies to Ryzen 5000/3000 processors; 3.0 with Ryzen 4000 G-Series."
+        "notes": "Spec page: \"ECC Memory (ECC mode) support varies by CPU\" (ECC recorded as unknown). PCIe 4.0 x16 applies to Ryzen 5000/3000 processors; 3.0 with Ryzen 4000 G-Series. CPU support list re-read on 2026-12-24; other values as verified on 2026-12-21."
       }
     },
     {

@@ -2,6 +2,25 @@
 
 Changes to `public/data/catalog/`. Each release of catalog data needs approval (see `docs/catalog-source-report.md`).
 
+## 0.1.5 (2026-12-24): expansion batch 2, AM4 processors and ASUS AM4 support rows
+
+Not yet approved for public release.
+
+- **Added (25):** AMD Ryzen 5 2600, 2600X, Ryzen 7 2700, 2700X, Ryzen 3 2200G, Ryzen 5 2400G, Ryzen 3 3100, 3300X, 3200G, Ryzen 5 3400G, 3600X, Ryzen 7 3700X, 3800X, Ryzen 9 3900X, 3950X, Ryzen 5 4500, 5500, 5600G, 5600GT, 5600X3D, Ryzen 7 5700, 5700G, 5700X3D, 5800X, Ryzen 9 5950X.
+  - Each value was checked on 2026-12-24 against AMD's support/downloads page for that processor.
+  - Fields that AMD's page doesn't give are null and listed as unknown, so those entries are `partial`:
+    - boxed cooler: 2600X, 2700, 2700X, 3300X, 3400G, 3600X, 3700X, 3800X, 3900X;
+    - launch date: 3300X;
+    - official memory speed: 3400G (AMD gives DDR4-2933 for 2x1R but DDR4-2667 for 2x2R).
+  - Trailing footnote asterisks on AMD product IDs (3400G, 5700) are not part of the ID and were dropped.
+- **ASUS AM4 CPU support rows.** The PRIME B450M-A II, TUF GAMING B550-PLUS and ROG STRIX B550-I GAMING lists were re-read on 2026-12-24.
+  - The existing 5600X, 5800X3D and 5900X rows still match.
+  - Rows were added for the batch 1 and batch 2 processors, with the minimum BIOS ASUS shows ("Validated since BIOS").
+  - Processors ASUS doesn't list for a board get no row, and their support-list and BIOS checks stay Needs Verification:
+    - both B550 boards: the Ryzen 2000 processors;
+    - TUF GAMING B550-PLUS: 3200G and 3400G.
+- No schema, rule or domain changes. MSI entries are still held back.
+
 ## 0.1.4 (2026-12-24): expansion batch 1, AM4 processors
 
 Not yet approved for public release.

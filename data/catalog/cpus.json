@@ -958,6 +958,2186 @@
         "flags": [],
         "notes": "AMD lists no cooler in the box and requires discrete graphics; official DDR4 speed varies with module configuration."
       }
+    },
+    {
+      "id": "amd-ryzen-5-2600",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 5 2600",
+      "partNumbers": [
+        "YD2600BBAFBOX",
+        "YD2600BBM6IAF",
+        "YD2600BBAFMPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 2000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 2933,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 6,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 12,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.4,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 3.9,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "3.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "AMD Wraith Stealth",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2018-04",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 5 2600 general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-5-2600.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD lists \"Discrete Graphics Card Required\"."
+      }
+    },
+    {
+      "id": "amd-ryzen-5-2600x",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 5 2600X",
+      "partNumbers": [
+        "YD260XBCAFBOX",
+        "YD260XBCM6IAF",
+        "YD260XBCAFMPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 2000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 2933,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 6,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 12,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.6,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.2,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 95,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "3.0",
+          "src": "s1"
+        },
+        "boxedCooler": null,
+        "launchDate": {
+          "v": "2018-04",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 5 2600X general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-5-2600x.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.boxedCooler"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD lists \"Discrete Graphics Card Required\". The AMD page lists no thermal solution, so the boxed cooler is unknown."
+      }
+    },
+    {
+      "id": "amd-ryzen-7-2700",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 7 2700",
+      "partNumbers": [
+        "YD2700BBAFBOX",
+        "YD2700BBM88AF",
+        "YD2700BBAFMPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 2000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 2933,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 8,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 16,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.2,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.1,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "3.0",
+          "src": "s1"
+        },
+        "boxedCooler": null,
+        "launchDate": {
+          "v": "2018-04",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 7 2700 general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-7-2700.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.boxedCooler"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD lists \"Discrete Graphics Card Required\". The AMD page lists no thermal solution, so the boxed cooler is unknown."
+      }
+    },
+    {
+      "id": "amd-ryzen-7-2700x",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 7 2700X",
+      "partNumbers": [
+        "YD270XBGAFBOX",
+        "YD270XBGM88AF",
+        "YD270XBGAFMPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 2000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 2933,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 8,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 16,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.7,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.3,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 105,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "3.0",
+          "src": "s1"
+        },
+        "boxedCooler": null,
+        "launchDate": {
+          "v": "2018-04",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 7 2700X general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-7-2700x.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.boxedCooler"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD lists \"Discrete Graphics Card Required\". The AMD page lists no thermal solution, so the boxed cooler is unknown."
+      }
+    },
+    {
+      "id": "amd-ryzen-3-2200g",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 3 2200G",
+      "partNumbers": [
+        "YD2200C5FBBOX",
+        "YD2200C5M4MFB",
+        "YD2200C5FBMPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 2000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 2933,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 4,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 4,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.5,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 3.7,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 4,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": true,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "3.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "AMD Wraith Stealth",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2018-02",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 3 2200G general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-3-2200g.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Graphics: Radeon Vega 8 Graphics. cTDP 46-65 W."
+      }
+    },
+    {
+      "id": "amd-ryzen-5-2400g",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 5 2400G",
+      "partNumbers": [
+        "YD2400C5FBBOX",
+        "YD2400C5M4MFB",
+        "YD2400C5FBMPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 2000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 2933,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 4,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 8,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.6,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 3.9,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 4,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": true,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "3.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "AMD Wraith Stealth",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2018-02",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 5 2400G general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-2000-series/amd-ryzen-5-2400g.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Graphics: Radeon RX Vega 11 Graphics. cTDP 46-65 W."
+      }
+    },
+    {
+      "id": "amd-ryzen-3-3100",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 3 3100",
+      "partNumbers": [
+        "100-100000284BOX",
+        "100-000000284",
+        "100-100000284MPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 3000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 4,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 8,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.6,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 3.9,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "AMD Wraith Stealth",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2020-04",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 3 3100 general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-3-3100.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD lists \"Discrete Graphics Card Required\"."
+      }
+    },
+    {
+      "id": "amd-ryzen-3-3300x",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 3 3300X",
+      "partNumbers": [
+        "100-100000159BOX",
+        "100-000000159",
+        "100-100000159MPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 3000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 4,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 8,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.8,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.3,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": null,
+        "launchDate": null
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 3 3300X general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-3-3300x.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.boxedCooler",
+          "specs.launchDate"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD lists \"Discrete Graphics Card Required\". The AMD page lists no thermal solution, so the boxed cooler is unknown. The AMD page gives no launch date, so it is unknown."
+      }
+    },
+    {
+      "id": "amd-ryzen-3-3200g",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 3 3200G",
+      "partNumbers": [
+        "YD3200C5FHBOX",
+        "YD3200C5M4MFH",
+        "YD3200C5FHMPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 3000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 2933,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 4,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 4,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.6,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.0,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 4,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": true,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "3.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "AMD Wraith Stealth",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2019-07",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 3 3200G general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-3-3200g.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Graphics: Radeon Vega 8 Graphics. cTDP 45-65 W."
+      }
+    },
+    {
+      "id": "amd-ryzen-5-3400g",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 5 3400G",
+      "partNumbers": [
+        "YD3400C5FHSBX",
+        "YD3400C5M4MFH",
+        "YD3400C5FHSPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 3000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": null,
+        "cores": {
+          "v": 4,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 8,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.7,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.2,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 4,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": true,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "3.0",
+          "src": "s1"
+        },
+        "boxedCooler": null,
+        "launchDate": {
+          "v": "2019-07",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 5 3400G general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3400g.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.officialMemorySpeedMTs",
+          "specs.boxedCooler"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Max memory speed by configuration: 2x1R DDR4-2933, 2x2R DDR4-2667, 4x1R DDR4-2133, 4x2R DDR4-1866. AMD gives no single memory speed (it differs between 2x1R and 2x2R), so the official speed is unknown. Graphics: Radeon RX Vega 11 Graphics. The AMD page lists no thermal solution, so the boxed cooler is unknown. cTDP 45-65 W. AMD marks some product IDs with a footnote asterisk; the asterisk is not part of the ID."
+      }
+    },
+    {
+      "id": "amd-ryzen-5-3600x",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 5 3600X",
+      "partNumbers": [
+        "100-100000022BOX",
+        "100-000000022",
+        "100-100000022MPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 3000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 6,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 12,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.8,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.4,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 32,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 95,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": null,
+        "launchDate": {
+          "v": "2019-07",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 5 3600X general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3600x.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.boxedCooler"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD lists \"Discrete Graphics Card Required\". The AMD page lists no thermal solution, so the boxed cooler is unknown."
+      }
+    },
+    {
+      "id": "amd-ryzen-7-3700x",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 7 3700X",
+      "partNumbers": [
+        "100-100000071BOX",
+        "100-000000071",
+        "100-100000071MPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 3000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 8,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 16,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.6,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.4,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 32,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": null,
+        "launchDate": {
+          "v": "2019-07",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 7 3700X general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-7-3700x.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.boxedCooler"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD lists \"Discrete Graphics Card Required\". The AMD page lists no thermal solution, so the boxed cooler is unknown."
+      }
+    },
+    {
+      "id": "amd-ryzen-7-3800x",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 7 3800X",
+      "partNumbers": [
+        "100-100000025BOX",
+        "100-000000025",
+        "100-100000025MPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 3000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 8,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 16,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.9,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.5,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 32,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 105,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": null,
+        "launchDate": {
+          "v": "2019-07",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 7 3800X general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-7-3800x.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.boxedCooler"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD lists \"Discrete Graphics Card Required\". The AMD page lists no thermal solution, so the boxed cooler is unknown."
+      }
+    },
+    {
+      "id": "amd-ryzen-9-3900x",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 9 3900X",
+      "partNumbers": [
+        "100-100000023BOX",
+        "100-000000023",
+        "100-100000023MPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 3000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 12,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 24,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.8,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.6,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 64,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 105,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": null,
+        "launchDate": {
+          "v": "2019-07",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 9 3900X general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-9-3900x.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "partial",
+        "unknownFields": [
+          "specs.boxedCooler"
+        ],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD lists \"Discrete Graphics Card Required\". The AMD page lists no thermal solution, so the boxed cooler is unknown."
+      }
+    },
+    {
+      "id": "amd-ryzen-9-3950x",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 9 3950X",
+      "partNumbers": [
+        "100-100000051WOF",
+        "100-000000051"
+      ],
+      "revision": null,
+      "series": "Ryzen 3000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 16,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 32,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.5,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.7,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 64,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 105,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "none",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2019-07",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 9 3950X general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-9-3950x.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Max memory speed by configuration: 2x1R DDR4-3200, 2x2R DDR4-3200, 4x1R DDR4-2933, 4x2R DDR4-2667. AMD lists \"Discrete Graphics Card Required\". AMD: cooler not included, liquid cooling recommended."
+      }
+    },
+    {
+      "id": "amd-ryzen-5-4500",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 5 4500",
+      "partNumbers": [
+        "100-100000644BOX",
+        "100-000000644"
+      ],
+      "revision": null,
+      "series": "Ryzen 4000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 6,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 12,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.6,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.1,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 8,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "3.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "AMD Wraith Stealth",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2022-04",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 5 4500 general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-4000-series/amd-ryzen-5-4500.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Max memory speed by configuration: 2x1R DDR4-3200, 2x2R DDR4-3200, 4x1R DDR4-2933, 4x2R DDR4-2667. AMD lists \"Discrete Graphics Card Required\"."
+      }
+    },
+    {
+      "id": "amd-ryzen-5-5500",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 5 5500",
+      "partNumbers": [
+        "100-100000457BOX",
+        "100-000000457"
+      ],
+      "revision": null,
+      "series": "Ryzen 5000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 6,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 12,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.6,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.2,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "3.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "AMD Wraith Stealth",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2022-04",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 5 5500 general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5500.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Max memory speed by configuration: 2x1R DDR4-3200, 2x2R DDR4-3200, 4x1R DDR4-2933, 4x2R DDR4-2667. AMD lists \"Discrete Graphics Card Required\"."
+      }
+    },
+    {
+      "id": "amd-ryzen-5-5600g",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 5 5600G",
+      "partNumbers": [
+        "100-100000252BOX",
+        "100-000000252",
+        "100-100000252MPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 5000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 6,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 12,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.9,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.4,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": true,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "3.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "AMD Wraith Stealth",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2021-04",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 5 5600G general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600g.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Graphics: Radeon Graphics. cTDP 45-65 W."
+      }
+    },
+    {
+      "id": "amd-ryzen-5-5600gt",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 5 5600GT",
+      "partNumbers": [
+        "100-100001488BOX",
+        "100-000001488",
+        "100-100001488MPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 5000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 6,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 12,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.6,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.6,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": true,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "3.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "AMD Wraith Stealth",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2024-01",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 5 5600GT general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600gt.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Max memory speed by configuration: 2x1R DDR4-3200, 2x2R DDR4-3200, 4x1R DDR4-2933, 4x2R DDR4-2667. Graphics: Radeon Graphics. cTDP 45-65 W."
+      }
+    },
+    {
+      "id": "amd-ryzen-5-5600x3d",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 5 5600X3D",
+      "partNumbers": [
+        "100-100001176WOF",
+        "100-000001176"
+      ],
+      "revision": null,
+      "series": "Ryzen 5000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 6,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 12,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.3,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.4,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 96,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 105,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "none",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2023-07",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 5 5600X3D general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600x3d.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Max memory speed by configuration: 2x1R DDR4-3200, 2x2R DDR4-3200, 4x1R DDR4-2933, 4x2R DDR4-2667. AMD lists \"Discrete Graphics Card Required\"."
+      }
+    },
+    {
+      "id": "amd-ryzen-7-5700",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 7 5700",
+      "partNumbers": [
+        "100-100000743SBX",
+        "100-000000743",
+        "100-100000743SPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 5000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 8,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 16,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.7,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.6,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "3.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "AMD Wraith Stealth",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2024-01",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 7 5700 general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Max memory speed by configuration: 2x1R DDR4-3200, 2x2R DDR4-3200, 4x1R DDR4-2933, 4x2R DDR4-2667. AMD lists \"Discrete Graphics Card Required\". cTDP 45-65 W. AMD marks some product IDs with a footnote asterisk; the asterisk is not part of the ID."
+      }
+    },
+    {
+      "id": "amd-ryzen-7-5700g",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 7 5700G",
+      "partNumbers": [
+        "100-100000263BOX",
+        "100-000000263",
+        "100-100000263MPK"
+      ],
+      "revision": null,
+      "series": "Ryzen 5000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 8,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 16,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.8,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.6,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 16,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 65,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": true,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "3.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "AMD Wraith Stealth",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2021-04",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 7 5700G general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700g.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Graphics: Radeon Graphics. cTDP 45-65 W."
+      }
+    },
+    {
+      "id": "amd-ryzen-7-5700x3d",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 7 5700X3D",
+      "partNumbers": [
+        "100-100001503WOF",
+        "100-000001503"
+      ],
+      "revision": null,
+      "series": "Ryzen 5000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 8,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 16,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.0,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.1,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 96,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 105,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "none",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2024-01",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 7 5700X3D general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700x3d.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "Max memory speed by configuration: 2x1R DDR4-3200, 2x2R DDR4-3200, 4x1R DDR4-2933, 4x2R DDR4-2667. AMD lists \"Discrete Graphics Card Required\"."
+      }
+    },
+    {
+      "id": "amd-ryzen-7-5800x",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 7 5800X",
+      "partNumbers": [
+        "100-100000063WOF",
+        "100-000000063"
+      ],
+      "revision": null,
+      "series": "Ryzen 5000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 8,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 16,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.8,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.7,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 32,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 105,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "none",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2020-11",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 7 5800X general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5800x.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD lists \"Discrete Graphics Card Required\"."
+      }
+    },
+    {
+      "id": "amd-ryzen-9-5950x",
+      "kind": "cpu",
+      "manufacturer": "AMD",
+      "model": "Ryzen 9 5950X",
+      "partNumbers": [
+        "100-100000059WOF",
+        "100-000000059"
+      ],
+      "revision": null,
+      "series": "Ryzen 5000",
+      "specs": {
+        "socket": {
+          "v": "AM4",
+          "src": "s1"
+        },
+        "memoryTypes": {
+          "v": [
+            "DDR4"
+          ],
+          "src": "s1"
+        },
+        "officialMemorySpeedMTs": {
+          "v": 3200,
+          "src": "s1"
+        },
+        "cores": {
+          "v": 16,
+          "src": "s1"
+        },
+        "threads": {
+          "v": 32,
+          "src": "s1"
+        },
+        "baseClockGHz": {
+          "v": 3.4,
+          "src": "s1"
+        },
+        "boostClockGHz": {
+          "v": 4.9,
+          "src": "s1"
+        },
+        "l3CacheMB": {
+          "v": 64,
+          "src": "s1"
+        },
+        "defaultTdpW": {
+          "v": 105,
+          "src": "s1"
+        },
+        "integratedGraphics": {
+          "v": false,
+          "src": "s1"
+        },
+        "pcieGeneration": {
+          "v": "4.0",
+          "src": "s1"
+        },
+        "boxedCooler": {
+          "v": "none",
+          "src": "s1"
+        },
+        "launchDate": {
+          "v": "2020-11",
+          "src": "s1"
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "type": "manufacturer-spec",
+          "publisher": "AMD",
+          "title": "AMD Ryzen 9 5950X general specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-9-5950x.html",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "verification": {
+        "verifiedOn": "2026-12-24",
+        "method": "Values checked against the cited manufacturer specification. Unknown or unverified fields are deliberately null.",
+        "status": "verified",
+        "unknownFields": [],
+        "reverifyWindowMonths": 12,
+        "flags": [],
+        "notes": "AMD lists \"Discrete Graphics Card Required\"."
+      }
     }
   ]
 }

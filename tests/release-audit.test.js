@@ -261,7 +261,9 @@ test("issue 9a sweep: totals above 128 GB on the two ASUS boards are Needs Verif
 });
 
 test("issue 8 sweep: at each re-verification date no real-catalog build or check is conclusive on outdated data", () => {
-  for (const today of ["2027-06-21", "2027-12-21"]) {
+  // The first date is when the last board falls due (boards can be re-checked on different days).
+  const allBoardsDue = BOARDS.map((b) => b.verification.dueOn).sort().at(-1);
+  for (const today of [allBoardsDue, "2027-12-21"]) {
     let outdated = 0;
     for (const cpu of CPUS) for (const motherboard of BOARDS) for (const gpu of [GPUS[0], GPUS[4], noGpu()]) for (const psu of PSUS) {
       const mem = MEMORY.find((m) => m.fields.type.v === motherboard.fields.memoryType.v);
